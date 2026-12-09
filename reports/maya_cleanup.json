@@ -1,0 +1,848 @@
+{
+  "root": "MAYA-Password-Benchmarking/",
+  "method": "Windows Recycle Bin",
+  "status": "passed",
+  "git": {
+    "head": "e529a09585301ee7f8d53e9489615a057c499b6c",
+    "branch": "master",
+    "remote": [
+      "origin\thttps://github.com/williamcorrias/MAYA-Password-Benchmarking.git (fetch)",
+      "origin\thttps://github.com/williamcorrias/MAYA-Password-Benchmarking.git (push)"
+    ],
+    "refs": [
+      "refs/heads/master e529a09585301ee7f8d53e9489615a057c499b6c",
+      "refs/remotes/origin/HEAD e529a09585301ee7f8d53e9489615a057c499b6c",
+      "refs/remotes/origin/master e529a09585301ee7f8d53e9489615a057c499b6c"
+    ]
+  },
+  "retained": [
+    ".git",
+    ".gitignore",
+    "datasets/en/forum/__init__.py",
+    "datasets/en/gaming/__init__.py",
+    "datasets/it/mail/__init__.py",
+    "datasets/zh/e-commerce/__init__.py",
+    "README.md",
+    "requirements-versioned.txt",
+    "requirements.txt",
+    "script/__init__.py",
+    "script/metrics/humanness/IMD/lib/LICENSE",
+    "script/metrics/humanness/IMD/lib/README.RST",
+    "script/metrics/humanness/MTopDiv/lib/ripser/CONTRIBUTING.txt",
+    "script/metrics/humanness/MTopDiv/lib/ripser/COPYING.txt",
+    "script/metrics/humanness/MTopDiv/lib/ripser/README.md",
+    "script/utils/__init__.py",
+    "script/utils/download_raw_data.py",
+    "script/utils/file_operations.py",
+    "script/utils/format_datasets.py"
+  ],
+  "raw_files_retained_in_data_raw": [
+    "data/raw/rockyou.pickle",
+    "data/raw/000webhost.pickle",
+    "data/raw/taobao.pickle",
+    "data/raw/libero.pickle"
+  ],
+  "raw_verified_against_manifest": true,
+  "outputs_verified_against_manifest": true,
+  "removed": [
+    {
+      "path": "config",
+      "directory": true,
+      "removed_directories": [
+        "config",
+        "config/dataset",
+        "config/model",
+        "config/test"
+      ],
+      "removed_files": [
+        "config/.DS_Store",
+        "config/dataset/dataset_settings.yaml",
+        "config/model/model_settings.yaml",
+        "config/test/rq1.yaml",
+        "config/test/rq2.yaml",
+        "config/test/rq3.yaml",
+        "config/test/rq4.1.yaml",
+        "config/test/rq4.2.yaml",
+        "config/test/rq5.1.yaml",
+        "config/test/rq5.2.yaml",
+        "config/test/rq5.3.yaml",
+        "config/test/rq6.1-jaccard.yaml",
+        "config/test/rq6.1-mergeability.yaml",
+        "config/test/rq6.2.yaml",
+        "config/test/rq7.2.yaml",
+        "config/test/rq7.3.yaml"
+      ]
+    },
+    {
+      "path": "data",
+      "directory": true,
+      "removed_directories": [
+        "data",
+        "data/dataset",
+        "data/splitted"
+      ],
+      "removed_files": [
+        "data/__init__.py",
+        "data/.DS_Store",
+        "data/dataset/__init__.py",
+        "data/splitted/__init__.py"
+      ]
+    },
+    {
+      "path": "datasets/en/dating-sites",
+      "directory": true,
+      "removed_directories": [
+        "datasets/en/dating-sites"
+      ],
+      "removed_files": [
+        "datasets/en/dating-sites/__init__.py"
+      ]
+    },
+    {
+      "path": "datasets/en/e-commerce",
+      "directory": true,
+      "removed_directories": [
+        "datasets/en/e-commerce"
+      ],
+      "removed_files": [
+        "datasets/en/e-commerce/__init__.py"
+      ]
+    },
+    {
+      "path": "datasets/en/mail",
+      "directory": true,
+      "removed_directories": [
+        "datasets/en/mail"
+      ],
+      "removed_files": [
+        "datasets/en/mail/__init__.py"
+      ]
+    },
+    {
+      "path": "datasets/en/social-net",
+      "directory": true,
+      "removed_directories": [
+        "datasets/en/social-net"
+      ],
+      "removed_files": [
+        "datasets/en/social-net/__init__.py"
+      ]
+    },
+    {
+      "path": "datasets/en/web-portal",
+      "directory": true,
+      "removed_directories": [
+        "datasets/en/web-portal"
+      ],
+      "removed_files": [
+        "datasets/en/web-portal/__init__.py"
+      ]
+    },
+    {
+      "path": "datasets/it/dating-sites",
+      "directory": true,
+      "removed_directories": [
+        "datasets/it/dating-sites"
+      ],
+      "removed_files": [
+        "datasets/it/dating-sites/__init__.py"
+      ]
+    },
+    {
+      "path": "datasets/it/e-commerce",
+      "directory": true,
+      "removed_directories": [
+        "datasets/it/e-commerce"
+      ],
+      "removed_files": [
+        "datasets/it/e-commerce/__init__.py"
+      ]
+    },
+    {
+      "path": "datasets/it/forum",
+      "directory": true,
+      "removed_directories": [
+        "datasets/it/forum"
+      ],
+      "removed_files": [
+        "datasets/it/forum/__init__.py"
+      ]
+    },
+    {
+      "path": "datasets/it/gaming",
+      "directory": true,
+      "removed_directories": [
+        "datasets/it/gaming"
+      ],
+      "removed_files": [
+        "datasets/it/gaming/__init__.py"
+      ]
+    },
+    {
+      "path": "datasets/it/social-net",
+      "directory": true,
+      "removed_directories": [
+        "datasets/it/social-net"
+      ],
+      "removed_files": [
+        "datasets/it/social-net/__init__.py"
+      ]
+    },
+    {
+      "path": "datasets/it/web-portal",
+      "directory": true,
+      "removed_directories": [
+        "datasets/it/web-portal"
+      ],
+      "removed_files": [
+        "datasets/it/web-portal/__init__.py"
+      ]
+    },
+    {
+      "path": "datasets/ru",
+      "directory": true,
+      "removed_directories": [
+        "datasets/ru",
+        "datasets/ru/dating-sites",
+        "datasets/ru/e-commerce",
+        "datasets/ru/forum",
+        "datasets/ru/gaming",
+        "datasets/ru/mail",
+        "datasets/ru/social-net",
+        "datasets/ru/web-portal"
+      ],
+      "removed_files": [
+        "datasets/ru/dating-sites/__init__.py",
+        "datasets/ru/e-commerce/__init__.py",
+        "datasets/ru/forum/__init__.py",
+        "datasets/ru/gaming/__init__.py",
+        "datasets/ru/mail/__init__.py",
+        "datasets/ru/social-net/__init__.py",
+        "datasets/ru/web-portal/__init__.py"
+      ]
+    },
+    {
+      "path": "datasets/zh/dating-sites",
+      "directory": true,
+      "removed_directories": [
+        "datasets/zh/dating-sites"
+      ],
+      "removed_files": [
+        "datasets/zh/dating-sites/__init__.py"
+      ]
+    },
+    {
+      "path": "datasets/zh/forum",
+      "directory": true,
+      "removed_directories": [
+        "datasets/zh/forum"
+      ],
+      "removed_files": [
+        "datasets/zh/forum/__init__.py"
+      ]
+    },
+    {
+      "path": "datasets/zh/gaming",
+      "directory": true,
+      "removed_directories": [
+        "datasets/zh/gaming"
+      ],
+      "removed_files": [
+        "datasets/zh/gaming/__init__.py"
+      ]
+    },
+    {
+      "path": "datasets/zh/mail",
+      "directory": true,
+      "removed_directories": [
+        "datasets/zh/mail"
+      ],
+      "removed_files": [
+        "datasets/zh/mail/__init__.py"
+      ]
+    },
+    {
+      "path": "datasets/zh/social-net",
+      "directory": true,
+      "removed_directories": [
+        "datasets/zh/social-net"
+      ],
+      "removed_files": [
+        "datasets/zh/social-net/__init__.py"
+      ]
+    },
+    {
+      "path": "datasets/zh/web-portal",
+      "directory": true,
+      "removed_directories": [
+        "datasets/zh/web-portal"
+      ],
+      "removed_files": [
+        "datasets/zh/web-portal/__init__.py"
+      ]
+    },
+    {
+      "path": "figures",
+      "directory": true,
+      "removed_directories": [
+        "figures",
+        "figures/rq1",
+        "figures/rq2",
+        "figures/rq4.1",
+        "figures/rq4.2",
+        "figures/rq5.1",
+        "figures/rq5.2",
+        "figures/rq5.3",
+        "figures/rq6.1-jaccard",
+        "figures/rq6.1-mergeability",
+        "figures/rq6.2",
+        "figures/rq7.2",
+        "figures/rq7.3"
+      ],
+      "removed_files": [
+        "figures/rq1/all-10-100-80.pdf",
+        "figures/rq1/all-12-100-80.pdf",
+        "figures/rq1/all-8-100-80.pdf",
+        "figures/rq1/marginal_gain_absolute.csv",
+        "figures/rq1/marginal_gain_relative.csv",
+        "figures/rq1/output.txt",
+        "figures/rq2/all-12-100-80-000webhost.pdf",
+        "figures/rq2/all-12-100-80-ashleymadison.pdf",
+        "figures/rq2/all-12-100-80-gmail.pdf",
+        "figures/rq2/all-12-100-80-libero.pdf",
+        "figures/rq2/all-12-100-80-linkedin.pdf",
+        "figures/rq2/all-12-100-80-mailru.pdf",
+        "figures/rq2/all-12-100-80-rockyou.pdf",
+        "figures/rq2/all-12-100-80-taobao.pdf",
+        "figures/rq2/output.txt",
+        "figures/rq4.1/output.txt",
+        "figures/rq4.2/output.txt",
+        "figures/rq5.1/all-12-100-80-500000000.pdf",
+        "figures/rq5.1/output.txt",
+        "figures/rq5.2/all-12-100-80-500000000.pdf",
+        "figures/rq5.2/output.txt",
+        "figures/rq5.3/output.txt",
+        "figures/rq6.1-jaccard/all-12-100-80-500000000-jaccard.pdf",
+        "figures/rq6.1-jaccard/output.txt",
+        "figures/rq6.1-mergeability/all-12-100-80-500000000-mergeability.pdf",
+        "figures/rq6.1-mergeability/output.txt",
+        "figures/rq6.2/all-12-100-80-500000000.pdf",
+        "figures/rq6.2/output.txt",
+        "figures/rq7.2/all-12-100-80-500000000.pdf",
+        "figures/rq7.2/output.txt",
+        "figures/rq7.3/all-12-100-80-500000000.pdf",
+        "figures/rq7.3/output.txt"
+      ]
+    },
+    {
+      "path": "models",
+      "directory": true,
+      "removed_directories": [
+        "models",
+        "models/FLA",
+        "models/FLA/CONF",
+        "models/FLA/fla_utils",
+        "models/passflow",
+        "models/passflow/CONF",
+        "models/passflow/src",
+        "models/passflow/src/nn",
+        "models/passflow/src/real_nvp",
+        "models/PassGAN",
+        "models/PassGAN/CONF",
+        "models/PassGPT",
+        "models/PassGPT/CONF",
+        "models/PLRGAN",
+        "models/PLRGAN/CONF",
+        "models/VGPT2",
+        "models/VGPT2/CONF",
+        "models/VGPT2/src",
+        "models/VGPT2/src/blocks",
+        "models/VGPT2/src/data",
+        "models/VGPT2/src/models",
+        "models/VGPT2/src/tokenizers",
+        "models/VGPT2/src/utils"
+      ],
+      "removed_files": [
+        "models/__init__.py",
+        "models/.DS_Store",
+        "models/FLA/__init__.py",
+        "models/FLA/architecture.py",
+        "models/FLA/CONF/config.yaml",
+        "models/FLA/fla_utils/__init__.py",
+        "models/FLA/fla_utils/dataloader.py",
+        "models/FLA/fla_utils/tokenizer.py",
+        "models/FLA/FLA.py",
+        "models/FLA/guesser.py",
+        "models/passflow/CONF/config.yaml",
+        "models/passflow/passflow.py",
+        "models/passflow/src/__init__.py",
+        "models/passflow/src/nn/__init__.py",
+        "models/passflow/src/nn/mlp.py",
+        "models/passflow/src/nn/resnet.py",
+        "models/passflow/src/real_nvp/__init__.py",
+        "models/passflow/src/real_nvp/coupling_layer.py",
+        "models/passflow/src/real_nvp/real_nvp.py",
+        "models/PassGAN/architecture.py",
+        "models/PassGAN/CONF/config.yaml",
+        "models/PassGAN/PassGAN.py",
+        "models/PassGPT/CONF/config.yaml",
+        "models/PassGPT/create_tokenizer.py",
+        "models/PassGPT/passgpt_utils.py",
+        "models/PassGPT/PassGPT.py",
+        "models/PLRGAN/architecture.py",
+        "models/PLRGAN/CONF/config.yaml",
+        "models/PLRGAN/DPG.py",
+        "models/PLRGAN/PLRGAN.py",
+        "models/VGPT2/__init__.py",
+        "models/VGPT2/CONF/config.yaml",
+        "models/VGPT2/src/__init__.py",
+        "models/VGPT2/src/blocks/base_block.py",
+        "models/VGPT2/src/blocks/transformer_blocks.py",
+        "models/VGPT2/src/data/__init__.py",
+        "models/VGPT2/src/data/dataloader.py",
+        "models/VGPT2/src/models/autoencoders.py",
+        "models/VGPT2/src/models/base_model.py",
+        "models/VGPT2/src/models/loss.py",
+        "models/VGPT2/src/tokenizers/__init__.py",
+        "models/VGPT2/src/tokenizers/char_tokenizer.py",
+        "models/VGPT2/src/utils/helper.py",
+        "models/VGPT2/src/utils/param_scheduler.py",
+        "models/VGPT2/VGPT2.py"
+      ]
+    },
+    {
+      "path": "results",
+      "directory": true,
+      "removed_directories": [
+        "results",
+        "results/rq1",
+        "results/rq2",
+        "results/rq3",
+        "results/rq4.1",
+        "results/rq4.2",
+        "results/rq5.1",
+        "results/rq5.2",
+        "results/rq5.3",
+        "results/rq6.1-jaccard",
+        "results/rq6.1-mergeability",
+        "results/rq6.2",
+        "results/rq7.2",
+        "results/rq7.3"
+      ],
+      "removed_files": [
+        "results/rq1/.DS_Store",
+        "results/rq1/rq1.csv",
+        "results/rq2/rq2.csv",
+        "results/rq3/rq3.csv",
+        "results/rq4.1/rq4.1.csv",
+        "results/rq4.2/rq4.2.csv",
+        "results/rq5.1/rq5.1.csv",
+        "results/rq5.2/rq5.2.csv",
+        "results/rq5.3/rq5.3.csv",
+        "results/rq6.1-jaccard/rq6.1-jaccard.csv",
+        "results/rq6.1-mergeability/rq6.1-mergeability.csv",
+        "results/rq6.2/rq6.2.csv",
+        "results/rq7.2/rq7.2.csv",
+        "results/rq7.3/rq7.3.csv"
+      ]
+    },
+    {
+      "path": "script/config",
+      "directory": true,
+      "removed_directories": [
+        "script/config"
+      ],
+      "removed_files": [
+        "script/config/__init__.py",
+        "script/config/config.py"
+      ]
+    },
+    {
+      "path": "script/dataset",
+      "directory": true,
+      "removed_directories": [
+        "script/dataset",
+        "script/dataset/preprocessing"
+      ],
+      "removed_files": [
+        "script/dataset/__init__.py",
+        "script/dataset/dataset.py",
+        "script/dataset/file_filterer.py",
+        "script/dataset/preprocessing/.DS_Store",
+        "script/dataset/preprocessing/standard_preprocessing.py"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/IMD/CONF",
+      "directory": true,
+      "removed_directories": [
+        "script/metrics/humanness/IMD/CONF"
+      ],
+      "removed_files": [
+        "script/metrics/humanness/IMD/CONF/config.yaml"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/IMD/lib/build",
+      "directory": true,
+      "removed_directories": [
+        "script/metrics/humanness/IMD/lib/build",
+        "script/metrics/humanness/IMD/lib/build/lib",
+        "script/metrics/humanness/IMD/lib/build/lib/msid"
+      ],
+      "removed_files": [
+        "script/metrics/humanness/IMD/lib/build/lib/msid/__init__.py",
+        "script/metrics/humanness/IMD/lib/build/lib/msid/laplacian.py",
+        "script/metrics/humanness/IMD/lib/build/lib/msid/msid.py",
+        "script/metrics/humanness/IMD/lib/build/lib/msid/slq.py"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/IMD/lib/dist",
+      "directory": true,
+      "removed_directories": [
+        "script/metrics/humanness/IMD/lib/dist"
+      ],
+      "removed_files": [
+        "script/metrics/humanness/IMD/lib/dist/msid-0.0.0-py3.10.egg"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/IMD/lib/msid",
+      "directory": true,
+      "removed_directories": [
+        "script/metrics/humanness/IMD/lib/msid"
+      ],
+      "removed_files": [
+        "script/metrics/humanness/IMD/lib/msid/__init__.py",
+        "script/metrics/humanness/IMD/lib/msid/laplacian.py",
+        "script/metrics/humanness/IMD/lib/msid/msid.py",
+        "script/metrics/humanness/IMD/lib/msid/slq.py"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/IMD/lib/msid.egg-info",
+      "directory": true,
+      "removed_directories": [
+        "script/metrics/humanness/IMD/lib/msid.egg-info"
+      ],
+      "removed_files": [
+        "script/metrics/humanness/IMD/lib/msid.egg-info/dependency_links.txt",
+        "script/metrics/humanness/IMD/lib/msid.egg-info/PKG-INFO",
+        "script/metrics/humanness/IMD/lib/msid.egg-info/requires.txt",
+        "script/metrics/humanness/IMD/lib/msid.egg-info/SOURCES.txt",
+        "script/metrics/humanness/IMD/lib/msid.egg-info/top_level.txt"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/IMD/lib/__init__.py",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "script/metrics/humanness/IMD/lib/__init__.py"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/IMD/lib/requirements.txt",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "script/metrics/humanness/IMD/lib/requirements.txt"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/IMD/lib/setup.py",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "script/metrics/humanness/IMD/lib/setup.py"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/IMD/__init__.py",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "script/metrics/humanness/IMD/__init__.py"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/IMD/main.py",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "script/metrics/humanness/IMD/main.py"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/MTopDiv/CONF",
+      "directory": true,
+      "removed_directories": [
+        "script/metrics/humanness/MTopDiv/CONF"
+      ],
+      "removed_files": [
+        "script/metrics/humanness/MTopDiv/CONF/config.yaml"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/MTopDiv/lib/ripser/.clang-format",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "script/metrics/humanness/MTopDiv/lib/ripser/.clang-format"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/MTopDiv/lib/ripser/.gitignore",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "script/metrics/humanness/MTopDiv/lib/ripser/.gitignore"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/MTopDiv/lib/ripser/.gitmodules",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "script/metrics/humanness/MTopDiv/lib/ripser/.gitmodules"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/MTopDiv/lib/ripser/Makefile",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "script/metrics/humanness/MTopDiv/lib/ripser/Makefile"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/MTopDiv/lib/ripser/ripser.cpp",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "script/metrics/humanness/MTopDiv/lib/ripser/ripser.cpp"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/MTopDiv/main.py",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "script/metrics/humanness/MTopDiv/main.py"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/MTopDiv/mtopdiv.py",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "script/metrics/humanness/MTopDiv/mtopdiv.py"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/OCC",
+      "directory": true,
+      "removed_directories": [
+        "script/metrics/humanness/OCC",
+        "script/metrics/humanness/OCC/checkpoints",
+        "script/metrics/humanness/OCC/CONF"
+      ],
+      "removed_files": [
+        "script/metrics/humanness/OCC/architecture.py",
+        "script/metrics/humanness/OCC/checkpoints/prova.pt",
+        "script/metrics/humanness/OCC/CONF/config.yaml",
+        "script/metrics/humanness/OCC/main.py",
+        "script/metrics/humanness/OCC/occ.py"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/psw_classifier",
+      "directory": true,
+      "removed_directories": [
+        "script/metrics/humanness/psw_classifier",
+        "script/metrics/humanness/psw_classifier/CONF"
+      ],
+      "removed_files": [
+        "script/metrics/humanness/psw_classifier/__init__.py",
+        "script/metrics/humanness/psw_classifier/architecture.py",
+        "script/metrics/humanness/psw_classifier/classifier.py",
+        "script/metrics/humanness/psw_classifier/CONF/config.yaml",
+        "script/metrics/humanness/psw_classifier/main.py"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/utils",
+      "directory": true,
+      "removed_directories": [
+        "script/metrics/humanness/utils"
+      ],
+      "removed_files": [
+        "script/metrics/humanness/utils/__init__.py",
+        "script/metrics/humanness/utils/10million_fully_random_psw.txt",
+        "script/metrics/humanness/utils/common_op.py",
+        "script/metrics/humanness/utils/create_random_psw.py",
+        "script/metrics/humanness/utils/tokenizer.py"
+      ]
+    },
+    {
+      "path": "script/metrics/humanness/__init__.py",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "script/metrics/humanness/__init__.py"
+      ]
+    },
+    {
+      "path": "script/metrics/others",
+      "directory": true,
+      "removed_directories": [
+        "script/metrics/others"
+      ],
+      "removed_files": [
+        "script/metrics/others/comparision_traditional_tools.py"
+      ]
+    },
+    {
+      "path": "script/metrics/statistics",
+      "directory": true,
+      "removed_directories": [
+        "script/metrics/statistics"
+      ],
+      "removed_files": [
+        "script/metrics/statistics/evaluator.py",
+        "script/metrics/statistics/jaccard_index.py",
+        "script/metrics/statistics/length_distribution.py",
+        "script/metrics/statistics/matches_per_length.py",
+        "script/metrics/statistics/matches_per_pattern.py",
+        "script/metrics/statistics/mergeability_index.py",
+        "script/metrics/statistics/multi_models_attack.py",
+        "script/metrics/statistics/pattern_distribution.py"
+      ]
+    },
+    {
+      "path": "script/metrics/__init__.py",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "script/metrics/__init__.py"
+      ]
+    },
+    {
+      "path": "script/plotters",
+      "directory": true,
+      "removed_directories": [
+        "script/plotters",
+        "script/plotters/src"
+      ],
+      "removed_files": [
+        "script/plotters/.DS_Store",
+        "script/plotters/frequency_distribution.py",
+        "script/plotters/plotter.py",
+        "script/plotters/rq1.py",
+        "script/plotters/rq2.py",
+        "script/plotters/rq3.py",
+        "script/plotters/rq4.1.py",
+        "script/plotters/rq4.2.py",
+        "script/plotters/rq5.1.py",
+        "script/plotters/rq5.2.py",
+        "script/plotters/rq5.3.py",
+        "script/plotters/rq6.1-jaccard.py",
+        "script/plotters/rq6.1-mergeability.py",
+        "script/plotters/rq6.2.py",
+        "script/plotters/rq7.1.py",
+        "script/plotters/rq7.2.py",
+        "script/plotters/rq7.3.py",
+        "script/plotters/src/rq1-baseline.csv",
+        "script/plotters/src/rq2-baseline.csv",
+        "script/plotters/src/rq3-baseline.csv",
+        "script/plotters/src/rq4.1-baseline.csv",
+        "script/plotters/src/rq4.2-baseline.csv",
+        "script/plotters/src/rq5.1-baseline.csv",
+        "script/plotters/src/rq5.2-baseline.csv",
+        "script/plotters/src/rq5.3-baseline.csv",
+        "script/plotters/src/rq7.2-baseline.csv",
+        "script/plotters/src/rq7.3-baseline.csv",
+        "script/plotters/various_plot.py"
+      ]
+    },
+    {
+      "path": "script/test",
+      "directory": true,
+      "removed_directories": [
+        "script/test"
+      ],
+      "removed_files": [
+        "script/test/hash.py",
+        "script/test/model.py",
+        "script/test/tester.py"
+      ]
+    },
+    {
+      "path": "script/utils/fast_eval.py",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "script/utils/fast_eval.py"
+      ]
+    },
+    {
+      "path": "script/utils/get_dataset_stats.py",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "script/utils/get_dataset_stats.py"
+      ]
+    },
+    {
+      "path": "script/utils/gpu.py",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "script/utils/gpu.py"
+      ]
+    },
+    {
+      "path": "script/utils/memory_watcher.py",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "script/utils/memory_watcher.py"
+      ]
+    },
+    {
+      "path": "script/utils/preprocessing_utils.py",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "script/utils/preprocessing_utils.py"
+      ]
+    },
+    {
+      "path": "script/.DS_Store",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "script/.DS_Store"
+      ]
+    },
+    {
+      "path": ".DS_Store",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        ".DS_Store"
+      ]
+    },
+    {
+      "path": "main.py",
+      "directory": false,
+      "removed_directories": [],
+      "removed_files": [
+        "main.py"
+      ]
+    }
+  ],
+  "removed_file_count": 235,
+  "removed_directory_count": 104
+}

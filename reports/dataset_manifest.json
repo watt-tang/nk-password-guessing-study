@@ -1,0 +1,166 @@
+{
+  "random_seed": 20261106,
+  "python_version": "3.12.3",
+  "sources": {
+    "rockyou": {
+      "upstream_path": "datasets/en/gaming/rockyou.pickle",
+      "raw_path": "data/raw/rockyou.pickle",
+      "exists": true,
+      "size_bytes": 387633177,
+      "sha256": "ae57d53ea3b05da6b26339b36b2071048144e361d1f2dde9810c3c9c5bb6710c",
+      "test": {
+        "before_deduplication": 32582846,
+        "after_deduplication": 14298243,
+        "excluded_preceding_test_overlap": 0,
+        "candidates": 14298243,
+        "output_records": 100000
+      },
+      "container_type": "list",
+      "raw_records": 32602874,
+      "record_types": {
+        "str": 32602874
+      },
+      "cleaned_records": 32582846,
+      "rejected_records": 20028,
+      "invalid_length_records": 2289,
+      "non_printable_ascii_records": 17794,
+      "train": {
+        "before_test_exclusion": 32582846,
+        "excluded_all_test_overlap": 1652804,
+        "candidates": 30930042,
+        "deduplicated": false,
+        "output_records": 1000000
+      }
+    },
+    "000webhost": {
+      "upstream_path": "datasets/en/forum/000webhost.pickle",
+      "raw_path": "data/raw/000webhost.pickle",
+      "exists": true,
+      "size_bytes": 214440306,
+      "sha256": "9ab1bc94e88e62dd0555ff439622b532728322e6ca19297d100667884edb4d31",
+      "test": {
+        "before_deduplication": 15251283,
+        "after_deduplication": 10575821,
+        "excluded_preceding_test_overlap": 3184,
+        "candidates": 10572637,
+        "output_records": 100000
+      },
+      "container_type": "list",
+      "raw_records": 15270702,
+      "record_types": {
+        "str": 15270702
+      },
+      "cleaned_records": 15251283,
+      "rejected_records": 19419,
+      "invalid_length_records": 755,
+      "non_printable_ascii_records": 18775,
+      "train": {
+        "before_test_exclusion": 15251283,
+        "excluded_all_test_overlap": 288500,
+        "candidates": 14962783,
+        "deduplicated": false,
+        "output_records": 1000000
+      }
+    },
+    "taobao": {
+      "upstream_path": "datasets/zh/e-commerce/taobao.pickle",
+      "raw_path": "data/raw/taobao.pickle",
+      "exists": true,
+      "size_bytes": 97757327,
+      "sha256": "7e002a28c59b5bde54740633bf9ca978e81f42623f56903522fd6b6c441ac1c3",
+      "test": {
+        "before_deduplication": 7492005,
+        "after_deduplication": 6165915,
+        "excluded_preceding_test_overlap": 2092,
+        "candidates": 6163823,
+        "output_records": 100000
+      },
+      "container_type": "list",
+      "raw_records": 7492029,
+      "record_types": {
+        "str": 7492029
+      },
+      "cleaned_records": 7492005,
+      "rejected_records": 24,
+      "invalid_length_records": 0,
+      "non_printable_ascii_records": 24
+    },
+    "libero": {
+      "upstream_path": "datasets/it/mail/libero.pickle",
+      "raw_path": "data/raw/libero.pickle",
+      "exists": true,
+      "size_bytes": 8407569,
+      "sha256": "95c95b2e8d99a7ce36e87b6e21a0852151884dee2d805afa368ff5458a8c8e97",
+      "test": {
+        "before_deduplication": 667301,
+        "after_deduplication": 418069,
+        "excluded_preceding_test_overlap": 1070,
+        "candidates": 416999,
+        "output_records": 100000
+      },
+      "container_type": "list",
+      "raw_records": 667635,
+      "record_types": {
+        "str": 667635
+      },
+      "cleaned_records": 667301,
+      "rejected_records": 334,
+      "invalid_length_records": 3,
+      "non_printable_ascii_records": 331
+    }
+  },
+  "outputs": {
+    "data/processed/test/rockyou_test.txt": {
+      "records": 100000,
+      "unique_passwords": 100000,
+      "duplicate_records": 0,
+      "records_with_boundary_spaces": 0,
+      "sha256": "a20e735775aaf893e5fb9eec9ae3b360f185103f478e25cbd51b667c94179210"
+    },
+    "data/processed/test/000webhost_test.txt": {
+      "records": 100000,
+      "unique_passwords": 100000,
+      "duplicate_records": 0,
+      "records_with_boundary_spaces": 0,
+      "sha256": "646011ed2a54f73a33e22cb470cc37317aedec48d01b119abccff006843c4711"
+    },
+    "data/processed/test/taobao_test.txt": {
+      "records": 100000,
+      "unique_passwords": 100000,
+      "duplicate_records": 0,
+      "records_with_boundary_spaces": 0,
+      "sha256": "eb809c2765ea9e78a2e9064956eafaa259d236aa0199bf0b41b4292d946bf6d0"
+    },
+    "data/processed/test/libero_test.txt": {
+      "records": 100000,
+      "unique_passwords": 100000,
+      "duplicate_records": 0,
+      "records_with_boundary_spaces": 0,
+      "sha256": "9e46867540830b5c5283e827ac0cfd8bdedb741a6b72b27576c38db13b904c8a"
+    },
+    "data/processed/train/rockyou_train.txt": {
+      "records": 1000000,
+      "unique_passwords": 707677,
+      "duplicate_records": 292323,
+      "records_with_boundary_spaces": 0,
+      "sha256": "bd3938b7d9b8845ab6371d14a7a98de02b9d9c0c6fbb21412ee083147a500b18"
+    },
+    "data/processed/train/000webhost_train.txt": {
+      "records": 1000000,
+      "unique_passwords": 896666,
+      "duplicate_records": 103334,
+      "records_with_boundary_spaces": 0,
+      "sha256": "b814f35a1a8edd67659796115d96c32748e7338490655009df032c51e9ace161"
+    }
+  },
+  "validation": {
+    "status": "passed",
+    "record_counts": "passed",
+    "test_uniqueness": "passed",
+    "pairwise_test_disjointness": "passed",
+    "train_test_disjointness": "passed",
+    "utf8_printable_ascii_length_and_lf": "passed",
+    "train_frequency_and_boundary_spaces_replay": "passed",
+    "reproducibility": "passed"
+  }
+}

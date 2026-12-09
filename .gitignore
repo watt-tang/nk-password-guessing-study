@@ -1,0 +1,16 @@
+/data/raw/
+/data/processed/
+/data/.prepare-*/
+/reports/.dataset_manifest-*.tmp
+/MAYA-Password-Benchmarking/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.pickle
+*.pkl
+*.7z
+*.zip
+*.rar
+*.bz2
+*.gz
+*.part
