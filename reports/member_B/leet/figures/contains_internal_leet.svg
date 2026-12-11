@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="580" viewBox="0 0 1100 580">
+<rect width="100%" height="100%" fill="white"/>
+<text x="75" y="32" font-family="Arial" font-size="20">Leet PCFG feature profile: contains_internal_leet</text>
+<text x="75" y="54" font-family="Arial" font-size="12">Pooled feature hit rate, 10M guesses in each of 8 scenarios; not the official macro ranking.</text>
+<path d="M75 390.0 H1050" stroke="#e2e8f0"/>
+<text x="66" y="394.0" text-anchor="end" font-family="Arial" font-size="12">0.0%</text>
+<path d="M75 330.0 H1050" stroke="#e2e8f0"/>
+<text x="66" y="334.0" text-anchor="end" font-family="Arial" font-size="12">1.8%</text>
+<path d="M75 270.0 H1050" stroke="#e2e8f0"/>
+<text x="66" y="274.0" text-anchor="end" font-family="Arial" font-size="12">3.6%</text>
+<path d="M75 210.0 H1050" stroke="#e2e8f0"/>
+<text x="66" y="214.0" text-anchor="end" font-family="Arial" font-size="12">5.4%</text>
+<path d="M75 150.0 H1050" stroke="#e2e8f0"/>
+<text x="66" y="154.0" text-anchor="end" font-family="Arial" font-size="12">7.1%</text>
+<path d="M75 90.0 H1050" stroke="#e2e8f0"/>
+<text x="66" y="94.0" text-anchor="end" font-family="Arial" font-size="12">8.9%</text>
+<rect x="162.75" y="135.93" width="155.00" height="254.07" fill="#2563eb"><title>PCFG_Weir_pure_c1: 7.55782%</title></rect>
+<rect x="318.75" y="129.13" width="155.00" height="260.87" fill="#e8790a"><title>PCFG_Leet_JointMask: 7.76004%</title></rect>
+<text transform="translate(318.75,410) rotate(28)" font-family="Arial" font-size="12">no</text>
+<rect x="650.25" y="387.48" width="155.00" height="2.52" fill="#2563eb"><title>PCFG_Weir_pure_c1: 0.07495%</title></rect>
+<rect x="806.25" y="380.26" width="155.00" height="9.74" fill="#e8790a"><title>PCFG_Leet_JointMask: 0.28960%</title></rect>
+<text transform="translate(806.25,410) rotate(28)" font-family="Arial" font-size="12">yes</text>
+<text x="75" y="535" fill="#2563eb" font-family="Arial" font-size="14">PCFG_Weir_pure_c1</text>
+<text x="75" y="555" fill="#e8790a" font-family="Arial" font-size="14">PCFG_Leet_JointMask</text>
+</svg>

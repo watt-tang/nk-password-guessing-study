@@ -1,0 +1,38 @@
+{
+  "test_targets_read": false,
+  "prefix_only": 1000000,
+  "checks": [
+    {
+      "method": "PCFG_Weir_pure_c1",
+      "source": "rockyou",
+      "emitted": 1000000,
+      "unique": 999614,
+      "duplicate_lines": 386,
+      "duplicate_pct": 0.0386
+    },
+    {
+      "method": "PCFG_Weir_pure_c1",
+      "source": "000webhost",
+      "emitted": 1000000,
+      "unique": 999496,
+      "duplicate_lines": 504,
+      "duplicate_pct": 0.0504
+    },
+    {
+      "method": "PCFG_Leet_JointMask",
+      "source": "rockyou",
+      "emitted": 1000000,
+      "unique": 999617,
+      "duplicate_lines": 383,
+      "duplicate_pct": 0.0383
+    },
+    {
+      "method": "PCFG_Leet_JointMask",
+      "source": "000webhost",
+      "emitted": 1000000,
+      "unique": 999449,
+      "duplicate_lines": 551,
+      "duplicate_pct": 0.0551
+    }
+  ]
+}

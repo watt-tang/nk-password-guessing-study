@@ -1,0 +1,185 @@
+{
+  "methods": {
+    "PCFG_Weir_pure_c1": {
+      "rockyou": {
+        "generation": {
+          "source": "rockyou",
+          "method": "PCFG_Weir_pure_c1",
+          "model_load_seconds": 1.204977699992014,
+          "actual_guesses": 100000000,
+          "generation_seconds": 622.5102420999901,
+          "peak_memory_bytes": 134103040,
+          "checkpoints": {
+            "1000000": {
+              "generation_seconds": 5.359333400003379,
+              "peak_memory_bytes": 70111232
+            },
+            "10000000": {
+              "generation_seconds": 63.09838239999954,
+              "peak_memory_bytes": 77684736
+            },
+            "100000000": {
+              "generation_seconds": 622.4864594000101,
+              "peak_memory_bytes": 134098944
+            }
+          }
+        },
+        "generation_and_evaluation_wall_seconds": 625.3456823999877,
+        "candidate_sha256": "8887d5550f2ca4c538e6df516955b83a67c83c2c5a4a17a3e5310af2da0a75b8",
+        "prefix_hashes": {
+          "1000": "ba64200404bb10b4a37b83c72e0ec29a1b826a45488bb6d4470bb83e7c008e0e",
+          "1000000": "c525bc27dd88cb90d5f7ef958cad6c4cedb45020d19e774b142b6066f8c6e2c8",
+          "10000000": "abd9ee153c4b2e4e3a204bd6b88bf8dfb63d4223e5f0024020ec57bb08975f9c",
+          "100000000": "8887d5550f2ca4c538e6df516955b83a67c83c2c5a4a17a3e5310af2da0a75b8"
+        },
+        "concurrent_with_other_run": false
+      },
+      "000webhost": {
+        "generation": {
+          "source": "000webhost",
+          "method": "PCFG_Weir_pure_c1",
+          "model_load_seconds": 2.215308700018795,
+          "actual_guesses": 100000000,
+          "generation_seconds": 564.8183597000025,
+          "peak_memory_bytes": 161841152,
+          "checkpoints": {
+            "1000000": {
+              "generation_seconds": 7.395116200001212,
+              "peak_memory_bytes": 125280256
+            },
+            "10000000": {
+              "generation_seconds": 56.39195699998527,
+              "peak_memory_bytes": 131608576
+            },
+            "100000000": {
+              "generation_seconds": 564.8182041000109,
+              "peak_memory_bytes": 161837056
+            }
+          }
+        },
+        "generation_and_evaluation_wall_seconds": 568.9119115999783,
+        "candidate_sha256": "7d10d464864a43177565bc321ec91e75b677e74ac712d71c95daad52baf5a58c",
+        "prefix_hashes": {
+          "1000": "77751a7a3f6e4c6caff7c3b75277f02d9a8182d11a745cdc5561f477d53e3f81",
+          "1000000": "9c1777c931940694af29a6df78ea77774b2a385859cb3a453b8befc48da0120e",
+          "10000000": "ec89b27b80822017abd93620bd44a3a944c3e31687732ab8a69efec4e50f3bba",
+          "100000000": "7d10d464864a43177565bc321ec91e75b677e74ac712d71c95daad52baf5a58c"
+        },
+        "concurrent_with_other_run": false
+      }
+    },
+    "PCFG_Leet_JointMask": {
+      "rockyou": {
+        "generation": {
+          "source": "rockyou",
+          "method": "PCFG_Leet_JointMask",
+          "model_load_seconds": 1.7810602000099607,
+          "actual_guesses": 100000000,
+          "generation_seconds": 1130.7739106999943,
+          "peak_memory_bytes": 173318144,
+          "checkpoints": {
+            "1000000": {
+              "generation_seconds": 12.924328199995216,
+              "peak_memory_bytes": 154079232
+            },
+            "10000000": {
+              "generation_seconds": 147.46377040000516,
+              "peak_memory_bytes": 154079232
+            },
+            "100000000": {
+              "generation_seconds": 1130.7734989000019,
+              "peak_memory_bytes": 173314048
+            }
+          }
+        },
+        "generation_and_evaluation_wall_seconds": 1135.3264748000074,
+        "candidate_sha256": "ba14dd6d0a0561058a2a5ad50eb9f8a0b78dbc7f4c207274b09524646fd6e922",
+        "prefix_hashes": {
+          "1000": "a7f4d69b8dbb742ab2443f83cc0df639f9ac000a2222bc1cd5ba16c53ba6ae7f",
+          "1000000": "90332408434da0f591870026ba69d5df012af784fa146b1830b287859cee2a16",
+          "10000000": "f24319fde751b7bbc6bd1c4c90d69f2f10b248803e067cc41874c72d5cb08e22",
+          "100000000": "ba14dd6d0a0561058a2a5ad50eb9f8a0b78dbc7f4c207274b09524646fd6e922"
+        },
+        "concurrent_with_other_run": true,
+        "training": {
+          "method": "PCFG_Leet_JointMask",
+          "source": "rockyou",
+          "training_sha256": "bd3938b7d9b8845ab6371d14a7a98de02b9d9c0c6fbb21412ee083147a500b18",
+          "training_records": 1000000,
+          "supported_records": 998975,
+          "structure_types": 9408,
+          "leet_changed_records": 20272,
+          "leet_changed_sections": 20733,
+          "joint_mask_types": 6166,
+          "literal_leet_mask_types": 5314,
+          "training_seconds": 233.0248883999884,
+          "peak_memory_bytes": 346791936,
+          "model_bytes": 22686040,
+          "counts_sha256": "9a46d5fafa8c2f398b3622352319576c4f69210462ac83a1523abf9b6b056634",
+          "implementation_sha256": "9d430fc27de5feca6fcd3b1381b0137795c1cd4a00a95a1d74c4c7a4c11a6a2d",
+          "disabled_leet_control": {
+            "all_original_structure_probabilities_match": true,
+            "all_original_terminal_probabilities_match": true,
+            "terminal_tables_checked": 131
+          }
+        }
+      },
+      "000webhost": {
+        "generation": {
+          "source": "000webhost",
+          "method": "PCFG_Leet_JointMask",
+          "model_load_seconds": 3.477560600003926,
+          "actual_guesses": 100000000,
+          "generation_seconds": 1025.2229588000046,
+          "peak_memory_bytes": 239280128,
+          "checkpoints": {
+            "1000000": {
+              "generation_seconds": 19.41713390001678,
+              "peak_memory_bytes": 236433408
+            },
+            "10000000": {
+              "generation_seconds": 139.6178792999999,
+              "peak_memory_bytes": 236433408
+            },
+            "100000000": {
+              "generation_seconds": 1025.22259640001,
+              "peak_memory_bytes": 239280128
+            }
+          }
+        },
+        "generation_and_evaluation_wall_seconds": 1032.1508279999834,
+        "candidate_sha256": "8edcaa5a8b36e7688f79921ef0b3706164e826809229c7d982c0618ad48b4a6f",
+        "prefix_hashes": {
+          "1000": "d8248efe600e927cd02430d8353eb91079af76df3e007fd526ff80db13697551",
+          "1000000": "7624e1f35053cb17af129f62a225ba9af131bf15fb9640acd643fb5ec732c5d1",
+          "10000000": "44014456a42b3ef3ef63478c5b3ee8f1658374bcf421e19e3aac75a3f7e6e122",
+          "100000000": "8edcaa5a8b36e7688f79921ef0b3706164e826809229c7d982c0618ad48b4a6f"
+        },
+        "concurrent_with_other_run": true,
+        "training": {
+          "method": "PCFG_Leet_JointMask",
+          "source": "000webhost",
+          "training_sha256": "b814f35a1a8edd67659796115d96c32748e7338490655009df032c51e9ace161",
+          "training_records": 1000000,
+          "supported_records": 998052,
+          "structure_types": 23687,
+          "leet_changed_records": 151310,
+          "leet_changed_sections": 157787,
+          "joint_mask_types": 75668,
+          "literal_leet_mask_types": 65055,
+          "training_seconds": 292.9565748999885,
+          "peak_memory_bytes": 553578496,
+          "model_bytes": 35756316,
+          "counts_sha256": "dc497db8d572785324592ba807039b4d3b8d27840b021ca8cc8a4e0c8d723284",
+          "implementation_sha256": "9d430fc27de5feca6fcd3b1381b0137795c1cd4a00a95a1d74c4c7a4c11a6a2d",
+          "disabled_leet_control": {
+            "all_original_structure_probabilities_match": true,
+            "all_original_terminal_probabilities_match": true,
+            "terminal_tables_checked": 124
+          }
+        }
+      }
+    }
+  },
+  "note": "New generation clocks include stdout/evaluator backpressure and the recorded concurrent run workload. Baseline times are imported historical measurements, not a controlled isolated speed comparison. Leet training cost includes rebuilding/checking original structure and terminal statistics, in addition to new model training; old baseline training peak memory was not recorded. Feature profiling may overlap generation. No GPU used."
+}

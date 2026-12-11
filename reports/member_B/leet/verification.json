@@ -1,0 +1,43 @@
+{
+  "all_methods_ranking_ready": true,
+  "best_method": "PCFG_Leet_JointMask",
+  "official_metric_rows": 48,
+  "full_streams_audited": 4,
+  "guesses_each": 100000000,
+  "feature_checks": [
+    {
+      "source": "rockyou",
+      "method": "PCFG_Weir_pure_c1",
+      "saved_candidate_sha256_equal": true,
+      "all_site_checkpoint_dimension_totals_match": true,
+      "groups": 936
+    },
+    {
+      "source": "rockyou",
+      "method": "PCFG_Leet_JointMask",
+      "saved_candidate_sha256_equal": true,
+      "all_site_checkpoint_dimension_totals_match": true,
+      "groups": 936
+    },
+    {
+      "source": "000webhost",
+      "method": "PCFG_Weir_pure_c1",
+      "saved_candidate_sha256_equal": true,
+      "all_site_checkpoint_dimension_totals_match": true,
+      "groups": 939
+    },
+    {
+      "source": "000webhost",
+      "method": "PCFG_Leet_JointMask",
+      "saved_candidate_sha256_equal": true,
+      "all_site_checkpoint_dimension_totals_match": true,
+      "groups": 939
+    }
+  ],
+  "feature_profile_sha256": "0c5ef5f4a58a84acc5e07c8afafe70cba7be5ebf0568a9d0829c9d80c227ec18",
+  "frozen_config_sha256": "2635022deed2b8b9191e9fda55e30560d3c6eb66697b59ac5d202326aa6afe5d",
+  "data_fingerprint": "7cd00ba8b0d7e57dfbda3afc2ed07a016a7d60faefe8731382f1ae69bcda510d",
+  "report_source_sha256": "363811b299bf2227dd328d6cece509ebdd62557eb54dbc0a9f0081cfd41cfd41",
+  "improved_scenarios_10M": 3,
+  "declined_scenarios_10M": 5
+}

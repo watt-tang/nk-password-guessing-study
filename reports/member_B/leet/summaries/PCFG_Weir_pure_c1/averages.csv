@@ -1,0 +1,4 @@
+guesses,complete,overall_pct,same_site_pct,cross_site_pct
+1000000,True,2.565875,3.3545,2.303
+10000000,True,7.00875,10.209,5.942
+100000000,True,12.776,17.241,11.287666666666667

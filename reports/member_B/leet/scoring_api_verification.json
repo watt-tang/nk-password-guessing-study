@@ -1,0 +1,18 @@
+{
+  "test_targets_read": false,
+  "canonical_not_marginal": true,
+  "checks": [
+    {
+      "source": "rockyou",
+      "training_records_sampled": 1000,
+      "canonical_positive": 1000,
+      "unsupported_zero": 0
+    },
+    {
+      "source": "000webhost",
+      "training_records_sampled": 1000,
+      "canonical_positive": 999,
+      "unsupported_zero": 1
+    }
+  ]
+}

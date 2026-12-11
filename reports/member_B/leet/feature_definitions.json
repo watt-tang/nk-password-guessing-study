@@ -1,0 +1,24 @@
+{
+  "length": "1-4, 5-8, 9-12, 13-16, 17-24, 25-32; ASCII characters",
+  "composition": "disjoint lower/upper/mixed letters, digits, special-only, letters+digits, letters+special, digits+special, all-three; ordinary spaces are special",
+  "character_structure": "maximal A(letter), D(digit), S(other printable ASCII) runs, with lengths; common across all methods/sources",
+  "grammar_structure": "Canonical NEW Leet parser with original-source multiword vocabulary; the same source-specific grouping is applied to both guessers; not the old positional-PCFG grammar grouping",
+  "adjacent_character_repeat": "at least one pair of identical adjacent characters",
+  "substring_repeat": "any immediately consecutive repeated unit of length >=2, at least two copies; overlaps with adjacent repeat are allowed",
+  "rare_structure_grouping": "within each training source/test site, character_structure and grammar_structure categories with fewer than 100 targets are pooled as other_small_groups; based on denominators only, never hits",
+  "denominator": "number of distinct targets in this test site and feature category, not 100000 except the all-target total",
+  "use": "offline explanation only; never select generation parameters or target-specific rules from these results",
+  "leet_structure_training_frequency": "Canonical NEW structure frequency in the source-specific Leet training model: unseen,1-4,5-49,50+,unsupported",
+  "contains_internal_leet": "yes iff the NEW canonical parser labels an A fragment containing a folded mapping character; earlier keyboard/year/context/email/website passes take precedence",
+  "dimensions": [
+    "length",
+    "composition",
+    "character_structure",
+    "adjacent_character_repeat",
+    "substring_repeat",
+    "grammar_structure",
+    "leet_structure_training_frequency",
+    "contains_internal_leet"
+  ],
+  "structure_interpretation": "Canonical path only; unseen canonical structure does not prove absolute marginal unreachability"
+}

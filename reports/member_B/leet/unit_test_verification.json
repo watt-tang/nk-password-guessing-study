@@ -1,0 +1,22 @@
+{
+  "command": [
+    "D:\\人工智能数据与模型安全\\.tools\\python312\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "src/models/pcfg",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "tests_passed": 28,
+  "log_sha256": "63dcbf6355457104ac55a69c542aa5651b9ef0c16d52caf35685a8aae2ac33d1",
+  "source_hashes": {
+    "leet_model.py": "9d430fc27de5feca6fcd3b1381b0137795c1cd4a00a95a1d74c4c7a4c11a6a2d",
+    "leet_cli.py": "1b92299d76e9122899aecdf5f33f715558745f8d37b53fa29f48e221c5289671",
+    "leet_experiment.py": "c03765408a67c51562efecb0164702930f3cd808482a326c28e3bd5bc72034e7",
+    "test_leet.py": "fa58c5f02350cc4e0ceaca7eba58a670117fa36120fe2fa96d724161bc7f2e9f"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "test_files_opened": false,
+  "source_hashes": {
+    "leet_model.py": "9d430fc27de5feca6fcd3b1381b0137795c1cd4a00a95a1d74c4c7a4c11a6a2d",
+    "leet_cli.py": "1b92299d76e9122899aecdf5f33f715558745f8d37b53fa29f48e221c5289671",
+    "leet_experiment.py": "c03765408a67c51562efecb0164702930f3cd808482a326c28e3bd5bc72034e7",
+    "test_leet.py": "fa58c5f02350cc4e0ceaca7eba58a670117fa36120fe2fa96d724161bc7f2e9f"
+  },
+  "model_hashes": {
+    "rockyou": "9a46d5fafa8c2f398b3622352319576c4f69210462ac83a1523abf9b6b056634",
+    "000webhost": "dc497db8d572785324592ba807039b4d3b8d27840b021ca8cc8a4e0c8d723284"
+  },
+  "checks": [
+    {
+      "source": "rockyou",
+      "control": true,
+      "valid_guesses": 100000,
+      "sha256": "db50e62c43695a97b9927fae4480794a3dc83661326453335b9e164c881e19b3",
+      "repeat_1000_equal": true,
+      "baseline_100k_byte_equal": true
+    },
+    {
+      "source": "rockyou",
+      "control": false,
+      "valid_guesses": 100000,
+      "sha256": "827f2fbb76f55734f1ecb81c8822153bacdd0a525df28e47029c9e1431989ef9",
+      "repeat_1000_equal": true,
+      "baseline_100k_byte_equal": null
+    },
+    {
+      "source": "000webhost",
+      "control": true,
+      "valid_guesses": 100000,
+      "sha256": "ebd4fc9feb009efa6430bddbed7322d048b1489d8efb555321f005f0834c688b",
+      "repeat_1000_equal": true,
+      "baseline_100k_byte_equal": true
+    },
+    {
+      "source": "000webhost",
+      "control": false,
+      "valid_guesses": 100000,
+      "sha256": "d6a416c922204fa70f31e28dcf182bac05c0f8700b7342d7b4ac5ffceb362473",
+      "repeat_1000_equal": true,
+      "baseline_100k_byte_equal": null
+    }
+  ]
+}

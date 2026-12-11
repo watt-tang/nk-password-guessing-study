@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="580" viewBox="0 0 1100 580">
+<rect width="100%" height="100%" fill="white"/>
+<text x="75" y="32" font-family="Arial" font-size="20">Leet PCFG feature profile: character_structure</text>
+<text x="75" y="54" font-family="Arial" font-size="12">Pooled feature hit rate, 10M guesses in each of 8 scenarios; not the official macro ranking.</text>
+<path d="M75 390.0 H1050" stroke="#e2e8f0"/>
+<text x="66" y="394.0" text-anchor="end" font-family="Arial" font-size="12">0.0%</text>
+<path d="M75 330.0 H1050" stroke="#e2e8f0"/>
+<text x="66" y="334.0" text-anchor="end" font-family="Arial" font-size="12">6.8%</text>
+<path d="M75 270.0 H1050" stroke="#e2e8f0"/>
+<text x="66" y="274.0" text-anchor="end" font-family="Arial" font-size="12">13.5%</text>
+<path d="M75 210.0 H1050" stroke="#e2e8f0"/>
+<text x="66" y="214.0" text-anchor="end" font-family="Arial" font-size="12">20.3%</text>
+<path d="M75 150.0 H1050" stroke="#e2e8f0"/>
+<text x="66" y="154.0" text-anchor="end" font-family="Arial" font-size="12">27.0%</text>
+<path d="M75 90.0 H1050" stroke="#e2e8f0"/>
+<text x="66" y="94.0" text-anchor="end" font-family="Arial" font-size="12">33.8%</text>
+<rect x="89.62" y="377.48" width="25.00" height="12.52" fill="#2563eb"><title>PCFG_Weir_pure_c1: 1.41129%</title></rect>
+<rect x="115.62" y="376.74" width="25.00" height="13.26" fill="#e8790a"><title>PCFG_Leet_JointMask: 1.49395%</title></rect>
+<text transform="translate(115.62,410) rotate(28)" font-family="Arial" font-size="12">other_small_groups</text>
+<rect x="170.88" y="353.79" width="25.00" height="36.21" fill="#2563eb"><title>PCFG_Weir_pure_c1: 4.08156%</title></rect>
+<rect x="196.88" y="340.61" width="25.00" height="49.39" fill="#e8790a"><title>PCFG_Leet_JointMask: 5.56702%</title></rect>
+<text transform="translate(196.88,410) rotate(28)" font-family="Arial" font-size="12">A8</text>
+<rect x="252.12" y="129.13" width="25.00" height="260.87" fill="#2563eb"><title>PCFG_Weir_pure_c1: 29.40150%</title></rect>
+<rect x="278.12" y="134.44" width="25.00" height="255.56" fill="#e8790a"><title>PCFG_Leet_JointMask: 28.80299%</title></rect>
+<text transform="translate(278.12,410) rotate(28)" font-family="Arial" font-size="12">A6D2</text>
+<rect x="333.38" y="333.63" width="25.00" height="56.37" fill="#2563eb"><title>PCFG_Weir_pure_c1: 6.35287%</title></rect>
+<rect x="359.38" y="294.07" width="25.00" height="95.93" fill="#e8790a"><title>PCFG_Leet_JointMask: 10.81163%</title></rect>
+<text transform="translate(359.38,410) rotate(28)" font-family="Arial" font-size="12">A6</text>
+<rect x="414.62" y="360.40" width="25.00" height="29.60" fill="#2563eb"><title>PCFG_Weir_pure_c1: 3.33595%</title></rect>
+<rect x="440.62" y="353.66" width="25.00" height="36.34" fill="#e8790a"><title>PCFG_Leet_JointMask: 4.09571%</title></rect>
+<text transform="translate(440.62,410) rotate(28)" font-family="Arial" font-size="12">A9</text>
+<rect x="495.88" y="383.48" width="25.00" height="6.52" fill="#2563eb"><title>PCFG_Weir_pure_c1: 0.73517%</title></rect>
+<rect x="521.88" y="383.83" width="25.00" height="6.17" fill="#e8790a"><title>PCFG_Leet_JointMask: 0.69578%</title></rect>
+<text transform="translate(521.88,410) rotate(28)" font-family="Arial" font-size="12">D8</text>
+<rect x="577.12" y="349.10" width="25.00" height="40.90" fill="#2563eb"><title>PCFG_Weir_pure_c1: 4.60964%</title></rect>
+<rect x="603.12" y="324.93" width="25.00" height="65.07" fill="#e8790a"><title>PCFG_Leet_JointMask: 7.33352%</title></rect>
+<text transform="translate(603.12,410) rotate(28)" font-family="Arial" font-size="12">A7</text>
+<rect x="658.38" y="389.27" width="25.00" height="0.73" fill="#2563eb"><title>PCFG_Weir_pure_c1: 0.08234%</title></rect>
+<rect x="684.38" y="389.31" width="25.00" height="0.69" fill="#e8790a"><title>PCFG_Leet_JointMask: 0.07750%</title></rect>
+<text transform="translate(684.38,410) rotate(28)" font-family="Arial" font-size="12">D9</text>
+<rect x="739.62" y="373.47" width="25.00" height="16.53" fill="#2563eb"><title>PCFG_Weir_pure_c1: 1.86283%</title></rect>
+<rect x="765.62" y="369.20" width="25.00" height="20.80" fill="#e8790a"><title>PCFG_Leet_JointMask: 2.34441%</title></rect>
+<text transform="translate(765.62,410) rotate(28)" font-family="Arial" font-size="12">A10</text>
+<rect x="820.88" y="388.29" width="25.00" height="1.71" fill="#2563eb"><title>PCFG_Weir_pure_c1: 0.19260%</title></rect>
+<rect x="846.88" y="388.29" width="25.00" height="1.71" fill="#e8790a"><title>PCFG_Leet_JointMask: 0.19260%</title></rect>
+<text transform="translate(846.88,410) rotate(28)" font-family="Arial" font-size="12">D7</text>
+<rect x="902.12" y="354.18" width="25.00" height="35.82" fill="#2563eb"><title>PCFG_Weir_pure_c1: 4.03707%</title></rect>
+<rect x="928.12" y="354.23" width="25.00" height="35.77" fill="#e8790a"><title>PCFG_Leet_JointMask: 4.03165%</title></rect>
+<text transform="translate(928.12,410) rotate(28)" font-family="Arial" font-size="12">D6</text>
+<rect x="983.38" y="201.73" width="25.00" height="188.27" fill="#2563eb"><title>PCFG_Weir_pure_c1: 21.21914%</title></rect>
+<rect x="1009.38" y="206.03" width="25.00" height="183.97" fill="#e8790a"><title>PCFG_Leet_JointMask: 20.73413%</title></rect>
+<text transform="translate(1009.38,410) rotate(28)" font-family="Arial" font-size="12">A7D2</text>
+<text x="75" y="535" fill="#2563eb" font-family="Arial" font-size="14">PCFG_Weir_pure_c1</text>
+<text x="75" y="555" fill="#e8790a" font-family="Arial" font-size="14">PCFG_Leet_JointMask</text>
+</svg>

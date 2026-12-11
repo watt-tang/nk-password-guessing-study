@@ -1,0 +1,58 @@
+{
+  "method": "PCFG_Leet_JointMask",
+  "baseline": "PCFG_Weir_pure_c1",
+  "changed_feature": "interior ASCII Leet folding and joint case/literal realization masks",
+  "mapping": {
+    "0": "o",
+    "1": "i",
+    "3": "e",
+    "4": "a",
+    "5": "s",
+    "7": "t",
+    "@": "a",
+    "$": "s",
+    "!": "i"
+  },
+  "alpha_run_regex": "[A-Za-z](?:[A-Za-z013457@$!]*[A-Za-z])?",
+  "mask": "joint L/U or literal Leet character, positional, shared by folded alpha length",
+  "multiword": "same algorithm, parameters and original unmodified training records as baseline",
+  "fixed_early_passes": [
+    "keyboard",
+    "email",
+    "website",
+    "year",
+    "context"
+  ],
+  "external_vocabulary": false,
+  "markov": false,
+  "position_conditioning": false,
+  "test_feedback": false,
+  "parameter_sweep": false,
+  "duplicates": "all emitted lines count, including duplicate derivations",
+  "enumeration": "pinned upstream queue, descending derivation probability",
+  "scoring": "canonical derivation, not marginal probability or absolute reachability",
+  "budgets": [
+    1000000,
+    10000000,
+    100000000
+  ],
+  "sources": [
+    "rockyou",
+    "000webhost"
+  ],
+  "source_hashes": {
+    "leet_model.py": "9d430fc27de5feca6fcd3b1381b0137795c1cd4a00a95a1d74c4c7a4c11a6a2d",
+    "leet_cli.py": "1b92299d76e9122899aecdf5f33f715558745f8d37b53fa29f48e221c5289671",
+    "leet_experiment.py": "c03765408a67c51562efecb0164702930f3cd808482a326c28e3bd5bc72034e7",
+    "test_leet.py": "fa58c5f02350cc4e0ceaca7eba58a670117fa36120fe2fa96d724161bc7f2e9f"
+  },
+  "model_hashes": {
+    "rockyou": "9a46d5fafa8c2f398b3622352319576c4f69210462ac83a1523abf9b6b056634",
+    "000webhost": "dc497db8d572785324592ba807039b4d3b8d27840b021ca8cc8a4e0c8d723284"
+  },
+  "old_baseline_config_sha256": "f238a0083738b791674c39b06621ad6864e9bf9b550f7ac686ee9e57f949b42c",
+  "team_manifest_sha256": "27f78d977fcefe6a9f4599ee06b6873b53059aa60be214e75f2c09a91b58719a",
+  "upstream_commit": "b04bbdadfe8928fd1287fa73ad1aa46a297ff83a",
+  "engineering_reference": "https://github.com/Cynosureprime/Cpcfg/tree/257922de4af2c53f6458a3286009646b074a6024",
+  "replication_scope": "Own engineering variant; joint masks differ from Cpcfg separate case/leet masks and TIFS paper post-processing"
+}

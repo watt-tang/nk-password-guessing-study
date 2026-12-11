@@ -1,0 +1,37 @@
+{
+  "data_fingerprint": "7cd00ba8b0d7e57dfbda3afc2ed07a016a7d60faefe8731382f1ae69bcda510d",
+  "profile_sha256": "0c5ef5f4a58a84acc5e07c8afafe70cba7be5ebf0568a9d0829c9d80c227ec18",
+  "no_feedback_to_generation": true,
+  "checks": [
+    {
+      "source": "rockyou",
+      "method": "PCFG_Weir_pure_c1",
+      "saved_candidate_sha256_equal": true,
+      "all_site_checkpoint_dimension_totals_match": true,
+      "groups": 936
+    },
+    {
+      "source": "rockyou",
+      "method": "PCFG_Leet_JointMask",
+      "saved_candidate_sha256_equal": true,
+      "all_site_checkpoint_dimension_totals_match": true,
+      "groups": 936
+    },
+    {
+      "source": "000webhost",
+      "method": "PCFG_Weir_pure_c1",
+      "saved_candidate_sha256_equal": true,
+      "all_site_checkpoint_dimension_totals_match": true,
+      "groups": 939
+    },
+    {
+      "source": "000webhost",
+      "method": "PCFG_Leet_JointMask",
+      "saved_candidate_sha256_equal": true,
+      "all_site_checkpoint_dimension_totals_match": true,
+      "groups": 939
+    }
+  ],
+  "elapsed_seconds_including_wait": 1458.22673200001,
+  "peak_memory_bytes": 611246080
+}
