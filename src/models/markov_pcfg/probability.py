@@ -3,6 +3,7 @@
 from collections.abc import Mapping
 from itertools import product
 from math import exp, fsum, isclose, isfinite, log
+from typing import Protocol
 
 
 type Event = tuple[int, int, int, int]
@@ -14,6 +15,16 @@ GROUPS = {
     structure: tuple(event for event in EVENTS if (event[0], event[-1]) == structure)
     for structure in STRUCTURES
 }
+
+
+class MarkovModel(Protocol):
+    def sequence_probability(self, event: Event) -> float: ...
+
+
+class PCFGModel(Protocol):
+    def structure_probability(self, structure: Structure) -> float: ...
+
+    def terminal_probability(self, event: Event) -> float: ...
 
 
 def validate_distribution[K](probabilities: Mapping[K, float], support: tuple[K, ...]) -> None:
@@ -38,6 +49,10 @@ class MarkovAdapter:
                 raise ValueError(f"Markov 在结构 {structure} 上的概率为零，无法条件化")
             self.conditional.update({event: marginal[event] / group_mass for event in group})
 
+    @classmethod
+    def from_model(cls, model: MarkovModel) -> "MarkovAdapter":
+        return cls({event: model.sequence_probability(event) for event in EVENTS})
+
 
 class PCFGAdapter:
     """接收结构先验及终结符条件概率，保留独立 PCFG 的概率定义。"""
@@ -52,6 +67,13 @@ class PCFGAdapter:
             validate_distribution({event: terminals[event] for event in group}, group)
         self.prior = dict(prior)
         self.terminals = dict(terminals)
+
+    @classmethod
+    def from_model(cls, model: PCFGModel) -> "PCFGAdapter":
+        return cls(
+            {structure: model.structure_probability(structure) for structure in STRUCTURES},
+            {event: model.terminal_probability(event) for event in EVENTS},
+        )
 
 
 def multiply(
