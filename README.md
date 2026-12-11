@@ -27,3 +27,16 @@ py -3.12 scripts/prepare_dataset.py --verify
 下载链接和引用信息见 [MAYA 官方 README](https://github.com/williamcorrias/MAYA-Password-Benchmarking#datasets) 和 [官方下载脚本](https://github.com/williamcorrias/MAYA-Password-Benchmarking/blob/e529a09585301ee7f8d53e9489615a057c499b6c/script/utils/download_raw_data.py)。四份数据在上游均标记为 `formatted`，使用压缩包中的原始 pickle 字节。原始数据和生成的口令字典应保留在本地，项目的 `.gitignore` 已排除这些文件。
 
 完成数据验证后，MAYA 工作树中的无关文件已移入 Windows 回收站。保留了上游 Git 元数据、来源和引用说明、许可文件及下载代码。逐项清理记录见 [maya_cleanup.json](reports/maya_cleanup.json)。
+
+## C 模块：Markov-PCFG 真实八场景实验
+
+在数据集生成并验证后，C 模块可以直接运行课程要求的 8 个训练—测试组合，并在 1M、10M、100M 猜测点统计成功率。默认使用已验证的 closed-vocabulary Markov-PCFG 配置：
+
+    $venv = Join-Path $env:TEMP 'nk-markov-pcfg-run-venv'
+    py -3.12 -m venv $venv
+    $python = Join-Path $venv 'Scripts\python.exe'
+    & $python -m pip install -r configs/markov_pcfg/requirements.txt
+    & $python -m unittest discover -s tests -v
+    & $python scripts/run_markov_pcfg_benchmark.py --max-guesses 100000000
+
+运行需要 Python 3.12 和可用的 g++。结果写入 results/markov_pcfg/real_benchmark.json、CSV 及 SVG 曲线，报告写入 reports/member_C/real_benchmark.md。原始口令和候选列表不会写入结果文件。可用 --beam-width 2000 试验 Markov beam 终结符扩展；默认 --beam-width 0 对应当前正式报告结果。详细方法、八场景结果、课件参考基线和限制见 [C 模块真实实验报告](reports/member_C/real_benchmark.md)。

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="660" viewBox="0 0 1120 660">
+<rect width="100%" height="100%" fill="white"/>
+<text x="560.0" y="32" font-size="20" text-anchor="middle" font-weight="bold" font-family="Arial, sans-serif">C Markov-PCFG: eight scenario success curves</text>
+<line x1="82" y1="578.0" x2="860" y2="578.0" stroke="#dddddd" stroke-width="1"/>
+<text x="70" y="583.0" font-size="12" text-anchor="end" font-weight="normal" font-family="Arial, sans-serif">0%</text>
+<line x1="82" y1="527.0" x2="860" y2="527.0" stroke="#dddddd" stroke-width="1"/>
+<text x="70" y="532.0" font-size="12" text-anchor="end" font-weight="normal" font-family="Arial, sans-serif">2%</text>
+<line x1="82" y1="476.0" x2="860" y2="476.0" stroke="#dddddd" stroke-width="1"/>
+<text x="70" y="481.0" font-size="12" text-anchor="end" font-weight="normal" font-family="Arial, sans-serif">4%</text>
+<line x1="82" y1="425.0" x2="860" y2="425.0" stroke="#dddddd" stroke-width="1"/>
+<text x="70" y="430.0" font-size="12" text-anchor="end" font-weight="normal" font-family="Arial, sans-serif">6%</text>
+<line x1="82" y1="374.0" x2="860" y2="374.0" stroke="#dddddd" stroke-width="1"/>
+<text x="70" y="379.0" font-size="12" text-anchor="end" font-weight="normal" font-family="Arial, sans-serif">8%</text>
+<line x1="82" y1="323.0" x2="860" y2="323.0" stroke="#dddddd" stroke-width="1"/>
+<text x="70" y="328.0" font-size="12" text-anchor="end" font-weight="normal" font-family="Arial, sans-serif">10%</text>
+<line x1="82" y1="272.0" x2="860" y2="272.0" stroke="#dddddd" stroke-width="1"/>
+<text x="70" y="277.0" font-size="12" text-anchor="end" font-weight="normal" font-family="Arial, sans-serif">12%</text>
+<line x1="82" y1="221.0" x2="860" y2="221.0" stroke="#dddddd" stroke-width="1"/>
+<text x="70" y="226.0" font-size="12" text-anchor="end" font-weight="normal" font-family="Arial, sans-serif">14%</text>
+<line x1="82" y1="170.0" x2="860" y2="170.0" stroke="#dddddd" stroke-width="1"/>
+<text x="70" y="175.0" font-size="12" text-anchor="end" font-weight="normal" font-family="Arial, sans-serif">16%</text>
+<line x1="82" y1="119.0" x2="860" y2="119.0" stroke="#dddddd" stroke-width="1"/>
+<text x="70" y="124.0" font-size="12" text-anchor="end" font-weight="normal" font-family="Arial, sans-serif">18%</text>
+<line x1="82" y1="68.0" x2="860" y2="68.0" stroke="#dddddd" stroke-width="1"/>
+<text x="70" y="73.0" font-size="12" text-anchor="end" font-weight="normal" font-family="Arial, sans-serif">20%</text>
+<line x1="82.0" y1="68" x2="82.0" y2="578" stroke="#eeeeee" stroke-width="1"/>
+<text x="82.0" y="604" font-size="13" text-anchor="middle" font-weight="normal" font-family="Arial, sans-serif">1M</text>
+<line x1="471.0" y1="68" x2="471.0" y2="578" stroke="#eeeeee" stroke-width="1"/>
+<text x="471.0" y="604" font-size="13" text-anchor="middle" font-weight="normal" font-family="Arial, sans-serif">10M</text>
+<line x1="860.0" y1="68" x2="860.0" y2="578" stroke="#eeeeee" stroke-width="1"/>
+<text x="860.0" y="604" font-size="13" text-anchor="middle" font-weight="normal" font-family="Arial, sans-serif">100M</text>
+<line x1="82" y1="68" x2="82" y2="578" stroke="#333333"/>
+<line x1="82" y1="578" x2="860" y2="578" stroke="#333333"/>
+<text x="471.0" y="640" font-size="14" text-anchor="middle" font-weight="normal" font-family="Arial, sans-serif">Guess count</text>
+<text x="20" y="323.0" font-size="14" font-family="Arial, sans-serif" text-anchor="middle" transform="rotate(-90 20 323.0)">Success rate</text>
+<polyline points="82.0,493.7 471.0,295.1 860.0,112.1" fill="none" stroke="#1f77b4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="82.0" cy="493.7" r="4.5" fill="#1f77b4"/>
+<circle cx="471.0" cy="295.1" r="4.5" fill="#1f77b4"/>
+<circle cx="860.0" cy="112.1" r="4.5" fill="#1f77b4"/>
+<line x1="882" y1="89" x2="908" y2="89" stroke="#1f77b4" stroke-width="3"/>
+<text x="916" y="94" font-size="12" text-anchor="start" font-weight="normal" font-family="Arial, sans-serif">1: rockyou → rockyou</text>
+<polyline points="82.0,537.6 471.0,435.8 860.0,311.4" fill="none" stroke="#ff7f0e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="82.0" cy="537.6" r="4.5" fill="#ff7f0e"/>
+<circle cx="471.0" cy="435.8" r="4.5" fill="#ff7f0e"/>
+<circle cx="860.0" cy="311.4" r="4.5" fill="#ff7f0e"/>
+<line x1="882" y1="114" x2="908" y2="114" stroke="#ff7f0e" stroke-width="3"/>
+<text x="916" y="119" font-size="12" text-anchor="start" font-weight="normal" font-family="Arial, sans-serif">2: rockyou → 000webhost</text>
+<polyline points="82.0,564.5 471.0,539.7 860.0,484.6" fill="none" stroke="#2ca02c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="82.0" cy="564.5" r="4.5" fill="#2ca02c"/>
+<circle cx="471.0" cy="539.7" r="4.5" fill="#2ca02c"/>
+<circle cx="860.0" cy="484.6" r="4.5" fill="#2ca02c"/>
+<line x1="882" y1="139" x2="908" y2="139" stroke="#2ca02c" stroke-width="3"/>
+<text x="916" y="144" font-size="12" text-anchor="start" font-weight="normal" font-family="Arial, sans-serif">3: rockyou → taobao</text>
+<polyline points="82.0,456.6 471.0,327.2 860.0,186.0" fill="none" stroke="#d62728" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="82.0" cy="456.6" r="4.5" fill="#d62728"/>
+<circle cx="471.0" cy="327.2" r="4.5" fill="#d62728"/>
+<circle cx="860.0" cy="186.0" r="4.5" fill="#d62728"/>
+<line x1="882" y1="164" x2="908" y2="164" stroke="#d62728" stroke-width="3"/>
+<text x="916" y="169" font-size="12" text-anchor="start" font-weight="normal" font-family="Arial, sans-serif">4: rockyou → libero</text>
+<polyline points="82.0,536.2 471.0,428.5 860.0,254.0" fill="none" stroke="#9467bd" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="82.0" cy="536.2" r="4.5" fill="#9467bd"/>
+<circle cx="471.0" cy="428.5" r="4.5" fill="#9467bd"/>
+<circle cx="860.0" cy="254.0" r="4.5" fill="#9467bd"/>
+<line x1="882" y1="189" x2="908" y2="189" stroke="#9467bd" stroke-width="3"/>
+<text x="916" y="194" font-size="12" text-anchor="start" font-weight="normal" font-family="Arial, sans-serif">5: 000webhost → rockyou</text>
+<polyline points="82.0,508.6 471.0,390.5 860.0,257.5" fill="none" stroke="#8c564b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="82.0" cy="508.6" r="4.5" fill="#8c564b"/>
+<circle cx="471.0" cy="390.5" r="4.5" fill="#8c564b"/>
+<circle cx="860.0" cy="257.5" r="4.5" fill="#8c564b"/>
+<line x1="882" y1="214" x2="908" y2="214" stroke="#8c564b" stroke-width="3"/>
+<text x="916" y="219" font-size="12" text-anchor="start" font-weight="normal" font-family="Arial, sans-serif">6: 000webhost → 000webhost</text>
+<polyline points="82.0,561.5 471.0,531.4 860.0,453.3" fill="none" stroke="#e377c2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="82.0" cy="561.5" r="4.5" fill="#e377c2"/>
+<circle cx="471.0" cy="531.4" r="4.5" fill="#e377c2"/>
+<circle cx="860.0" cy="453.3" r="4.5" fill="#e377c2"/>
+<line x1="882" y1="239" x2="908" y2="239" stroke="#e377c2" stroke-width="3"/>
+<text x="916" y="244" font-size="12" text-anchor="start" font-weight="normal" font-family="Arial, sans-serif">7: 000webhost → taobao</text>
+<polyline points="82.0,500.6 471.0,350.4 860.0,119.4" fill="none" stroke="#7f7f7f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="82.0" cy="500.6" r="4.5" fill="#7f7f7f"/>
+<circle cx="471.0" cy="350.4" r="4.5" fill="#7f7f7f"/>
+<circle cx="860.0" cy="119.4" r="4.5" fill="#7f7f7f"/>
+<line x1="882" y1="264" x2="908" y2="264" stroke="#7f7f7f" stroke-width="3"/>
+<text x="916" y="269" font-size="12" text-anchor="start" font-weight="normal" font-family="Arial, sans-serif">8: 000webhost → libero</text>
+</svg>

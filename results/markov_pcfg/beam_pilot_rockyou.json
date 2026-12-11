@@ -1,0 +1,252 @@
+{
+  "scope": "official_eight_scenario_beam_expanded_markov_pcfg",
+  "dataset_seed": 20261106,
+  "validation_seed": 20261211,
+  "max_guesses": 1000000,
+  "checkpoints": [
+    1000000,
+    10000000,
+    100000000
+  ],
+  "test_record_counts": {
+    "rockyou": 100000,
+    "000webhost": 100000,
+    "taobao": 100000,
+    "libero": 100000
+  },
+  "training": {
+    "rockyou": {
+      "model": {
+        "training_records": 1000000,
+        "observed_structures": 15894,
+        "segment_vocabularies": 107,
+        "observed_unique_segments": 507239,
+        "candidate_terminal_vocabulary": 690254,
+        "markov_generated_terminal_candidates": 183015,
+        "candidate_space_size_capped_at_2^63_minus_1": 9223372036854775807,
+        "markov_order": 4,
+        "markov_beam_width_per_class_length": 2000,
+        "markov_terminal_fusion_weight": 0.25,
+        "pcfg_terminal_fusion_weight": 0.75,
+        "smoothing": 0.5,
+        "backoff_strength": 8.0,
+        "structure_smoothing": 0.5
+      },
+      "validation": {
+        "seed": 20261211,
+        "validation_fraction": 0.1,
+        "validation_records": 100003,
+        "fitting_records": 899997,
+        "validation_unique_passwords": 72590,
+        "selected_order": 4,
+        "selected_markov_weight": 0.25,
+        "selected_validation_nll": 15.940734412902092,
+        "validation_coverage_pct": 50.199494015179546,
+        "grid": [
+          {
+            "order": 1,
+            "markov_weight": 0.0,
+            "records": 100003,
+            "supported_records": 49796,
+            "coverage_pct": 49.794506164815054,
+            "mean_nll_supported": 15.997792659331544
+          },
+          {
+            "order": 1,
+            "markov_weight": 0.25,
+            "records": 100003,
+            "supported_records": 49796,
+            "coverage_pct": 49.794506164815054,
+            "mean_nll_supported": 16.36774008906336
+          },
+          {
+            "order": 1,
+            "markov_weight": 0.5,
+            "records": 100003,
+            "supported_records": 49796,
+            "coverage_pct": 49.794506164815054,
+            "mean_nll_supported": 17.10118427848264
+          },
+          {
+            "order": 1,
+            "markov_weight": 0.75,
+            "records": 100003,
+            "supported_records": 49796,
+            "coverage_pct": 49.794506164815054,
+            "mean_nll_supported": 18.193462401853303
+          },
+          {
+            "order": 1,
+            "markov_weight": 1.0,
+            "records": 100003,
+            "supported_records": 49796,
+            "coverage_pct": 49.794506164815054,
+            "mean_nll_supported": 19.6294761128786
+          },
+          {
+            "order": 2,
+            "markov_weight": 0.0,
+            "records": 100003,
+            "supported_records": 49980,
+            "coverage_pct": 49.97850064498065,
+            "mean_nll_supported": 16.01134865534081
+          },
+          {
+            "order": 2,
+            "markov_weight": 0.25,
+            "records": 100003,
+            "supported_records": 49980,
+            "coverage_pct": 49.97850064498065,
+            "mean_nll_supported": 16.250465479598287
+          },
+          {
+            "order": 2,
+            "markov_weight": 0.5,
+            "records": 100003,
+            "supported_records": 49980,
+            "coverage_pct": 49.97850064498065,
+            "mean_nll_supported": 16.87208379430359
+          },
+          {
+            "order": 2,
+            "markov_weight": 0.75,
+            "records": 100003,
+            "supported_records": 49980,
+            "coverage_pct": 49.97850064498065,
+            "mean_nll_supported": 17.84464212742497
+          },
+          {
+            "order": 2,
+            "markov_weight": 1.0,
+            "records": 100003,
+            "supported_records": 49980,
+            "coverage_pct": 49.97850064498065,
+            "mean_nll_supported": 19.116028255187928
+          },
+          {
+            "order": 3,
+            "markov_weight": 0.0,
+            "records": 100003,
+            "supported_records": 50021,
+            "coverage_pct": 50.01949941501755,
+            "mean_nll_supported": 16.00739077314561
+          },
+          {
+            "order": 3,
+            "markov_weight": 0.25,
+            "records": 100003,
+            "supported_records": 50021,
+            "coverage_pct": 50.01949941501755,
+            "mean_nll_supported": 16.09270242830514
+          },
+          {
+            "order": 3,
+            "markov_weight": 0.5,
+            "records": 100003,
+            "supported_records": 50021,
+            "coverage_pct": 50.01949941501755,
+            "mean_nll_supported": 16.550041020162993
+          },
+          {
+            "order": 3,
+            "markov_weight": 0.75,
+            "records": 100003,
+            "supported_records": 50021,
+            "coverage_pct": 50.01949941501755,
+            "mean_nll_supported": 17.383204750792324
+          },
+          {
+            "order": 3,
+            "markov_weight": 1.0,
+            "records": 100003,
+            "supported_records": 50021,
+            "coverage_pct": 50.01949941501755,
+            "mean_nll_supported": 18.554365938214588
+          },
+          {
+            "order": 4,
+            "markov_weight": 0.0,
+            "records": 100003,
+            "supported_records": 50201,
+            "coverage_pct": 50.199494015179546,
+            "mean_nll_supported": 16.002466129653506
+          },
+          {
+            "order": 4,
+            "markov_weight": 0.25,
+            "records": 100003,
+            "supported_records": 50201,
+            "coverage_pct": 50.199494015179546,
+            "mean_nll_supported": 15.940734412902092
+          },
+          {
+            "order": 4,
+            "markov_weight": 0.5,
+            "records": 100003,
+            "supported_records": 50201,
+            "coverage_pct": 50.199494015179546,
+            "mean_nll_supported": 16.189577071431103
+          },
+          {
+            "order": 4,
+            "markov_weight": 0.75,
+            "records": 100003,
+            "supported_records": 50201,
+            "coverage_pct": 50.199494015179546,
+            "mean_nll_supported": 16.743453773222836
+          },
+          {
+            "order": 4,
+            "markov_weight": 1.0,
+            "records": 100003,
+            "supported_records": 50201,
+            "coverage_pct": 50.199494015179546,
+            "mean_nll_supported": 17.60569595822542
+          }
+        ]
+      },
+      "training_seconds": 261.32435440000154,
+      "test_probability_metrics": {
+        "rockyou": {
+          "records": 100000,
+          "supported_records": 30414,
+          "coverage_pct": 30.414,
+          "mean_nll_supported": 21.976854689466123
+        },
+        "000webhost": {
+          "records": 100000,
+          "supported_records": 25843,
+          "coverage_pct": 25.843,
+          "mean_nll_supported": 25.2860756569349
+        },
+        "taobao": {
+          "records": 100000,
+          "supported_records": 9505,
+          "coverage_pct": 9.505,
+          "mean_nll_supported": 23.993081711341187
+        },
+        "libero": {
+          "records": 100000,
+          "supported_records": 29775,
+          "coverage_pct": 29.775,
+          "mean_nll_supported": 23.61123466055497
+        }
+      },
+      "guessing": {
+        "generated_guesses": 1000000,
+        "elapsed_seconds": 1.6315,
+        "exhausted_candidate_space": false,
+        "checkpoints": {
+          "1000000": {
+            "rockyou": 3150,
+            "000webhost": 1481,
+            "taobao": 580,
+            "libero": 4758
+          }
+        }
+      }
+    }
+  },
+  "scenarios": [],
+  "aggregate": {}
+}
