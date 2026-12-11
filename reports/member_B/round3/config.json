@@ -1,0 +1,114 @@
+{
+  "methods": [
+    "PCFG_Interp50",
+    "PCFG_BPE4096"
+  ],
+  "comparators": [
+    "PCFG_Weir_pure_c1",
+    "PCFG_Leet_JointMask"
+  ],
+  "interpolation": {
+    "baseline_weight": 0.5,
+    "leet_weight": 0.5,
+    "level": "structure and normalized conditional terminal parameters, NOT full-password probability mixture",
+    "missing_table": "use available normalized table"
+  },
+  "chunk": {
+    "vocab_size_limit": 4096,
+    "min_frequency": 5,
+    "alphabet": "all printable ASCII",
+    "normalizer": null,
+    "pre_tokenizer": null,
+    "special_tokens": [],
+    "dropout": null,
+    "threads": 1,
+    "categories": [
+      "L",
+      "U",
+      "D",
+      "S",
+      "DM",
+      "TM",
+      "FM"
+    ],
+    "case_masks": false,
+    "external_vocabulary": false,
+    "reference": "https://doi.org/10.1145/3460120.3484743",
+    "scope": "fixed-vocabulary raw BPE engineering variant; not PwdSegment average-length stopping or Monte Carlo reproduction"
+  },
+  "budgets": [
+    1000000,
+    10000000,
+    100000000
+  ],
+  "sources": [
+    "rockyou",
+    "000webhost"
+  ],
+  "source_hashes": {
+    "round3_dependency.py": "9d5be891feab1c34e3640cee20b05516a9f16f2aa049d37bd4ed26092895dd20",
+    "round3_model.py": "4684f7cc5177c4118ccc8750edffd9d5d14c333aea3f408f4caa37bba7b005fa",
+    "round3_cli.py": "73355d61936d23ce28752cdddb5e23854d9c13831adc5192ad711dc75f653895",
+    "round3_experiment.py": "ba16504b337501a3faefab7f0162bddab26c68923cfbc99098a694215db36d31",
+    "test_round3.py": "4fb127cafdb733353780d153ca8c1e96936ddc68b29b1e13e8f690d479b162c4"
+  },
+  "model_hashes": {
+    "rockyou": {
+      "counts.json": "45966d24ac2d9f4dcb93b7c9e9f42b38a8a606bace48e7bf8049d7d35ce1d6f5",
+      "tokenizer.json": "d6f203613cd6b003463fb081770dae5a376f110e3740b5e32cd54844325c24ed"
+    },
+    "000webhost": {
+      "counts.json": "673dacd750fc5c678d17500a88960948e15b03e514364f675bb1b78b09a6d196",
+      "tokenizer.json": "be4b7596a95d2fff6a0bd7e951c3bdc809626d9eeaf6535c5ce75b5fe2126b3e"
+    }
+  },
+  "dependency": {
+    "version": "0.22.1",
+    "filename": "tokenizers-0.22.1-cp39-abi3-win_amd64.whl",
+    "download_url": "https://files.pythonhosted.org/packages/b3/46/e33a8c93907b631a99377ef4c5f817ab453d0b34f93529421f42ff559671/tokenizers-0.22.1-cp39-abi3-win_amd64.whl",
+    "pypi_url": "https://pypi.org/project/tokenizers/0.22.1/",
+    "wheel_sha256": "65fd6e3fb11ca1e78a6a93602490f134d1fdeb13bcef99389d5102ea318ed138",
+    "files": {
+      "tokenizers-0.22.1.dist-info/METADATA": "1982e12bd843e1914ac30a9b3e70548b1a7c52bb5971171881cad95cc776c2fd",
+      "tokenizers-0.22.1.dist-info/WHEEL": "f8ce4eee5e447334c0f1515a050b20d85a60d1d2b3d163aebe9b779c487ce9ba",
+      "tokenizers/decoders/__init__.py": "42bd636c0d9fbeac23801058384c9a0e32c1c03c2405fb4fe63377b51bd3d638",
+      "tokenizers/decoders/__init__.pyi": "b390160b9850890621343e35946c2b3f79515929593d5fcf3946bd47578cfce2",
+      "tokenizers/implementations/base_tokenizer.py": "72ba665117175e195046a7aa15163991d0309ace6ab4325f4433004ec50456ec",
+      "tokenizers/implementations/bert_wordpiece.py": "8d150c4985350bb9d510364c29dc86dd5a7bf825289e0135906261bce3ff1073",
+      "tokenizers/implementations/byte_level_bpe.py": "a567db49e69ec3d6ad58a5fc35fdb321189aeaa840c1731f66069e20d227ce8f",
+      "tokenizers/implementations/char_level_bpe.py": "06dd79ac4719452cc9d917c47aad98bce5d9f30fd4606abd8ba3b7cbee35023e",
+      "tokenizers/implementations/sentencepiece_bpe.py": "e3f74915c36ccaf0bf175c019d60c1aae5acb1b50c57890ff811177ae1dcc6d2",
+      "tokenizers/implementations/sentencepiece_unigram.py": "e529623d0b14fdc001d4faadeee7cbf70f1f06b3682e2c550beaea178311726d",
+      "tokenizers/implementations/__init__.py": "f592367091cf0940995cfdfb18d9911ed07321888a5b3caa932d6bb5c61dacfc",
+      "tokenizers/models/__init__.py": "a84ef7ab270f00a71ecbfa52f28bf5148cf5d0bd986f3cb513ed4a19e7b6ed08",
+      "tokenizers/models/__init__.pyi": "bc4247bbe0b92e06ea05db664a01812239078786ef0f1e76d15d31636827b48a",
+      "tokenizers/normalizers/__init__.py": "3e06ffc04d50428bf7b7f496e2f72c5d8ea55410d8c8635f606909324df023b7",
+      "tokenizers/normalizers/__init__.pyi": "7290c010335b9f61d974298b317dbb9872d0155535740bc267046a2884d85316",
+      "tokenizers/pre_tokenizers/__init__.py": "42f366313b55d111a468a48df614f010f8a60f538b1d153a3dbcd5c57c0ce330",
+      "tokenizers/pre_tokenizers/__init__.pyi": "36ef35ae2ab70bdfc37e2931c60bc9f65789ecc537bdf6f0fd5e311c44cde34b",
+      "tokenizers/processors/__init__.py": "5f538a2adaf721479e75ef39988d5c2c5d0caa60d196becb345318744cb928c5",
+      "tokenizers/processors/__init__.pyi": "a8ca1aa5cfee7f16eb2fe655024a58ba02f3c71bb3d54041372a048b24a3b7ee",
+      "tokenizers/tools/visualizer-styles.css": "83df1126e7140a36273cbc17c9c7dc57e7406c7333a89a6767b3683ff7025019",
+      "tokenizers/tools/visualizer.py": "4364bcaf798fe979eb8bb0dc59b996a60ce9d9a0ddd6a962b01495e11d4bc491",
+      "tokenizers/tools/__init__.py": "9892d5ac737514fdb709fe3f1095a8614761f324dbe416c914d7daf04739bc73",
+      "tokenizers/trainers/__init__.py": "bfd09db6855abb00fa6f5c0003a47982848b66c9416cf139bd91ccd9df2c80a3",
+      "tokenizers/trainers/__init__.pyi": "90f9f16b689ec086462664660a32cee0b20b17ca0529291f37991a391a5c5dce",
+      "tokenizers/__init__.py": "009e4d74a395fdd67f48ec3da05175338967d1f87586877ebe8ab37981d2ef55",
+      "tokenizers/__init__.pyi": "01ef69a657810b1297ce9b4dfd4c9079335dc7f8944824a06717cd27c3930402",
+      "tokenizers/tokenizers.pyd": "c177badc74d3dcbaf2d10f57b8f2f7e7e2ab8661bb1ea80666f170675664575c",
+      "tokenizers-0.22.1.dist-info/RECORD": "5ffa87097060c7950fe6b9bb00d428a4f595d20d845f731f91fe9642ccb96b9f"
+    },
+    "dependencies_installed": false,
+    "pretrained_model_downloaded": false
+  },
+  "old_baseline_config_sha256": "f238a0083738b791674c39b06621ad6864e9bf9b550f7ac686ee9e57f949b42c",
+  "leet_config_sha256": "2635022deed2b8b9191e9fda55e30560d3c6eb66697b59ac5d202326aa6afe5d",
+  "team_manifest_sha256": "27f78d977fcefe6a9f4599ee06b6873b53059aa60be214e75f2c09a91b58719a",
+  "upstream_commit": "b04bbdadfe8928fd1287fa73ad1aa46a297ff83a",
+  "test_feedback": false,
+  "parameter_sweep": false,
+  "source_specific_weight_selection": false,
+  "emitted_duplicates_count": true,
+  "enumeration": "descending derivation probability using pinned queue",
+  "gpu_used": false
+}

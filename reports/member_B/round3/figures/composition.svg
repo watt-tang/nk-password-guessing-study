@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620">
+<rect width="100%" height="100%" fill="white"/>
+<text x="80" y="30" font-family="Arial" font-size="20">PCFG comparison: composition</text>
+<text x="80" y="53" font-family="Arial" font-size="12">Pooled category hit rates across 8 scenarios at10M; official ranking uses the scenario macro mean.</text>
+<path d="M80 395.0 H1075" stroke="#e2e8f0"/>
+<text x="70" y="399.0" text-anchor="end" font-family="Arial" font-size="12">0.0%</text>
+<path d="M80 333.0 H1075" stroke="#e2e8f0"/>
+<text x="70" y="337.0" text-anchor="end" font-family="Arial" font-size="12">2.9%</text>
+<path d="M80 271.0 H1075" stroke="#e2e8f0"/>
+<text x="70" y="275.0" text-anchor="end" font-family="Arial" font-size="12">5.8%</text>
+<path d="M80 209.0 H1075" stroke="#e2e8f0"/>
+<text x="70" y="213.0" text-anchor="end" font-family="Arial" font-size="12">8.7%</text>
+<path d="M80 147.0 H1075" stroke="#e2e8f0"/>
+<text x="70" y="151.0" text-anchor="end" font-family="Arial" font-size="12">11.6%</text>
+<path d="M80 85.0 H1075" stroke="#e2e8f0"/>
+<text x="70" y="89.0" text-anchor="end" font-family="Arial" font-size="12">14.4%</text>
+<rect x="93.27" y="192.57" width="20.01" height="202.43" fill="#2563eb"><title>PCFG_Weir_pure_c1: 9.43077%</title></rect>
+<rect x="114.27" y="195.67" width="20.01" height="199.33" fill="#e8790a"><title>PCFG_Leet_JointMask: 9.28637%</title></rect>
+<rect x="135.28" y="193.68" width="20.01" height="201.32" fill="#059669"><title>PCFG_Interp50: 9.37935%</title></rect>
+<rect x="156.28" y="328.90" width="20.01" height="66.10" fill="#9333ea"><title>PCFG_BPE4096: 3.07948%</title></rect>
+<text transform="translate(135.28,415) rotate(-30)" text-anchor="end" font-family="Arial" font-size="12">letters_digits</text>
+<rect x="203.82" y="329.36" width="20.01" height="65.64" fill="#2563eb"><title>PCFG_Weir_pure_c1: 3.05791%</title></rect>
+<rect x="224.83" y="296.88" width="20.01" height="98.12" fill="#e8790a"><title>PCFG_Leet_JointMask: 4.57116%</title></rect>
+<rect x="245.83" y="296.47" width="20.01" height="98.53" fill="#059669"><title>PCFG_Interp50: 4.59016%</title></rect>
+<rect x="266.84" y="279.57" width="20.01" height="115.43" fill="#9333ea"><title>PCFG_BPE4096: 5.37784%</title></rect>
+<text transform="translate(245.83,415) rotate(-30)" text-anchor="end" font-family="Arial" font-size="12">lower_only</text>
+<rect x="314.38" y="370.18" width="20.01" height="24.82" fill="#2563eb"><title>PCFG_Weir_pure_c1: 1.15620%</title></rect>
+<rect x="335.38" y="370.49" width="20.01" height="24.51" fill="#e8790a"><title>PCFG_Leet_JointMask: 1.14187%</title></rect>
+<rect x="356.39" y="370.45" width="20.01" height="24.55" fill="#059669"><title>PCFG_Interp50: 1.14392%</title></rect>
+<rect x="377.39" y="125.43" width="20.01" height="269.57" fill="#9333ea"><title>PCFG_BPE4096: 12.55858%</title></rect>
+<text transform="translate(356.39,415) rotate(-30)" text-anchor="end" font-family="Arial" font-size="12">digits_only</text>
+<rect x="424.93" y="372.49" width="20.01" height="22.51" fill="#2563eb"><title>PCFG_Weir_pure_c1: 1.04868%</title></rect>
+<rect x="445.94" y="372.12" width="20.01" height="22.88" fill="#e8790a"><title>PCFG_Leet_JointMask: 1.06615%</title></rect>
+<rect x="466.94" y="372.49" width="20.01" height="22.51" fill="#059669"><title>PCFG_Interp50: 1.04868%</title></rect>
+<rect x="487.95" y="379.81" width="20.01" height="15.19" fill="#9333ea"><title>PCFG_BPE4096: 0.70786%</title></rect>
+<text transform="translate(466.94,415) rotate(-30)" text-anchor="end" font-family="Arial" font-size="12">letters_digits_special</text>
+<rect x="535.49" y="297.36" width="20.01" height="97.64" fill="#2563eb"><title>PCFG_Weir_pure_c1: 4.54907%</title></rect>
+<rect x="556.49" y="298.00" width="20.01" height="97.00" fill="#e8790a"><title>PCFG_Leet_JointMask: 4.51927%</title></rect>
+<rect x="577.50" y="298.00" width="20.01" height="97.00" fill="#059669"><title>PCFG_Interp50: 4.51927%</title></rect>
+<rect x="598.51" y="367.92" width="20.01" height="27.08" fill="#9333ea"><title>PCFG_BPE4096: 1.26142%</title></rect>
+<text transform="translate(577.50,415) rotate(-30)" text-anchor="end" font-family="Arial" font-size="12">letters_special</text>
+<rect x="646.04" y="186.24" width="20.01" height="208.76" fill="#2563eb"><title>PCFG_Weir_pure_c1: 9.72595%</title></rect>
+<rect x="667.05" y="152.79" width="20.01" height="242.21" fill="#e8790a"><title>PCFG_Leet_JointMask: 11.28426%</title></rect>
+<rect x="688.06" y="164.61" width="20.01" height="230.39" fill="#059669"><title>PCFG_Interp50: 10.73348%</title></rect>
+<rect x="709.06" y="374.24" width="20.01" height="20.76" fill="#9333ea"><title>PCFG_BPE4096: 0.96722%</title></rect>
+<text transform="translate(688.06,415) rotate(-30)" text-anchor="end" font-family="Arial" font-size="12">upper_only</text>
+<rect x="756.60" y="223.18" width="20.01" height="171.82" fill="#2563eb"><title>PCFG_Weir_pure_c1: 8.00476%</title></rect>
+<rect x="777.61" y="149.86" width="20.01" height="245.14" fill="#e8790a"><title>PCFG_Leet_JointMask: 11.42080%</title></rect>
+<rect x="798.61" y="169.92" width="20.01" height="225.08" fill="#059669"><title>PCFG_Interp50: 10.48606%</title></rect>
+<rect x="819.62" y="391.72" width="20.01" height="3.28" fill="#9333ea"><title>PCFG_BPE4096: 0.15296%</title></rect>
+<text transform="translate(798.61,415) rotate(-30)" text-anchor="end" font-family="Arial" font-size="12">mixed_case_letters</text>
+<rect x="867.16" y="310.66" width="20.01" height="84.34" fill="#2563eb"><title>PCFG_Weir_pure_c1: 3.92938%</title></rect>
+<rect x="888.16" y="314.32" width="20.01" height="80.68" fill="#e8790a"><title>PCFG_Leet_JointMask: 3.75854%</title></rect>
+<rect x="909.17" y="310.66" width="20.01" height="84.34" fill="#059669"><title>PCFG_Interp50: 3.92938%</title></rect>
+<rect x="930.17" y="327.77" width="20.01" height="67.23" fill="#9333ea"><title>PCFG_BPE4096: 3.13212%</title></rect>
+<text transform="translate(909.17,415) rotate(-30)" text-anchor="end" font-family="Arial" font-size="12">digits_special</text>
+<rect x="977.71" y="139.47" width="20.01" height="255.53" fill="#2563eb"><title>PCFG_Weir_pure_c1: 11.90476%</title></rect>
+<rect x="998.72" y="139.47" width="20.01" height="255.53" fill="#e8790a"><title>PCFG_Leet_JointMask: 11.90476%</title></rect>
+<rect x="1019.72" y="139.47" width="20.01" height="255.53" fill="#059669"><title>PCFG_Interp50: 11.90476%</title></rect>
+<rect x="1040.73" y="190.57" width="20.01" height="204.43" fill="#9333ea"><title>PCFG_BPE4096: 9.52381%</title></rect>
+<text transform="translate(1019.72,415) rotate(-30)" text-anchor="end" font-family="Arial" font-size="12">special_only</text>
+<text x="80" y="528" fill="#2563eb" font-family="Arial" font-size="14">PCFG_Weir_pure_c1</text>
+<text x="80" y="548" fill="#e8790a" font-family="Arial" font-size="14">PCFG_Leet_JointMask</text>
+<text x="80" y="568" fill="#059669" font-family="Arial" font-size="14">PCFG_Interp50</text>
+<text x="80" y="588" fill="#9333ea" font-family="Arial" font-size="14">PCFG_BPE4096</text>
+</svg>

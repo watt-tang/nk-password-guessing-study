@@ -1,0 +1,16 @@
+{
+  "frozen_sources_models_and_dependencies_equal": true,
+  "unit_tests_passed": 34,
+  "formal_metric_rows": 96,
+  "feature_rows": 11064,
+  "independently_reconstructed_group_totals": 480,
+  "all_category_denominators_equal": true,
+  "config_profile_report_hashes_equal": true,
+  "all_8_method_source_states_complete_100M": true,
+  "new_full_streams_independently_read_and_hashed_by_profile_process": 4,
+  "early_chunk_prefixes_equal_to_final": true,
+  "svg_xml_files_valid": 18,
+  "no_public_partial_files": true,
+  "primary_ranking": "10M then 1M then 100M",
+  "best_method": "PCFG_Interp50"
+}

@@ -1,0 +1,62 @@
+{
+  "test_targets_read": false,
+  "prefix_only": 1000000,
+  "checks": [
+    {
+      "method": "PCFG_Weir_pure_c1",
+      "source": "rockyou",
+      "prefix": 1000000,
+      "duplicate_lines": 386,
+      "duplicate_pct": 0.0386
+    },
+    {
+      "method": "PCFG_Weir_pure_c1",
+      "source": "000webhost",
+      "prefix": 1000000,
+      "duplicate_lines": 504,
+      "duplicate_pct": 0.0504
+    },
+    {
+      "method": "PCFG_Leet_JointMask",
+      "source": "rockyou",
+      "prefix": 1000000,
+      "duplicate_lines": 383,
+      "duplicate_pct": 0.0383
+    },
+    {
+      "method": "PCFG_Leet_JointMask",
+      "source": "000webhost",
+      "prefix": 1000000,
+      "duplicate_lines": 551,
+      "duplicate_pct": 0.0551
+    },
+    {
+      "method": "PCFG_Interp50",
+      "source": "rockyou",
+      "prefix": 1000000,
+      "duplicate_lines": 387,
+      "duplicate_pct": 0.0387
+    },
+    {
+      "method": "PCFG_Interp50",
+      "source": "000webhost",
+      "prefix": 1000000,
+      "duplicate_lines": 486,
+      "duplicate_pct": 0.0486
+    },
+    {
+      "method": "PCFG_BPE4096",
+      "source": "rockyou",
+      "prefix": 1000000,
+      "duplicate_lines": 66212,
+      "duplicate_pct": 6.6212
+    },
+    {
+      "method": "PCFG_BPE4096",
+      "source": "000webhost",
+      "prefix": 1000000,
+      "duplicate_lines": 61058,
+      "duplicate_pct": 6.1058
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "data_fingerprint": "7cd00ba8b0d7e57dfbda3afc2ed07a016a7d60faefe8731382f1ae69bcda510d",
+  "profile_sha256": "1deaaefbdf9623ef7e303e37a0e528217fbe3c3aa74a60a21ec091f07c695447",
+  "parent_profile_reuse": {
+    "parent_csv_sha256": "0c5ef5f4a58a84acc5e07c8afafe70cba7be5ebf0568a9d0829c9d80c227ec18",
+    "category_denominators_equal": true,
+    "formal_group_totals_equal": true,
+    "reused_rows": 5532,
+    "verified_group_totals": 240
+  },
+  "new_stream_checks": [
+    {
+      "method": "PCFG_Interp50",
+      "source": "rockyou",
+      "saved_bytes_sha256_equal": true,
+      "all_group_totals_reconstruct_official_hits": true,
+      "groups": 461
+    },
+    {
+      "method": "PCFG_Interp50",
+      "source": "000webhost",
+      "saved_bytes_sha256_equal": true,
+      "all_group_totals_reconstruct_official_hits": true,
+      "groups": 461
+    },
+    {
+      "method": "PCFG_BPE4096",
+      "source": "rockyou",
+      "saved_bytes_sha256_equal": true,
+      "all_group_totals_reconstruct_official_hits": true,
+      "groups": 461
+    },
+    {
+      "method": "PCFG_BPE4096",
+      "source": "000webhost",
+      "saved_bytes_sha256_equal": true,
+      "all_group_totals_reconstruct_official_hits": true,
+      "groups": 461
+    }
+  ],
+  "report_source_sha256_at_profile_start": "b8fa5cf739da21cc54389e785b8ffb7d347e34e60a1d7a421764e2fc0f0de112",
+  "elapsed_seconds_including_wait": 5577.18577500002,
+  "peak_memory_bytes": 139288576,
+  "no_feedback_to_generation": true
+}

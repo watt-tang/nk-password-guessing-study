@@ -1,0 +1,23 @@
+{
+  "tests_passed": 34,
+  "exit_code": 0,
+  "command": [
+    "D:\\人工智能数据与模型安全\\.tools\\python312\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "src/models/pcfg",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "log_sha256": "790c1bc213884147ab3a37beab7cde8dc6cf2707876cc3d9aa597b323a8fd19e",
+  "source_hashes": {
+    "round3_dependency.py": "9d5be891feab1c34e3640cee20b05516a9f16f2aa049d37bd4ed26092895dd20",
+    "round3_model.py": "4684f7cc5177c4118ccc8750edffd9d5d14c333aea3f408f4caa37bba7b005fa",
+    "round3_cli.py": "73355d61936d23ce28752cdddb5e23854d9c13831adc5192ad711dc75f653895",
+    "round3_experiment.py": "ba16504b337501a3faefab7f0162bddab26c68923cfbc99098a694215db36d31",
+    "test_round3.py": "4fb127cafdb733353780d153ca8c1e96936ddc68b29b1e13e8f690d479b162c4"
+  }
+}

@@ -1,0 +1,13 @@
+guesses,scenario_id,train_source,test_source,setting,reached,hits,targets,success_rate_pct
+1000000,5,000webhost,rockyou,cross_site,True,869,100000,0.869
+1000000,6,000webhost,000webhost,same_site,True,1243,100000,1.243
+1000000,7,000webhost,taobao,cross_site,True,540,100000,0.54
+1000000,8,000webhost,libero,cross_site,True,1010,100000,1.01
+10000000,5,000webhost,rockyou,cross_site,True,2484,100000,2.484
+10000000,6,000webhost,000webhost,same_site,True,3018,100000,3.018
+10000000,7,000webhost,taobao,cross_site,True,1337,100000,1.337
+10000000,8,000webhost,libero,cross_site,True,2441,100000,2.441
+100000000,5,000webhost,rockyou,cross_site,True,6842,100000,6.842
+100000000,6,000webhost,000webhost,same_site,True,6557,100000,6.557
+100000000,7,000webhost,taobao,cross_site,True,3198,100000,3.198
+100000000,8,000webhost,libero,cross_site,True,6315,100000,6.315

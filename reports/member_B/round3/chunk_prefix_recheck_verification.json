@@ -1,0 +1,20 @@
+{
+  "private_progress_evaluations_only": true,
+  "parameters_unchanged_after_prefix_read": true,
+  "checks": [
+    {
+      "method": "PCFG_BPE4096",
+      "source": "rockyou",
+      "prefix_10M_sha256_equal": true,
+      "checkpoint_1M_10M_exactly_equal": true,
+      "hash": "d892226a15fefdf330a1098607585ea6313d8d1cf16e57fdaf80ced5c5cc9ef9"
+    },
+    {
+      "method": "PCFG_BPE4096",
+      "source": "000webhost",
+      "prefix_10M_sha256_equal": true,
+      "checkpoint_1M_10M_exactly_equal": true,
+      "hash": "3d1ae67cbad1d608d8dddfcb97a98102d4d6b4ffd7e2ff6bd15ba961bf772d8c"
+    }
+  ]
+}

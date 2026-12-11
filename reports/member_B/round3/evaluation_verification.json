@@ -1,0 +1,28 @@
+{
+  "data_fingerprint": "7cd00ba8b0d7e57dfbda3afc2ed07a016a7d60faefe8731382f1ae69bcda510d",
+  "evaluator_sha256": "c966dd76cd1b73acd565e6f4f2cac3d6edd228c45cebd3d166192fdb1554bf66",
+  "config_sha256": "3b98ce729ab1cf7116540db8660b059b12d13a403bdcea235124620313266dea",
+  "parent_streams_checked": [
+    {
+      "source": "rockyou",
+      "method": "PCFG_Weir_pure_c1",
+      "full_100M_sha256": "8887d5550f2ca4c538e6df516955b83a67c83c2c5a4a17a3e5310af2da0a75b8"
+    },
+    {
+      "source": "000webhost",
+      "method": "PCFG_Weir_pure_c1",
+      "full_100M_sha256": "7d10d464864a43177565bc321ec91e75b677e74ac712d71c95daad52baf5a58c"
+    },
+    {
+      "source": "rockyou",
+      "method": "PCFG_Leet_JointMask",
+      "full_100M_sha256": "ba14dd6d0a0561058a2a5ad50eb9f8a0b78dbc7f4c207274b09524646fd6e922"
+    },
+    {
+      "source": "000webhost",
+      "method": "PCFG_Leet_JointMask",
+      "full_100M_sha256": "8edcaa5a8b36e7688f79921ef0b3706164e826809229c7d982c0618ad48b4a6f"
+    }
+  ],
+  "workers_read_view_without_writes": true
+}

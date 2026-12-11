@@ -1,0 +1,11 @@
+{
+  "length": "1-4, 5-8, 9-12, 13-16, 17-24, 25-32; ASCII characters",
+  "composition": "disjoint lower/upper/mixed letters, digits, special-only, letters+digits, letters+special, digits+special, all-three; ordinary spaces are special",
+  "character_structure": "maximal A(letter), D(digit), S(other printable ASCII) runs, with lengths; common across all methods/sources",
+  "adjacent_character_repeat": "at least one pair of identical adjacent characters",
+  "substring_repeat": "any immediately consecutive repeated unit of length >=2, at least two copies; overlaps with adjacent repeat are allowed",
+  "denominator": "number of distinct targets in this test site and feature category, not 100000 except the all-target total",
+  "rare_structure_grouping": "Only character_structure categories with fewer than100 targets in a test site are pooled as other_small_groups, using denominators only. Definitions and denominators checked against reused profiles.",
+  "use": "explanatory only, never parameter or candidate selection",
+  "grammar_scope": "Only five common character dimensions compared; BPE canonical training templates are separately reported, not equated with original/Leet templates."
+}

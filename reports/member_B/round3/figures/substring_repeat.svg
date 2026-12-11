@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620">
+<rect width="100%" height="100%" fill="white"/>
+<text x="80" y="30" font-family="Arial" font-size="20">PCFG comparison: substring_repeat</text>
+<text x="80" y="53" font-family="Arial" font-size="12">Pooled category hit rates across 8 scenarios at10M; official ranking uses the scenario macro mean.</text>
+<path d="M80 395.0 H1075" stroke="#e2e8f0"/>
+<text x="70" y="399.0" text-anchor="end" font-family="Arial" font-size="12">0.0%</text>
+<path d="M80 333.0 H1075" stroke="#e2e8f0"/>
+<text x="70" y="337.0" text-anchor="end" font-family="Arial" font-size="12">1.7%</text>
+<path d="M80 271.0 H1075" stroke="#e2e8f0"/>
+<text x="70" y="275.0" text-anchor="end" font-family="Arial" font-size="12">3.4%</text>
+<path d="M80 209.0 H1075" stroke="#e2e8f0"/>
+<text x="70" y="213.0" text-anchor="end" font-family="Arial" font-size="12">5.0%</text>
+<path d="M80 147.0 H1075" stroke="#e2e8f0"/>
+<text x="70" y="151.0" text-anchor="end" font-family="Arial" font-size="12">6.7%</text>
+<path d="M80 85.0 H1075" stroke="#e2e8f0"/>
+<text x="70" y="89.0" text-anchor="end" font-family="Arial" font-size="12">8.4%</text>
+<rect x="139.70" y="134.77" width="93.53" height="260.23" fill="#2563eb"><title>PCFG_Weir_pure_c1: 7.03272%</title></rect>
+<rect x="234.22" y="127.40" width="93.53" height="267.60" fill="#e8790a"><title>PCFG_Leet_JointMask: 7.23197%</title></rect>
+<rect x="328.75" y="125.43" width="93.53" height="269.57" fill="#059669"><title>PCFG_Interp50: 7.28497%</title></rect>
+<rect x="423.27" y="227.32" width="93.53" height="167.68" fill="#9333ea"><title>PCFG_BPE4096: 4.53147%</title></rect>
+<text transform="translate(328.75,415) rotate(-30)" text-anchor="end" font-family="Arial" font-size="12">no</text>
+<rect x="637.20" y="149.81" width="93.53" height="245.19" fill="#2563eb"><title>PCFG_Weir_pure_c1: 6.62625%</title></rect>
+<rect x="731.73" y="140.00" width="93.53" height="255.00" fill="#e8790a"><title>PCFG_Leet_JointMask: 6.89122%</title></rect>
+<rect x="826.25" y="138.99" width="93.53" height="256.01" fill="#059669"><title>PCFG_Interp50: 6.91877%</title></rect>
+<rect x="920.77" y="247.54" width="93.53" height="147.46" fill="#9333ea"><title>PCFG_BPE4096: 3.98508%</title></rect>
+<text transform="translate(826.25,415) rotate(-30)" text-anchor="end" font-family="Arial" font-size="12">yes</text>
+<text x="80" y="528" fill="#2563eb" font-family="Arial" font-size="14">PCFG_Weir_pure_c1</text>
+<text x="80" y="548" fill="#e8790a" font-family="Arial" font-size="14">PCFG_Leet_JointMask</text>
+<text x="80" y="568" fill="#059669" font-family="Arial" font-size="14">PCFG_Interp50</text>
+<text x="80" y="588" fill="#9333ea" font-family="Arial" font-size="14">PCFG_BPE4096</text>
+</svg>

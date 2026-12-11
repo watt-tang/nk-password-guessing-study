@@ -1,0 +1,17 @@
+{
+  "method": "PCFG_Interp50",
+  "provisional_prefix_recheck_matches_full_formal_results": true,
+  "checks": [
+    {
+      "source": "rockyou",
+      "prefix_10M_sha256_equal": true,
+      "first_two_checkpoint_results_equal": true
+    },
+    {
+      "source": "000webhost",
+      "prefix_10M_sha256_equal": true,
+      "first_two_checkpoint_results_equal": true
+    }
+  ],
+  "no_parameter_changes": true
+}
