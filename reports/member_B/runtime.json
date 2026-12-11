@@ -1,0 +1,246 @@
+{
+  "note": "Two variants share the same positional counts; additional training was performed once per training source, not once per variant. Generator times and peak memory are newly measured for every full stream. Generator clocks include stdout/evaluator backpressure; model loading is recorded separately. The 000webhost Position and Position_Backoff runs overlap in wall time after low peak memory was confirmed; explanatory profiling overlaps the final run. These are observed batch runtimes, not controlled isolated speed comparisons.",
+  "observed_interruption": "Tool transport timeout and exec runtime replacement occurred during the backoff runs; both progress streams show a long wall-clock gap. Raw timings are retained and should not be attributed solely to algorithm speed.",
+  "methods": {
+    "PCFG_Weir_pure_c1": {
+      "rockyou": {
+        "baseline_training_seconds_historical": 187.8235835999949,
+        "baseline_training_peak_memory_bytes": null,
+        "baseline_training_peak_note": "not recorded in the imported historical training; not invented",
+        "additional_position_training_seconds": 0,
+        "position_training_peak_memory_bytes": null,
+        "baseline_rules_bytes_including_unused_auxiliary_OMEN": 19130280,
+        "additional_position_model_bytes": 0,
+        "generation": {
+          "source": "rockyou",
+          "method": "PCFG_Weir_pure_c1",
+          "model_load_seconds": 1.204977699992014,
+          "actual_guesses": 100000000,
+          "generation_seconds": 622.5102420999901,
+          "peak_memory_bytes": 134103040,
+          "checkpoints": {
+            "1000000": {
+              "generation_seconds": 5.359333400003379,
+              "peak_memory_bytes": 70111232
+            },
+            "10000000": {
+              "generation_seconds": 63.09838239999954,
+              "peak_memory_bytes": 77684736
+            },
+            "100000000": {
+              "generation_seconds": 622.4864594000101,
+              "peak_memory_bytes": 134098944
+            }
+          }
+        },
+        "generation_and_evaluation_wall_seconds": 625.3456823999877,
+        "guess_sha256": "8887d5550f2ca4c538e6df516955b83a67c83c2c5a4a17a3e5310af2da0a75b8",
+        "prefix_hashes": {
+          "1000": "ba64200404bb10b4a37b83c72e0ec29a1b826a45488bb6d4470bb83e7c008e0e",
+          "1000000": "c525bc27dd88cb90d5f7ef958cad6c4cedb45020d19e774b142b6066f8c6e2c8",
+          "10000000": "abd9ee153c4b2e4e3a204bd6b88bf8dfb63d4223e5f0024020ec57bb08975f9c",
+          "100000000": "8887d5550f2ca4c538e6df516955b83a67c83c2c5a4a17a3e5310af2da0a75b8"
+        }
+      },
+      "000webhost": {
+        "baseline_training_seconds_historical": 276.25154160000966,
+        "baseline_training_peak_memory_bytes": null,
+        "baseline_training_peak_note": "not recorded in the imported historical training; not invented",
+        "additional_position_training_seconds": 0,
+        "position_training_peak_memory_bytes": null,
+        "baseline_rules_bytes_including_unused_auxiliary_OMEN": 37279967,
+        "additional_position_model_bytes": 0,
+        "generation": {
+          "source": "000webhost",
+          "method": "PCFG_Weir_pure_c1",
+          "model_load_seconds": 2.215308700018795,
+          "actual_guesses": 100000000,
+          "generation_seconds": 564.8183597000025,
+          "peak_memory_bytes": 161841152,
+          "checkpoints": {
+            "1000000": {
+              "generation_seconds": 7.395116200001212,
+              "peak_memory_bytes": 125280256
+            },
+            "10000000": {
+              "generation_seconds": 56.39195699998527,
+              "peak_memory_bytes": 131608576
+            },
+            "100000000": {
+              "generation_seconds": 564.8182041000109,
+              "peak_memory_bytes": 161837056
+            }
+          }
+        },
+        "generation_and_evaluation_wall_seconds": 568.9119115999783,
+        "guess_sha256": "7d10d464864a43177565bc321ec91e75b677e74ac712d71c95daad52baf5a58c",
+        "prefix_hashes": {
+          "1000": "77751a7a3f6e4c6caff7c3b75277f02d9a8182d11a745cdc5561f477d53e3f81",
+          "1000000": "9c1777c931940694af29a6df78ea77774b2a385859cb3a453b8befc48da0120e",
+          "10000000": "ec89b27b80822017abd93620bd44a3a944c3e31687732ab8a69efec4e50f3bba",
+          "100000000": "7d10d464864a43177565bc321ec91e75b677e74ac712d71c95daad52baf5a58c"
+        }
+      }
+    },
+    "PCFG_Position": {
+      "rockyou": {
+        "baseline_training_seconds_historical": 187.8235835999949,
+        "baseline_training_peak_memory_bytes": null,
+        "baseline_training_peak_note": "not recorded in the imported historical training; not invented",
+        "additional_position_training_seconds": 102.81244850001531,
+        "position_training_peak_memory_bytes": 434388992,
+        "baseline_rules_bytes_including_unused_auxiliary_OMEN": 19130280,
+        "additional_position_model_bytes": 17672619,
+        "generation": {
+          "source": "rockyou",
+          "method": "PCFG_Position",
+          "model_load_seconds": 1.8856840999796987,
+          "actual_guesses": 100000000,
+          "generation_seconds": 645.0277722000028,
+          "peak_memory_bytes": 195559424,
+          "checkpoints": {
+            "1000000": {
+              "generation_seconds": 6.21994799998356,
+              "peak_memory_bytes": 144240640
+            },
+            "10000000": {
+              "generation_seconds": 59.86411120000412,
+              "peak_memory_bytes": 144240640
+            },
+            "100000000": {
+              "generation_seconds": 645.0276128999831,
+              "peak_memory_bytes": 195559424
+            }
+          }
+        },
+        "generation_and_evaluation_wall_seconds": 648.5642108999891,
+        "guess_sha256": "fef245f01c0dac7285cfd946d43aede020aab5936b21c5c13312f712def5eca5",
+        "prefix_hashes": {
+          "1000": "db113e31c9fdd3c84793ad0dd26b758be4dd20d5e1876d38ab3bb8a92c312d09",
+          "1000000": "0be7484116900183cc11cc4c51be118e7ae7949471ae73b3ac621409e6a2d674",
+          "10000000": "f56a8633dcc304ada22ca1d3adb9508f97682ae8e630c722f1418c227d4e4a6d",
+          "100000000": "fef245f01c0dac7285cfd946d43aede020aab5936b21c5c13312f712def5eca5"
+        }
+      },
+      "000webhost": {
+        "baseline_training_seconds_historical": 276.25154160000966,
+        "baseline_training_peak_memory_bytes": null,
+        "baseline_training_peak_note": "not recorded in the imported historical training; not invented",
+        "additional_position_training_seconds": 124.20569020000403,
+        "position_training_peak_memory_bytes": 654467072,
+        "baseline_rules_bytes_including_unused_auxiliary_OMEN": 37279967,
+        "additional_position_model_bytes": 24514648,
+        "generation": {
+          "source": "000webhost",
+          "method": "PCFG_Position",
+          "model_load_seconds": 3.229240499989828,
+          "actual_guesses": 100000000,
+          "generation_seconds": 804.6148649000097,
+          "peak_memory_bytes": 258301952,
+          "checkpoints": {
+            "1000000": {
+              "generation_seconds": 6.50460730001214,
+              "peak_memory_bytes": 222474240
+            },
+            "10000000": {
+              "generation_seconds": 53.73341630000505,
+              "peak_memory_bytes": 227708928
+            },
+            "100000000": {
+              "generation_seconds": 804.6146058000159,
+              "peak_memory_bytes": 258297856
+            }
+          }
+        },
+        "generation_and_evaluation_wall_seconds": 811.090677900007,
+        "guess_sha256": "dbc0bfa48bddeefcd556e0fda21e0247393ab2caaba45500c9024be92249fbf1",
+        "prefix_hashes": {
+          "1000": "a1a968eb2e61cdc3d12ab01b3c5a358e0b4e185a8601dc1504016200e1502056",
+          "1000000": "0a69c14e366221fc2eb625128658858b7b27814589e111e4d5f6adc5a97f71fd",
+          "10000000": "2cf8e7c955b3e69d926e0c80a35281a4cccd04f76d2995be59b1fad56a61044a",
+          "100000000": "dbc0bfa48bddeefcd556e0fda21e0247393ab2caaba45500c9024be92249fbf1"
+        }
+      }
+    },
+    "PCFG_Position_Backoff": {
+      "rockyou": {
+        "baseline_training_seconds_historical": 187.8235835999949,
+        "baseline_training_peak_memory_bytes": null,
+        "baseline_training_peak_note": "not recorded in the imported historical training; not invented",
+        "additional_position_training_seconds": 102.81244850001531,
+        "position_training_peak_memory_bytes": 434388992,
+        "baseline_rules_bytes_including_unused_auxiliary_OMEN": 19130280,
+        "additional_position_model_bytes": 17672619,
+        "generation": {
+          "source": "rockyou",
+          "method": "PCFG_Position_Backoff",
+          "model_load_seconds": 6.538125699997181,
+          "actual_guesses": 100000000,
+          "generation_seconds": 2610.377408600005,
+          "peak_memory_bytes": 204988416,
+          "checkpoints": {
+            "1000000": {
+              "generation_seconds": 10.808087199984584,
+              "peak_memory_bytes": 144101376
+            },
+            "10000000": {
+              "generation_seconds": 123.17485899999156,
+              "peak_memory_bytes": 149123072
+            },
+            "100000000": {
+              "generation_seconds": 2610.377215399989,
+              "peak_memory_bytes": 204984320
+            }
+          }
+        },
+        "generation_and_evaluation_wall_seconds": 2619.266509600013,
+        "guess_sha256": "4a109e87a5bed16ff1fe2193e0f6b20e67095d291cc799e4649738f0dd588107",
+        "prefix_hashes": {
+          "1000": "dad7f37041dd8797f7e3336a6ec22a0646e09e527c48ccc0f175847d6b541aec",
+          "1000000": "af56213df43888b94c2987c45a3b93bb17cb101b5ca86b0910b74961223673d2",
+          "10000000": "1c394ae68f09e93c7b9b8db7535af7d45d439fae404266c628152479d6ec0b2d",
+          "100000000": "4a109e87a5bed16ff1fe2193e0f6b20e67095d291cc799e4649738f0dd588107"
+        }
+      },
+      "000webhost": {
+        "baseline_training_seconds_historical": 276.25154160000966,
+        "baseline_training_peak_memory_bytes": null,
+        "baseline_training_peak_note": "not recorded in the imported historical training; not invented",
+        "additional_position_training_seconds": 124.20569020000403,
+        "position_training_peak_memory_bytes": 654467072,
+        "baseline_rules_bytes_including_unused_auxiliary_OMEN": 37279967,
+        "additional_position_model_bytes": 24514648,
+        "generation": {
+          "source": "000webhost",
+          "method": "PCFG_Position_Backoff",
+          "model_load_seconds": 4.437038899981417,
+          "actual_guesses": 100000000,
+          "generation_seconds": 2743.0121786999807,
+          "peak_memory_bytes": 263802880,
+          "checkpoints": {
+            "1000000": {
+              "generation_seconds": 11.67847729998175,
+              "peak_memory_bytes": 225652736
+            },
+            "10000000": {
+              "generation_seconds": 107.57043449999765,
+              "peak_memory_bytes": 231018496
+            },
+            "100000000": {
+              "generation_seconds": 2743.011568899994,
+              "peak_memory_bytes": 263798784
+            }
+          }
+        },
+        "generation_and_evaluation_wall_seconds": 2750.185476100014,
+        "guess_sha256": "2c50af8b09bea2f9d0df843366b97b1e176f0f3583654abefe61eab8c7f9f069",
+        "prefix_hashes": {
+          "1000": "e39410935b698a14c4a586944d9c06d2dceb7dbacff14b70dc09ca90c0fdd551",
+          "1000000": "6aaa69767243325429c74e88ab31245f3234c7dde04805bdd1b3cfdc6746a770",
+          "10000000": "25a0a25783e261d49da2f8fbcedb6c7e97247469aa60f040fa153fb80896e8cd",
+          "100000000": "2c50af8b09bea2f9d0df843366b97b1e176f0f3583654abefe61eab8c7f9f069"
+        }
+      }
+    }
+  }
+}

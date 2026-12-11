@@ -1,0 +1,78 @@
+丁子昂（B：PCFG）仓库接入与数据核查
+日期：2026-12-11
+
+一、仓库与独立分支
+
+远程仓库：https://github.com/watt-tang/nk-password-guessing-study
+本地目录：D:\人工智能数据与模型安全\nk-password-guessing-study
+个人分支：丁子昂
+上游跟踪：origin/丁子昂
+建立时基础提交：ab93bd9ccd3c7ff990f7728f1adad467cbe37ee0
+
+按本人明确要求采用中文分支名“丁子昂”，而不是分工文件示例中的姓名拼音。
+已通过本机Git创建同名远程分支并配置跟踪关系。建立远程分支时仅引用原有main提交，没有发布新的模型、数据或实验报告。
+新增的本说明和repository_data_audit.json目前保存在本地，尚未提交。
+
+二、数据核查：通过
+
+四份测试集：RockYou、000webhost、Taobao、Libero，各100000种不同口令，测试集彼此无交集。
+两份训练集：RockYou、000webhost，各1000000条，排除全部四份测试集，保留重复频次。
+训练集唯一值分别为707677、896666；重复记录分别为292323、103334。两份训练集之间允许重叠。
+六份本地文件的实际SHA256均与团队reports/dataset_manifest.json，以及此前本机PCFG实验数据清单完全一致。
+因此此前PCFG实验使用的数据与团队公布清单是同一份字节序列，已有成绩无需因数据版本不同而作废。
+
+实际执行：
+1. 读取团队数据清单与本机清单，比较六份文件及四个原始来源的清单哈希。
+2. 将本机已准备好的六份成品复制至团队约定的data/processed目录；已有文件若不同则拒绝覆盖。
+3. 执行团队prepare_dataset.py中的validate_outputs函数，检查实际记录数、唯一值、交集、长度1..32、可打印ASCII、LF格式及SHA256。
+4. 将所得全部统计逐项与仓库清单比较，并检查六个口令文件均被Git忽略、未被跟踪。
+
+本次没有重跑从原始pickle开始的完整--verify复算。仓库已提交的复算报告及本机此前复算均为passed；本次重新核对的是实际成品字节和成品校验。
+仓库准备脚本整批载入大型pickle，内存需求较高；当前无需为重复取得同一份成品再运行抽样。
+
+三、路径对应
+
+原工作区：data/ready/test/rockyou.txt
+团队仓库：data/processed/test/rockyou_test.txt
+
+原工作区：data/ready/train/rockyou.txt
+团队仓库：data/processed/train/rockyou_train.txt
+
+其他站点同样加_test或_train后缀。内容完全一致，只是目录及文件名不同。
+现有统一评测程序默认使用原工作区文件名；正式迁移时应增加路径适配，不改变预算、重复计数和命中规则。
+原始数据、便携Python、此前模型和候选仍保留在D盘原工作区。
+
+四、分工完成度
+
+数据准备层面符合当前课程及分工要求。
+当前main仅有数据准备脚本、README和统计清单，没有统一猜测评测程序，也没有各成员模型和能力画像。
+当前分工文件位于原工作区，尚未纳入团队main。
+B后续应将独立PCFG模型代码放在src/models/pcfg/，统计结果及说明放在reports/member_B/。
+已有基础PCFG结果齐全；待完成独立PCFG改进、结构能力画像和完整效率记录，再整理为可复现交付。
+三路字典交错的结果可以作第二阶段参考，不能替代B的独立PCFG改进或C要求的联合概率模型。
+
+五、后续提交位置和操作
+
+以下命令应在团队仓库目录执行，不是在外层“人工智能数据与模型安全”目录执行。
+外层现有代码不会自动成为Git提交的一部分；后续应先按B的目录边界迁移、适配并验证代码。
+
+Set-Location -LiteralPath 'D:\人工智能数据与模型安全\nk-password-guessing-study'
+git status --short --branch
+
+代码完成并确认待提交文件后，仅添加B对应文件，例如：
+git add -- src/models/pcfg reports/member_B
+git diff --cached --stat
+git commit -m "Implement PCFG improvements and report evaluation"
+git push
+
+当前推送目标已配置为origin/丁子昂。个人分支完成后再按团队流程提出PR。
+统一评测和公共配置属于公共接口，应按分工与维护者协调后迁移，不在个人实验中更改计分逻辑。
+
+六、口令文件保持本地
+
+仓库原有.gitignore排除了data/raw及data/processed。
+本检出的.git/info/exclude另外排除了本地data、results、artifacts、便携运行时、临时目录、训练规则与完整候选目录。这些附加设置只在本机生效。
+提交代码、配置、统计结果和运行说明；原始口令、完整猜测字典和包含训练口令的模型词表保持在本地。
+
+机器可读核查结果：reports/member_B/repository_data_audit.json
+核查脚本：原工作区scripts/audit_team_repository.py

@@ -1,0 +1,15 @@
+The PCFG parser, probability queue and enumeration are from lakiw/pcfg_cracker:
+https://github.com/lakiw/pcfg_cracker/tree/b04bbdadfe8928fd1287fa73ad1aa46a297ff83a
+
+upstream.json pins the archive and every extracted source file. bootstrap.py
+downloads/verifies this source into an ignored local vendor directory. Bundled
+pretrained rules are never extracted. The inspected source archive has no
+standalone LICENSE/COPYING file; upstream source is not included in this branch's
+tracked files. This project submits its own adapter/model/runner and provenance.
+
+evaluate_guesses.py is copied byte-for-byte from the existing course evaluator
+in this workspace, preserving its scoring behavior and SHA-256. It is B's private
+copy; the team's common evaluator and dataset preparation code are not changed.
+
+This position model is a proposed engineering improvement, not a full
+reproduction of SE#PCFG, SEPCA or Pos-PCFG.

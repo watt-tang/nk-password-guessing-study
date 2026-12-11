@@ -1,0 +1,53 @@
+{
+  "test_files_opened": false,
+  "checks": [
+    {
+      "method": "PCFG_Weir_pure_c1",
+      "source": "rockyou",
+      "valid_guesses": 100000,
+      "sha256": "db50e62c43695a97b9927fae4480794a3dc83661326453335b9e164c881e19b3",
+      "repeat_1000_equal": true,
+      "legacy_baseline_100k_equal": true
+    },
+    {
+      "method": "PCFG_Weir_pure_c1",
+      "source": "000webhost",
+      "valid_guesses": 100000,
+      "sha256": "ebd4fc9feb009efa6430bddbed7322d048b1489d8efb555321f005f0834c688b",
+      "repeat_1000_equal": true,
+      "legacy_baseline_100k_equal": true
+    },
+    {
+      "method": "PCFG_Position",
+      "source": "rockyou",
+      "valid_guesses": 100000,
+      "sha256": "94b7b78bc352eb1dc36871b47b2f938ee14d445a049c73a07b0852b316b68c58",
+      "repeat_1000_equal": true,
+      "legacy_baseline_100k_equal": null
+    },
+    {
+      "method": "PCFG_Position",
+      "source": "000webhost",
+      "valid_guesses": 100000,
+      "sha256": "f73ee8d5b73c870e1d28e862d268db68b8ec090bd6c534848d56402ab181d61d",
+      "repeat_1000_equal": true,
+      "legacy_baseline_100k_equal": null
+    },
+    {
+      "method": "PCFG_Position_Backoff",
+      "source": "rockyou",
+      "valid_guesses": 100000,
+      "sha256": "c3780f77dec48abf325a62d3e04a06c31e5a394ceb2c64a1343fee7f8724fd42",
+      "repeat_1000_equal": true,
+      "legacy_baseline_100k_equal": null
+    },
+    {
+      "method": "PCFG_Position_Backoff",
+      "source": "000webhost",
+      "valid_guesses": 100000,
+      "sha256": "697d98c228ba414f2628c8c25286ede24a977d45880c281a3f7060eee433149d",
+      "repeat_1000_equal": true,
+      "legacy_baseline_100k_equal": null
+    }
+  ]
+}

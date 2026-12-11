@@ -1,0 +1,48 @@
+{
+  "test_targets_read": false,
+  "canonical_not_marginal_probability": true,
+  "checks": [
+    {
+      "method": "PCFG_Weir_pure_c1",
+      "source": "rockyou",
+      "generated_candidates_checked": 50,
+      "canonical_nonzero": 50,
+      "unsupported_website_score_zero": true
+    },
+    {
+      "method": "PCFG_Weir_pure_c1",
+      "source": "000webhost",
+      "generated_candidates_checked": 50,
+      "canonical_nonzero": 50,
+      "unsupported_website_score_zero": true
+    },
+    {
+      "method": "PCFG_Position",
+      "source": "rockyou",
+      "generated_candidates_checked": 50,
+      "canonical_nonzero": 50,
+      "unsupported_website_score_zero": true
+    },
+    {
+      "method": "PCFG_Position",
+      "source": "000webhost",
+      "generated_candidates_checked": 50,
+      "canonical_nonzero": 50,
+      "unsupported_website_score_zero": true
+    },
+    {
+      "method": "PCFG_Position_Backoff",
+      "source": "rockyou",
+      "generated_candidates_checked": 50,
+      "canonical_nonzero": 50,
+      "unsupported_website_score_zero": true
+    },
+    {
+      "method": "PCFG_Position_Backoff",
+      "source": "000webhost",
+      "generated_candidates_checked": 50,
+      "canonical_nonzero": 50,
+      "unsupported_website_score_zero": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "methods": [
+    "PCFG_Weir_pure_c1",
+    "PCFG_Position",
+    "PCFG_Position_Backoff"
+  ],
+  "changed_terminals": [
+    "D",
+    "Y"
+  ],
+  "context": [
+    "physical_position",
+    "type",
+    "length"
+  ],
+  "whole_password_numeric": "unchanged",
+  "backoff_tau": 1000,
+  "duplicates": "retained; every emitted line counts",
+  "test_feedback": false,
+  "source_hashes": {
+    "model.py": "313adec019b61ff0ad6c5155e2e987295123c50444e6f0414c312d8c958b3dfe",
+    "cli.py": "c93774daf0bdd54effd1347ebdff499f51593ad715d696f77080fcbbc02d206a",
+    "experiment.py": "d84fb7ba752a2fed98218ddf10dc2010063c7f595a1e2456d2c866270bfde130",
+    "data_adapter.py": "df78f39a7b9f008b4d8ca1ec4f7c406f84fda799ed75c14dd8ed7c716406d710",
+    "evaluate_guesses.py": "c966dd76cd1b73acd565e6f4f2cac3d6edd228c45cebd3d166192fdb1554bf66",
+    "test_model.py": "930e7630f30fbe2fadb5def56fcd1524cb90ee633ef7560efae2fa08a1c6e6d0",
+    "upstream.json": "3f6b84eb823b497178f592467ba86ecf24b09e38c5d8d328a6f7840630d77363"
+  },
+  "team_manifest_sha256": "27f78d977fcefe6a9f4599ee06b6873b53059aa60be214e75f2c09a91b58719a",
+  "position_models": {
+    "rockyou": "c47c3ef7734fb34f2f0519bd63d11f36254a318cc0b0966f365fed854954bf69",
+    "000webhost": "0746d6524a17bddfeba4249b4ff938ffc412e04360aac57f6550384bc40a61c6"
+  },
+  "upstream_commit": "b04bbdadfe8928fd1287fa73ad1aa46a297ff83a"
+}

@@ -1,0 +1,14 @@
+{
+  "length": "1-4, 5-8, 9-12, 13-16, 17-24, 25-32; ASCII characters",
+  "composition": "disjoint lower/upper/mixed letters, digits, special-only, letters+digits, letters+special, digits+special, all-three; ordinary spaces are special",
+  "character_structure": "maximal A(letter), D(digit), S(other printable ASCII) runs, with lengths; common across all methods/sources",
+  "grammar_structure": "canonical pinned upstream parser structure; depends on the training source's learned multiword detector; explanatory B-specific view",
+  "grammar_training_frequency": "frequency of the supported canonical structure in its own training source: unseen,1-4,5-49,50+; unsupported W/E structures get a separate category",
+  "adjacent_character_repeat": "at least one pair of identical adjacent characters",
+  "substring_repeat": "any immediately consecutive repeated unit of length >=2, at least two copies; overlaps with adjacent repeat are allowed",
+  "numeric_fragment_training_frequency": "minimum global training count among D/Y fragments; no_numeric,unseen,1-4,5-49,50+; counts sum all positions, including whole",
+  "numeric_context_support": "canonical D/Y fragments: no_numeric,whole_unchanged,local_observed,globally_seen_missing_local,globally_unseen; explanatory canonical path, not absolute marginal reachability",
+  "rare_structure_grouping": "within each training source/test site, character_structure and grammar_structure categories with fewer than 100 targets are pooled as other_small_groups; based on denominators only, never hits",
+  "denominator": "number of distinct targets in this test site and feature category, not 100000 except the all-target total",
+  "use": "offline explanation only; never select generation parameters or target-specific rules from these results"
+}

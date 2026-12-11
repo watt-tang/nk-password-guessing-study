@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "repository": "watt-tang/nk-password-guessing-study",
+  "base_commit": "ab93bd9ccd3c7ff990f7728f1adad467cbe37ee0",
+  "branch": "丁子昂",
+  "upstream": "origin/丁子昂",
+  "audit_python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "manifest_python": "3.12.3",
+  "all_six_local_files_match_team_and_experiment_hashes": true,
+  "team_validate_outputs_executed": true,
+  "validated": [
+    "record counts",
+    "test uniqueness",
+    "all pairwise test disjointness",
+    "all train-test disjointness",
+    "UTF-8 printable ASCII lengths 1..32 and LF",
+    "retained training duplicates",
+    "six file byte hashes",
+    "Git ignore and untracked status"
+  ],
+  "raw_pickle_replay_rerun": false,
+  "raw_replay_note": "Existing team and local replay manifests passed; byte-identical completed files verified here. The full original-pickle replay was not rerun in this checkout.",
+  "source_manifest_comparison": {
+    "rockyou": {
+      "team_and_local_source_manifest_hash_equal": true,
+      "sha256": "ae57d53ea3b05da6b26339b36b2071048144e361d1f2dde9810c3c9c5bb6710c"
+    },
+    "000webhost": {
+      "team_and_local_source_manifest_hash_equal": true,
+      "sha256": "9ab1bc94e88e62dd0555ff439622b532728322e6ca19297d100667884edb4d31"
+    },
+    "taobao": {
+      "team_and_local_source_manifest_hash_equal": true,
+      "sha256": "7e002a28c59b5bde54740633bf9ca978e81f42623f56903522fd6b6c441ac1c3"
+    },
+    "libero": {
+      "team_and_local_source_manifest_hash_equal": true,
+      "sha256": "95c95b2e8d99a7ce36e87b6e21a0852151884dee2d805afa368ff5458a8c8e97"
+    }
+  },
+  "file_mapping": [
+    {
+      "team_path": "data/processed/test/rockyou_test.txt",
+      "workspace_path": "data/ready/test/rockyou.txt",
+      "sha256": "a20e735775aaf893e5fb9eec9ae3b360f185103f478e25cbd51b667c94179210",
+      "git_ignored": true,
+      "git_tracked": false
+    },
+    {
+      "team_path": "data/processed/test/000webhost_test.txt",
+      "workspace_path": "data/ready/test/000webhost.txt",
+      "sha256": "646011ed2a54f73a33e22cb470cc37317aedec48d01b119abccff006843c4711",
+      "git_ignored": true,
+      "git_tracked": false
+    },
+    {
+      "team_path": "data/processed/test/taobao_test.txt",
+      "workspace_path": "data/ready/test/taobao.txt",
+      "sha256": "eb809c2765ea9e78a2e9064956eafaa259d236aa0199bf0b41b4292d946bf6d0",
+      "git_ignored": true,
+      "git_tracked": false
+    },
+    {
+      "team_path": "data/processed/test/libero_test.txt",
+      "workspace_path": "data/ready/test/libero.txt",
+      "sha256": "9e46867540830b5c5283e827ac0cfd8bdedb741a6b72b27576c38db13b904c8a",
+      "git_ignored": true,
+      "git_tracked": false
+    },
+    {
+      "team_path": "data/processed/train/rockyou_train.txt",
+      "workspace_path": "data/ready/train/rockyou.txt",
+      "sha256": "bd3938b7d9b8845ab6371d14a7a98de02b9d9c0c6fbb21412ee083147a500b18",
+      "git_ignored": true,
+      "git_tracked": false
+    },
+    {
+      "team_path": "data/processed/train/000webhost_train.txt",
+      "workspace_path": "data/ready/train/000webhost.txt",
+      "sha256": "b814f35a1a8edd67659796115d96c32748e7338490655009df032c51e9ace161",
+      "git_ignored": true,
+      "git_tracked": false
+    }
+  ],
+  "outputs": {
+    "data/processed/test/rockyou_test.txt": {
+      "records": 100000,
+      "unique_passwords": 100000,
+      "duplicate_records": 0,
+      "records_with_boundary_spaces": 0,
+      "sha256": "a20e735775aaf893e5fb9eec9ae3b360f185103f478e25cbd51b667c94179210"
+    },
+    "data/processed/test/000webhost_test.txt": {
+      "records": 100000,
+      "unique_passwords": 100000,
+      "duplicate_records": 0,
+      "records_with_boundary_spaces": 0,
+      "sha256": "646011ed2a54f73a33e22cb470cc37317aedec48d01b119abccff006843c4711"
+    },
+    "data/processed/test/taobao_test.txt": {
+      "records": 100000,
+      "unique_passwords": 100000,
+      "duplicate_records": 0,
+      "records_with_boundary_spaces": 0,
+      "sha256": "eb809c2765ea9e78a2e9064956eafaa259d236aa0199bf0b41b4292d946bf6d0"
+    },
+    "data/processed/test/libero_test.txt": {
+      "records": 100000,
+      "unique_passwords": 100000,
+      "duplicate_records": 0,
+      "records_with_boundary_spaces": 0,
+      "sha256": "9e46867540830b5c5283e827ac0cfd8bdedb741a6b72b27576c38db13b904c8a"
+    },
+    "data/processed/train/rockyou_train.txt": {
+      "records": 1000000,
+      "unique_passwords": 707677,
+      "duplicate_records": 292323,
+      "records_with_boundary_spaces": 0,
+      "sha256": "bd3938b7d9b8845ab6371d14a7a98de02b9d9c0c6fbb21412ee083147a500b18"
+    },
+    "data/processed/train/000webhost_train.txt": {
+      "records": 1000000,
+      "unique_passwords": 896666,
+      "duplicate_records": 103334,
+      "records_with_boundary_spaces": 0,
+      "sha256": "b814f35a1a8edd67659796115d96c32748e7338490655009df032c51e9ace161"
+    }
+  },
+  "repository_gaps": [
+    "main has no unified guessing evaluator",
+    "main has no B model implementation or feature-profile reports",
+    "the team division document currently exists in the parent workspace, not in main"
+  ],
+  "publication_policy": "Keep raw records and complete candidate dictionaries local; publish B code, configuration, reproducible commands and aggregate reports only."
+}

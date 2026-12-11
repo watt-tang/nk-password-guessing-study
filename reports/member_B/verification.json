@@ -1,0 +1,52 @@
+{
+  "data_fingerprint": "7cd00ba8b0d7e57dfbda3afc2ed07a016a7d60faefe8731382f1ae69bcda510d",
+  "all_three_methods_ranking_ready": true,
+  "full_streams": 6,
+  "actual_guesses_each": 100000000,
+  "feature_score_and_byte_checks": [
+    {
+      "method": "PCFG_Weir_pure_c1",
+      "source": "rockyou",
+      "saved_bytes_sha256_equal": true,
+      "all_12_site_checkpoint_totals_match": true,
+      "groups": 942
+    },
+    {
+      "method": "PCFG_Position",
+      "source": "rockyou",
+      "saved_bytes_sha256_equal": true,
+      "all_12_site_checkpoint_totals_match": true,
+      "groups": 942
+    },
+    {
+      "method": "PCFG_Position_Backoff",
+      "source": "rockyou",
+      "saved_bytes_sha256_equal": true,
+      "all_12_site_checkpoint_totals_match": true,
+      "groups": 942
+    },
+    {
+      "method": "PCFG_Weir_pure_c1",
+      "source": "000webhost",
+      "saved_bytes_sha256_equal": true,
+      "all_12_site_checkpoint_totals_match": true,
+      "groups": 947
+    },
+    {
+      "method": "PCFG_Position",
+      "source": "000webhost",
+      "saved_bytes_sha256_equal": true,
+      "all_12_site_checkpoint_totals_match": true,
+      "groups": 947
+    },
+    {
+      "method": "PCFG_Position_Backoff",
+      "source": "000webhost",
+      "saved_bytes_sha256_equal": true,
+      "all_12_site_checkpoint_totals_match": true,
+      "groups": 947
+    }
+  ],
+  "frozen_config_sha256": "f238a0083738b791674c39b06621ad6864e9bf9b550f7ac686ee9e57f949b42c",
+  "best_method_by_course_priority": "PCFG_Weir_pure_c1"
+}

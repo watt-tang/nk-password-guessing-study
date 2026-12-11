@@ -1,0 +1,76 @@
+{
+  "training_only": true,
+  "uses_exact_pinned_parser": true,
+  "rows": {
+    "rockyou": [
+      {
+        "symbol": "D2",
+        "global_vocabulary": 100,
+        "prefix_occurrences": 7448,
+        "suffix_occurrences": 124340,
+        "prefix_vocabulary": 100,
+        "suffix_vocabulary": 100,
+        "prefix_vs_suffix_js_bits": 0.03232646589037203,
+        "prefix_fraction_of_global_vocabulary": 1.0,
+        "suffix_fraction_of_global_vocabulary": 1.0
+      },
+      {
+        "symbol": "D4",
+        "global_vocabulary": 7981,
+        "prefix_occurrences": 4548,
+        "suffix_occurrences": 31271,
+        "prefix_vocabulary": 2839,
+        "suffix_vocabulary": 7354,
+        "prefix_vs_suffix_js_bits": 0.36504229158225976,
+        "prefix_fraction_of_global_vocabulary": 0.3557198346071921,
+        "suffix_fraction_of_global_vocabulary": 0.9214384162385666
+      },
+      {
+        "symbol": "Y1",
+        "global_vocabulary": 194,
+        "prefix_occurrences": 1211,
+        "suffix_occurrences": 16793,
+        "prefix_vocabulary": 127,
+        "suffix_vocabulary": 189,
+        "prefix_vs_suffix_js_bits": 0.06136703147153937,
+        "prefix_fraction_of_global_vocabulary": 0.654639175257732,
+        "suffix_fraction_of_global_vocabulary": 0.9742268041237113
+      }
+    ],
+    "000webhost": [
+      {
+        "symbol": "D2",
+        "global_vocabulary": 100,
+        "prefix_occurrences": 19899,
+        "suffix_occurrences": 169793,
+        "prefix_vocabulary": 100,
+        "suffix_vocabulary": 100,
+        "prefix_vs_suffix_js_bits": 0.025543389533155766,
+        "prefix_fraction_of_global_vocabulary": 1.0,
+        "suffix_fraction_of_global_vocabulary": 1.0
+      },
+      {
+        "symbol": "D4",
+        "global_vocabulary": 9286,
+        "prefix_occurrences": 8683,
+        "suffix_occurrences": 68315,
+        "prefix_vocabulary": 4088,
+        "suffix_vocabulary": 8716,
+        "prefix_vs_suffix_js_bits": 0.2549123390337936,
+        "prefix_fraction_of_global_vocabulary": 0.44023260822743915,
+        "suffix_fraction_of_global_vocabulary": 0.9386172733146673
+      },
+      {
+        "symbol": "Y1",
+        "global_vocabulary": 197,
+        "prefix_occurrences": 2525,
+        "suffix_occurrences": 52485,
+        "prefix_vocabulary": 149,
+        "suffix_vocabulary": 197,
+        "prefix_vs_suffix_js_bits": 0.04524420588197546,
+        "prefix_fraction_of_global_vocabulary": 0.7563451776649747,
+        "suffix_fraction_of_global_vocabulary": 1.0
+      }
+    ]
+  }
+}

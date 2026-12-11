@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="610" viewBox="0 0 1100 610">
+<rect width="100%" height="100%" fill="white"/>
+<text x="80" y="28" font-family="Arial" font-size="20">B feature profile: composition</text>
+<text x="80" y="50" font-family="Arial" font-size="12">Pooled category hit rate across 8 scenarios; 10M guesses per model. Not the official macro ranking.</text>
+<path d="M 80 420.00 H 1060" stroke="#e2e8f0"/>
+<text x="70" y="424.00" text-anchor="end" font-family="Arial" font-size="12">0.0%</text>
+<path d="M 80 351.00 H 1060" stroke="#e2e8f0"/>
+<text x="70" y="355.00" text-anchor="end" font-family="Arial" font-size="12">3.0%</text>
+<path d="M 80 282.00 H 1060" stroke="#e2e8f0"/>
+<text x="70" y="286.00" text-anchor="end" font-family="Arial" font-size="12">6.0%</text>
+<path d="M 80 213.00 H 1060" stroke="#e2e8f0"/>
+<text x="70" y="217.00" text-anchor="end" font-family="Arial" font-size="12">9.0%</text>
+<path d="M 80 144.00 H 1060" stroke="#e2e8f0"/>
+<text x="70" y="148.00" text-anchor="end" font-family="Arial" font-size="12">12.0%</text>
+<path d="M 80 75.00 H 1060" stroke="#e2e8f0"/>
+<text x="70" y="79.00" text-anchor="end" font-family="Arial" font-size="12">15.0%</text>
+<rect x="98.51" y="203.09" width="22.96" height="216.91" fill="#2563eb"><title>PCFG_Weir_pure_c1: 9.4308%</title></rect>
+<rect x="122.47" y="209.16" width="22.96" height="210.84" fill="#d97706"><title>PCFG_Position: 9.1671%</title></rect>
+<rect x="146.42" y="208.17" width="22.96" height="211.83" fill="#059669"><title>PCFG_Position_Backoff: 9.2098%</title></rect>
+<text transform="translate(134.44,435) rotate(35)" font-family="Arial" font-size="12">letters_digits</text>
+<rect x="207.40" y="349.67" width="22.96" height="70.33" fill="#2563eb"><title>PCFG_Weir_pure_c1: 3.0579%</title></rect>
+<rect x="231.36" y="351.06" width="22.96" height="68.94" fill="#d97706"><title>PCFG_Position: 2.9973%</title></rect>
+<rect x="255.31" y="350.91" width="22.96" height="69.09" fill="#059669"><title>PCFG_Position_Backoff: 3.0038%</title></rect>
+<text transform="translate(243.33,435) rotate(35)" font-family="Arial" font-size="12">lower_only</text>
+<rect x="316.29" y="393.41" width="22.96" height="26.59" fill="#2563eb"><title>PCFG_Weir_pure_c1: 1.1562%</title></rect>
+<rect x="340.24" y="393.78" width="22.96" height="26.22" fill="#d97706"><title>PCFG_Position: 1.1398%</title></rect>
+<rect x="364.20" y="393.74" width="22.96" height="26.26" fill="#059669"><title>PCFG_Position_Backoff: 1.1419%</title></rect>
+<text transform="translate(352.22,435) rotate(35)" font-family="Arial" font-size="12">digits_only</text>
+<rect x="425.18" y="395.88" width="22.96" height="24.12" fill="#2563eb"><title>PCFG_Weir_pure_c1: 1.0487%</title></rect>
+<rect x="449.13" y="397.79" width="22.96" height="22.21" fill="#d97706"><title>PCFG_Position: 0.9657%</title></rect>
+<rect x="473.09" y="397.29" width="22.96" height="22.71" fill="#059669"><title>PCFG_Position_Backoff: 0.9875%</title></rect>
+<text transform="translate(461.11,435) rotate(35)" font-family="Arial" font-size="12">letters_digits_special</text>
+<rect x="534.07" y="315.37" width="22.96" height="104.63" fill="#2563eb"><title>PCFG_Weir_pure_c1: 4.5491%</title></rect>
+<rect x="558.02" y="319.48" width="22.96" height="100.52" fill="#d97706"><title>PCFG_Position: 4.3703%</title></rect>
+<rect x="581.98" y="318.57" width="22.96" height="101.43" fill="#059669"><title>PCFG_Position_Backoff: 4.4100%</title></rect>
+<text transform="translate(570.00,435) rotate(35)" font-family="Arial" font-size="12">letters_special</text>
+<rect x="642.96" y="196.30" width="22.96" height="223.70" fill="#2563eb"><title>PCFG_Weir_pure_c1: 9.7260%</title></rect>
+<rect x="666.91" y="196.30" width="22.96" height="223.70" fill="#d97706"><title>PCFG_Position: 9.7260%</title></rect>
+<rect x="690.87" y="196.30" width="22.96" height="223.70" fill="#059669"><title>PCFG_Position_Backoff: 9.7260%</title></rect>
+<text transform="translate(678.89,435) rotate(35)" font-family="Arial" font-size="12">upper_only</text>
+<rect x="751.84" y="235.89" width="22.96" height="184.11" fill="#2563eb"><title>PCFG_Weir_pure_c1: 8.0048%</title></rect>
+<rect x="775.80" y="236.28" width="22.96" height="183.72" fill="#d97706"><title>PCFG_Position: 7.9878%</title></rect>
+<rect x="799.76" y="236.28" width="22.96" height="183.72" fill="#059669"><title>PCFG_Position_Backoff: 7.9878%</title></rect>
+<text transform="translate(787.78,435) rotate(35)" font-family="Arial" font-size="12">mixed_case_letters</text>
+<rect x="860.73" y="329.62" width="22.96" height="90.38" fill="#2563eb"><title>PCFG_Weir_pure_c1: 3.9294%</title></rect>
+<rect x="884.69" y="325.69" width="22.96" height="94.31" fill="#d97706"><title>PCFG_Position: 4.1002%</title></rect>
+<rect x="908.64" y="324.38" width="22.96" height="95.62" fill="#059669"><title>PCFG_Position_Backoff: 4.1572%</title></rect>
+<text transform="translate(896.67,435) rotate(35)" font-family="Arial" font-size="12">digits_special</text>
+<rect x="969.62" y="146.19" width="22.96" height="273.81" fill="#2563eb"><title>PCFG_Weir_pure_c1: 11.9048%</title></rect>
+<rect x="993.58" y="146.19" width="22.96" height="273.81" fill="#d97706"><title>PCFG_Position: 11.9048%</title></rect>
+<rect x="1017.53" y="146.19" width="22.96" height="273.81" fill="#059669"><title>PCFG_Position_Backoff: 11.9048%</title></rect>
+<text transform="translate(1005.56,435) rotate(35)" font-family="Arial" font-size="12">special_only</text>
+<rect x="80" y="530" width="14" height="10" fill="#2563eb"/>
+<text x="102" y="540" font-family="Arial" font-size="12">PCFG_Weir_pure_c1</text>
+<rect x="80" y="550" width="14" height="10" fill="#d97706"/>
+<text x="102" y="560" font-family="Arial" font-size="12">PCFG_Position</text>
+<rect x="80" y="570" width="14" height="10" fill="#059669"/>
+<text x="102" y="580" font-family="Arial" font-size="12">PCFG_Position_Backoff</text>
+</svg>

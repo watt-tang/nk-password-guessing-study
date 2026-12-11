@@ -1,0 +1,50 @@
+{
+  "data_fingerprint": "7cd00ba8b0d7e57dfbda3afc2ed07a016a7d60faefe8731382f1ae69bcda510d",
+  "no_feedback_to_generators": true,
+  "checks": [
+    {
+      "method": "PCFG_Weir_pure_c1",
+      "source": "rockyou",
+      "saved_bytes_sha256_equal": true,
+      "all_12_site_checkpoint_totals_match": true,
+      "groups": 942
+    },
+    {
+      "method": "PCFG_Position",
+      "source": "rockyou",
+      "saved_bytes_sha256_equal": true,
+      "all_12_site_checkpoint_totals_match": true,
+      "groups": 942
+    },
+    {
+      "method": "PCFG_Position_Backoff",
+      "source": "rockyou",
+      "saved_bytes_sha256_equal": true,
+      "all_12_site_checkpoint_totals_match": true,
+      "groups": 942
+    },
+    {
+      "method": "PCFG_Weir_pure_c1",
+      "source": "000webhost",
+      "saved_bytes_sha256_equal": true,
+      "all_12_site_checkpoint_totals_match": true,
+      "groups": 947
+    },
+    {
+      "method": "PCFG_Position",
+      "source": "000webhost",
+      "saved_bytes_sha256_equal": true,
+      "all_12_site_checkpoint_totals_match": true,
+      "groups": 947
+    },
+    {
+      "method": "PCFG_Position_Backoff",
+      "source": "000webhost",
+      "saved_bytes_sha256_equal": true,
+      "all_12_site_checkpoint_totals_match": true,
+      "groups": 947
+    }
+  ],
+  "elapsed_seconds": 796.4369450999948,
+  "profile_process_peak_memory_bytes": 565596160
+}

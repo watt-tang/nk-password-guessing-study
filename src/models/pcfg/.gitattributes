@@ -1,0 +1,6 @@
+*.py text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+*.md text eol=lf
+# Preserve the exact pre-experiment bytes recorded in config.json.
+upstream.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
