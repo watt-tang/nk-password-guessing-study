@@ -1,0 +1,106 @@
+{
+  "scope": "synthetic_binary_symbol_fixture",
+  "metric": "mean_log_loss_nats",
+  "sources": {
+    "synthetic_a": {
+      "selected_weight": 0.0,
+      "validation_loss_by_weight": {
+        "0.0": 2.199358735,
+        "0.1": 2.212135624,
+        "0.2": 2.232492142,
+        "0.3": 2.261151481,
+        "0.4": 2.298860374,
+        "0.5": 2.346375932,
+        "0.6": 2.404448744,
+        "0.7": 2.473802285,
+        "0.8": 2.555109116,
+        "0.9": 2.648964895,
+        "1.0": 2.755861828
+      },
+      "evaluation_log_loss": {
+        "heldout_a": {
+          "local_markov": 2.434775559,
+          "local_pcfg": 2.327069273,
+          "product": 2.423968778,
+          "log_linear": 2.435826471,
+          "without_pcfg": 2.435826471,
+          "without_markov": 2.760731029
+        },
+        "heldout_b": {
+          "local_markov": 3.535956118,
+          "local_pcfg": 3.490638099,
+          "product": 3.530768592,
+          "log_linear": 3.510918593,
+          "without_pcfg": 3.510918593,
+          "without_markov": 2.792438721
+        },
+        "heldout_uniform": {
+          "local_markov": 3.365244318,
+          "local_pcfg": 3.360088014,
+          "product": 3.361952913,
+          "log_linear": 3.347125661,
+          "without_pcfg": 3.347125661,
+          "without_markov": 2.787415973
+        },
+        "heldout_shift": {
+          "local_markov": 4.002367444,
+          "local_pcfg": 3.788318506,
+          "product": 4.003413422,
+          "log_linear": 3.984732403,
+          "without_pcfg": 3.984732403,
+          "without_markov": 2.79126974
+        }
+      }
+    },
+    "synthetic_b": {
+      "selected_weight": 0.6,
+      "validation_loss_by_weight": {
+        "0.0": 2.719355505,
+        "0.1": 2.709921348,
+        "0.2": 2.702333223,
+        "0.3": 2.696586605,
+        "0.4": 2.692675485,
+        "0.5": 2.690592381,
+        "0.6": 2.690328344,
+        "0.7": 2.691872969,
+        "0.8": 2.695214409,
+        "0.9": 2.700339381,
+        "1.0": 2.707233191
+      },
+      "evaluation_log_loss": {
+        "heldout_a": {
+          "local_markov": 2.954175327,
+          "local_pcfg": 3.04249644,
+          "product": 2.947702517,
+          "log_linear": 2.821881486,
+          "without_pcfg": 2.942697425,
+          "without_markov": 2.777593814
+        },
+        "heldout_b": {
+          "local_markov": 2.746755415,
+          "local_pcfg": 2.726533798,
+          "product": 2.754696591,
+          "log_linear": 2.745011986,
+          "without_pcfg": 2.748027145,
+          "without_markov": 2.779258168
+        },
+        "heldout_uniform": {
+          "local_markov": 2.862267901,
+          "local_pcfg": 2.890374981,
+          "product": 2.870207751,
+          "log_linear": 2.795842445,
+          "without_pcfg": 2.840408331,
+          "without_markov": 2.802388141
+        },
+        "heldout_shift": {
+          "local_markov": 2.685549018,
+          "local_pcfg": 2.805167648,
+          "product": 2.700134367,
+          "log_linear": 2.727021971,
+          "without_pcfg": 2.674290548,
+          "without_markov": 2.798432541
+        }
+      }
+    }
+  }
+}
