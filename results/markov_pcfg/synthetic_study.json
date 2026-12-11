@@ -1,0 +1,653 @@
+{
+  "scope": "synthetic_binary_symbol_study",
+  "sources": {
+    "synthetic_a": {
+      "selected": {
+        "markov": {
+          "order": 4,
+          "gamma": 0.5,
+          "backoff": 0.0
+        },
+        "pcfg": {
+          "gamma": 0.5,
+          "pooling": 0.0
+        },
+        "weight": 0.0,
+        "temperature": 0.75
+      },
+      "validation": {
+        "markov": [
+          {
+            "parameters": {
+              "order": 1,
+              "gamma": 0.5,
+              "backoff": 0.0
+            },
+            "log_loss": 2.732180233
+          },
+          {
+            "parameters": {
+              "order": 1,
+              "gamma": 0.5,
+              "backoff": 8.0
+            },
+            "log_loss": 2.732180233
+          },
+          {
+            "parameters": {
+              "order": 1,
+              "gamma": 1.0,
+              "backoff": 0.0
+            },
+            "log_loss": 2.732222323
+          },
+          {
+            "parameters": {
+              "order": 1,
+              "gamma": 1.0,
+              "backoff": 8.0
+            },
+            "log_loss": 2.732222323
+          },
+          {
+            "parameters": {
+              "order": 2,
+              "gamma": 0.5,
+              "backoff": 0.0
+            },
+            "log_loss": 2.189879375
+          },
+          {
+            "parameters": {
+              "order": 2,
+              "gamma": 0.5,
+              "backoff": 8.0
+            },
+            "log_loss": 2.21079194
+          },
+          {
+            "parameters": {
+              "order": 2,
+              "gamma": 1.0,
+              "backoff": 0.0
+            },
+            "log_loss": 2.192629677
+          },
+          {
+            "parameters": {
+              "order": 2,
+              "gamma": 1.0,
+              "backoff": 8.0
+            },
+            "log_loss": 2.213989448
+          },
+          {
+            "parameters": {
+              "order": 3,
+              "gamma": 0.5,
+              "backoff": 0.0
+            },
+            "log_loss": 2.15063022
+          },
+          {
+            "parameters": {
+              "order": 3,
+              "gamma": 0.5,
+              "backoff": 8.0
+            },
+            "log_loss": 2.152254905
+          },
+          {
+            "parameters": {
+              "order": 3,
+              "gamma": 1.0,
+              "backoff": 0.0
+            },
+            "log_loss": 2.155641975
+          },
+          {
+            "parameters": {
+              "order": 3,
+              "gamma": 1.0,
+              "backoff": 8.0
+            },
+            "log_loss": 2.156924005
+          },
+          {
+            "parameters": {
+              "order": 4,
+              "gamma": 0.5,
+              "backoff": 0.0
+            },
+            "log_loss": 2.111012883
+          },
+          {
+            "parameters": {
+              "order": 4,
+              "gamma": 0.5,
+              "backoff": 8.0
+            },
+            "log_loss": 2.12380724
+          },
+          {
+            "parameters": {
+              "order": 4,
+              "gamma": 1.0,
+              "backoff": 0.0
+            },
+            "log_loss": 2.122675935
+          },
+          {
+            "parameters": {
+              "order": 4,
+              "gamma": 1.0,
+              "backoff": 8.0
+            },
+            "log_loss": 2.13346618
+          }
+        ],
+        "pcfg": [
+          {
+            "parameters": {
+              "gamma": 0.5,
+              "pooling": 0.0
+            },
+            "log_loss": 2.171991614
+          },
+          {
+            "parameters": {
+              "gamma": 0.5,
+              "pooling": 8.0
+            },
+            "log_loss": 2.22682414
+          },
+          {
+            "parameters": {
+              "gamma": 1.0,
+              "pooling": 0.0
+            },
+            "log_loss": 2.179867789
+          },
+          {
+            "parameters": {
+              "gamma": 1.0,
+              "pooling": 8.0
+            },
+            "log_loss": 2.235081497
+          }
+        ],
+        "weight_log_loss": {
+          "0.0": 2.127317496,
+          "0.1": 2.141351617,
+          "0.2": 2.164376648,
+          "0.3": 2.197273966,
+          "0.4": 2.240870184,
+          "0.5": 2.295891955,
+          "0.6": 2.362921051,
+          "0.7": 2.442355363,
+          "0.8": 2.534381542,
+          "0.9": 2.638963616,
+          "1.0": 2.755849449
+        },
+        "temperature_log_loss": {
+          "0.5": 2.258796002,
+          "0.75": 2.121466722,
+          "1.0": 2.127317496,
+          "1.25": 2.170004016,
+          "1.5": 2.219154921,
+          "2.0": 2.307361422
+        }
+      },
+      "log_probability_span": {
+        "structure_prior": 0.41907076,
+        "within_structure_conditional": 3.414670236
+      },
+      "evaluation": {
+        "heldout_a": {
+          "local_markov": {
+            "log_loss": 2.276954346,
+            "brier": 0.865406134
+          },
+          "local_pcfg": {
+            "log_loss": 2.328217133,
+            "brier": 0.868884177
+          },
+          "product": {
+            "log_loss": 2.277279981,
+            "brier": 0.865480587
+          },
+          "log_linear": {
+            "log_loss": 2.289104169,
+            "brier": 0.868709624
+          },
+          "without_pcfg": {
+            "log_loss": 2.289104169,
+            "brier": 0.868709624
+          },
+          "without_markov": {
+            "log_loss": 2.760764535,
+            "brier": 0.936043828
+          },
+          "log_linear_calibrated": {
+            "log_loss": 2.337182285,
+            "brier": 0.873981187
+          }
+        },
+        "heldout_b": {
+          "local_markov": {
+            "log_loss": 3.42990627,
+            "brier": 1.024803808
+          },
+          "local_pcfg": {
+            "log_loss": 3.541710115,
+            "brier": 1.027905425
+          },
+          "product": {
+            "log_loss": 3.430503184,
+            "brier": 1.024120215
+          },
+          "log_linear": {
+            "log_loss": 3.410264794,
+            "brier": 1.02414143
+          },
+          "without_pcfg": {
+            "log_loss": 3.410264794,
+            "brier": 1.02414143
+          },
+          "without_markov": {
+            "log_loss": 2.792827112,
+            "brier": 0.940143318
+          },
+          "log_linear_calibrated": {
+            "log_loss": 3.83206312,
+            "brier": 1.068148304
+          }
+        },
+        "heldout_uniform": {
+          "local_markov": {
+            "log_loss": 3.379042788,
+            "brier": 1.013228966
+          },
+          "local_pcfg": {
+            "log_loss": 3.406309951,
+            "brier": 0.998884683
+          },
+          "product": {
+            "log_loss": 3.37919697,
+            "brier": 1.01274385
+          },
+          "log_linear": {
+            "log_loss": 3.36403308,
+            "brier": 1.010899588
+          },
+          "without_pcfg": {
+            "log_loss": 3.36403308,
+            "brier": 1.010899588
+          },
+          "without_markov": {
+            "log_loss": 2.787752612,
+            "brier": 0.939437103
+          },
+          "log_linear_calibrated": {
+            "log_loss": 3.770420834,
+            "brier": 1.048530607
+          }
+        },
+        "heldout_shift": {
+          "local_markov": {
+            "log_loss": 3.851014376,
+            "brier": 1.075268745
+          },
+          "local_pcfg": {
+            "log_loss": 3.854203876,
+            "brier": 1.048312455
+          },
+          "product": {
+            "log_loss": 3.851598833,
+            "brier": 1.074796667
+          },
+          "log_linear": {
+            "log_loss": 3.83254361,
+            "brier": 1.072722518
+          },
+          "without_pcfg": {
+            "log_loss": 3.83254361,
+            "brier": 1.072722518
+          },
+          "without_markov": {
+            "log_loss": 2.791643945,
+            "brier": 0.940002075
+          },
+          "log_linear_calibrated": {
+            "log_loss": 4.39510154,
+            "brier": 1.12294057
+          }
+        }
+      }
+    },
+    "synthetic_b": {
+      "selected": {
+        "markov": {
+          "order": 3,
+          "gamma": 0.5,
+          "backoff": 0.0
+        },
+        "pcfg": {
+          "gamma": 0.5,
+          "pooling": 0.0
+        },
+        "weight": 0.0,
+        "temperature": 0.75
+      },
+      "validation": {
+        "markov": [
+          {
+            "parameters": {
+              "order": 1,
+              "gamma": 0.5,
+              "backoff": 0.0
+            },
+            "log_loss": 2.717285284
+          },
+          {
+            "parameters": {
+              "order": 1,
+              "gamma": 0.5,
+              "backoff": 8.0
+            },
+            "log_loss": 2.717285284
+          },
+          {
+            "parameters": {
+              "order": 1,
+              "gamma": 1.0,
+              "backoff": 0.0
+            },
+            "log_loss": 2.717381367
+          },
+          {
+            "parameters": {
+              "order": 1,
+              "gamma": 1.0,
+              "backoff": 8.0
+            },
+            "log_loss": 2.717381367
+          },
+          {
+            "parameters": {
+              "order": 2,
+              "gamma": 0.5,
+              "backoff": 0.0
+            },
+            "log_loss": 2.670458183
+          },
+          {
+            "parameters": {
+              "order": 2,
+              "gamma": 0.5,
+              "backoff": 8.0
+            },
+            "log_loss": 2.671888753
+          },
+          {
+            "parameters": {
+              "order": 2,
+              "gamma": 1.0,
+              "backoff": 0.0
+            },
+            "log_loss": 2.670804699
+          },
+          {
+            "parameters": {
+              "order": 2,
+              "gamma": 1.0,
+              "backoff": 8.0
+            },
+            "log_loss": 2.672319848
+          },
+          {
+            "parameters": {
+              "order": 3,
+              "gamma": 0.5,
+              "backoff": 0.0
+            },
+            "log_loss": 2.202593663
+          },
+          {
+            "parameters": {
+              "order": 3,
+              "gamma": 0.5,
+              "backoff": 8.0
+            },
+            "log_loss": 2.248057967
+          },
+          {
+            "parameters": {
+              "order": 3,
+              "gamma": 1.0,
+              "backoff": 0.0
+            },
+            "log_loss": 2.209695495
+          },
+          {
+            "parameters": {
+              "order": 3,
+              "gamma": 1.0,
+              "backoff": 8.0
+            },
+            "log_loss": 2.255809605
+          },
+          {
+            "parameters": {
+              "order": 4,
+              "gamma": 0.5,
+              "backoff": 0.0
+            },
+            "log_loss": 2.207739044
+          },
+          {
+            "parameters": {
+              "order": 4,
+              "gamma": 0.5,
+              "backoff": 8.0
+            },
+            "log_loss": 2.216328897
+          },
+          {
+            "parameters": {
+              "order": 4,
+              "gamma": 1.0,
+              "backoff": 0.0
+            },
+            "log_loss": 2.221072914
+          },
+          {
+            "parameters": {
+              "order": 4,
+              "gamma": 1.0,
+              "backoff": 8.0
+            },
+            "log_loss": 2.229036276
+          }
+        ],
+        "pcfg": [
+          {
+            "parameters": {
+              "gamma": 0.5,
+              "pooling": 0.0
+            },
+            "log_loss": 2.609435113
+          },
+          {
+            "parameters": {
+              "gamma": 0.5,
+              "pooling": 8.0
+            },
+            "log_loss": 2.618719702
+          },
+          {
+            "parameters": {
+              "gamma": 1.0,
+              "pooling": 0.0
+            },
+            "log_loss": 2.610933688
+          },
+          {
+            "parameters": {
+              "gamma": 1.0,
+              "pooling": 8.0
+            },
+            "log_loss": 2.620433351
+          }
+        ],
+        "weight_log_loss": {
+          "0.0": 2.267955848,
+          "0.1": 2.26996241,
+          "0.2": 2.278542756,
+          "0.3": 2.294631251,
+          "0.4": 2.319254589,
+          "0.5": 2.353509034,
+          "0.6": 2.398523676,
+          "0.7": 2.455409309,
+          "0.8": 2.525195247,
+          "0.9": 2.608759812,
+          "1.0": 2.70676334
+        },
+        "temperature_log_loss": {
+          "0.5": 2.347569783,
+          "0.75": 2.263624991,
+          "1.0": 2.267955848,
+          "1.25": 2.296762866,
+          "1.5": 2.331026287,
+          "2.0": 2.395017955
+        }
+      },
+      "log_probability_span": {
+        "structure_prior": 0.683668437,
+        "within_structure_conditional": 3.455436952
+      },
+      "evaluation": {
+        "heldout_a": {
+          "local_markov": {
+            "log_loss": 3.578526765,
+            "brier": 1.019695441
+          },
+          "local_pcfg": {
+            "log_loss": 3.0557162,
+            "brier": 0.960254345
+          },
+          "product": {
+            "log_loss": 3.578860129,
+            "brier": 1.019879245
+          },
+          "log_linear": {
+            "log_loss": 3.573452629,
+            "brier": 1.012310363
+          },
+          "without_pcfg": {
+            "log_loss": 3.573452629,
+            "brier": 1.012310363
+          },
+          "without_markov": {
+            "log_loss": 2.777996222,
+            "brier": 0.938760855
+          },
+          "log_linear_calibrated": {
+            "log_loss": 4.004287367,
+            "brier": 1.036178152
+          }
+        },
+        "heldout_b": {
+          "local_markov": {
+            "log_loss": 2.340007645,
+            "brier": 0.888930192
+          },
+          "local_pcfg": {
+            "log_loss": 2.727585453,
+            "brier": 0.926360116
+          },
+          "product": {
+            "log_loss": 2.340459613,
+            "brier": 0.889018436
+          },
+          "log_linear": {
+            "log_loss": 2.333300924,
+            "brier": 0.888376042
+          },
+          "without_pcfg": {
+            "log_loss": 2.333300924,
+            "brier": 0.888376042
+          },
+          "without_markov": {
+            "log_loss": 2.779747411,
+            "brier": 0.938408904
+          },
+          "log_linear_calibrated": {
+            "log_loss": 2.35075176,
+            "brier": 0.89157712
+          }
+        },
+        "heldout_uniform": {
+          "local_markov": {
+            "log_loss": 3.373912255,
+            "brier": 0.992837191
+          },
+          "local_pcfg": {
+            "log_loss": 2.897171711,
+            "brier": 0.950959419
+          },
+          "product": {
+            "log_loss": 3.374717104,
+            "brier": 0.992979309
+          },
+          "log_linear": {
+            "log_loss": 3.344113662,
+            "brier": 0.98710247
+          },
+          "without_pcfg": {
+            "log_loss": 3.344113662,
+            "brier": 0.98710247
+          },
+          "without_markov": {
+            "log_loss": 2.803192163,
+            "brier": 0.941294906
+          },
+          "log_linear_calibrated": {
+            "log_loss": 3.698502077,
+            "brier": 1.00585989
+          }
+        },
+        "heldout_shift": {
+          "local_markov": {
+            "log_loss": 3.515684537,
+            "brier": 1.004377176
+          },
+          "local_pcfg": {
+            "log_loss": 2.808487541,
+            "brier": 0.947622726
+          },
+          "product": {
+            "log_loss": 3.516396819,
+            "brier": 1.004444242
+          },
+          "log_linear": {
+            "log_loss": 3.489801944,
+            "brier": 1.003453147
+          },
+          "without_pcfg": {
+            "log_loss": 3.489801944,
+            "brier": 1.003453147
+          },
+          "without_markov": {
+            "log_loss": 2.799183597,
+            "brier": 0.940807893
+          },
+          "log_linear_calibrated": {
+            "log_loss": 3.89275312,
+            "brier": 1.02430642
+          }
+        }
+      }
+    }
+  }
+}

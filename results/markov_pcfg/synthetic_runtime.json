@@ -1,0 +1,38 @@
+{
+  "scope": "synthetic_binary_symbol_microbenchmark",
+  "environment": {
+    "python": "3.12.3",
+    "nltk": "3.9.2",
+    "platform": "Windows 11 AMD64",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel"
+  },
+  "timing": {
+    "repeats": 7,
+    "calls_per_repeat": 200,
+    "statistic": "median_us_per_call"
+  },
+  "sources": {
+    "synthetic_a": {
+      "markov_cached_contexts": 26,
+      "median_us": {
+        "markov_fit": 305.519,
+        "pcfg_fit": 108.484,
+        "markov_log_scores_16_events": 49.299,
+        "pcfg_probabilities_16_events": 10.556,
+        "adapt_and_fuse_16_events": 120.069
+      },
+      "python_peak_bytes": 19208
+    },
+    "synthetic_b": {
+      "markov_cached_contexts": 18,
+      "median_us": {
+        "markov_fit": 252.554,
+        "pcfg_fit": 118.87,
+        "markov_log_scores_16_events": 49.892,
+        "pcfg_probabilities_16_events": 10.924,
+        "adapt_and_fuse_16_events": 124.108
+      },
+      "python_peak_bytes": 15952
+    }
+  }
+}
