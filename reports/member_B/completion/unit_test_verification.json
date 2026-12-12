@@ -1,0 +1,13 @@
+{
+  "tests_passed": 41,
+  "exit_code": 0,
+  "source_hashes": {
+    "completion_model.py": "71eee46eefb512e44f2353c4cfec903fb63145db7b3c333162ced79a45561034",
+    "completion_experiment.py": "3c9148692d0389453a41f9912904a0a61aa5071aa8179289fc8088f8095740b0",
+    "test_completion.py": "01ced056401703238d43afe61f1698b6bc8500bec9b1a225120ed5e1a9543f5b"
+  },
+  "delivery_source_sha256": "3c19382a60c36c76aeeb8700b9d3f32bd63570074eefe6f1716a6c1ff5c29574",
+  "profile_source_sha256": "97fa82c1f0bfd5f706af964cc26312512619fd5351eab0c4772a25b352b03f40",
+  "report_source_sha256": "0bcda654bbec59044fc72a0f6225abd04a3974180e8581c4491ec2dfbe3361d0",
+  "log_sha256": "78fab8988874c9b62953416af45a01f1b4ff791da8c52b9d0a272f656c5efbc7"
+}

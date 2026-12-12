@@ -1,0 +1,41 @@
+{
+  "source": "000webhost",
+  "data_fingerprint": "7cd00ba8b0d7e57dfbda3afc2ed07a016a7d60faefe8731382f1ae69bcda510d",
+  "csv_sha256": "80bd5ac17460995b3be2fbb48d861e0e049ad16df8c1621e17a230f6d5919467",
+  "report_source_sha256": "97fa82c1f0bfd5f706af964cc26312512619fd5351eab0c4772a25b352b03f40",
+  "dimensions": [
+    "length",
+    "composition",
+    "character_structure",
+    "adjacent_character_repeat",
+    "substring_repeat",
+    "grammar_structure",
+    "grammar_training_frequency",
+    "alpha_fragment_training_frequency",
+    "numeric_fragment_training_frequency"
+  ],
+  "checks": [
+    {
+      "method": "PCFG_Weir_pure_c1",
+      "source": "000webhost",
+      "full_100M_sha256_equal": true,
+      "all_site_checkpoint_dimension_totals_match": true,
+      "groups": 971
+    },
+    {
+      "method": "PCFG_Interp50",
+      "source": "000webhost",
+      "full_100M_sha256_equal": true,
+      "all_site_checkpoint_dimension_totals_match": true,
+      "groups": 971
+    },
+    {
+      "method": "PCFG_Structure10",
+      "source": "000webhost",
+      "full_100M_sha256_equal": true,
+      "all_site_checkpoint_dimension_totals_match": true,
+      "groups": 971
+    }
+  ],
+  "no_generator_feedback": true
+}

@@ -1,0 +1,41 @@
+{
+  "source": "rockyou",
+  "data_fingerprint": "7cd00ba8b0d7e57dfbda3afc2ed07a016a7d60faefe8731382f1ae69bcda510d",
+  "csv_sha256": "c01c34f0007a07253a0027b4a3c3b34928a3d8f3cce1b56738ffc6ad0ed78a30",
+  "report_source_sha256": "97fa82c1f0bfd5f706af964cc26312512619fd5351eab0c4772a25b352b03f40",
+  "dimensions": [
+    "length",
+    "composition",
+    "character_structure",
+    "adjacent_character_repeat",
+    "substring_repeat",
+    "grammar_structure",
+    "grammar_training_frequency",
+    "alpha_fragment_training_frequency",
+    "numeric_fragment_training_frequency"
+  ],
+  "checks": [
+    {
+      "method": "PCFG_Weir_pure_c1",
+      "source": "rockyou",
+      "full_100M_sha256_equal": true,
+      "all_site_checkpoint_dimension_totals_match": true,
+      "groups": 968
+    },
+    {
+      "method": "PCFG_Interp50",
+      "source": "rockyou",
+      "full_100M_sha256_equal": true,
+      "all_site_checkpoint_dimension_totals_match": true,
+      "groups": 968
+    },
+    {
+      "method": "PCFG_Structure10",
+      "source": "rockyou",
+      "full_100M_sha256_equal": true,
+      "all_site_checkpoint_dimension_totals_match": true,
+      "groups": 968
+    }
+  ],
+  "no_generator_feedback": true
+}

@@ -1,0 +1,10 @@
+{
+  "all_six_files_replayed_byte_for_byte": true,
+  "all_raw_hashes_and_statistics_equal": true,
+  "shared_manifest_unchanged": true,
+  "manifest_sha256": "27f78d977fcefe6a9f4599ee06b6873b53059aa60be214e75f2c09a91b58719a",
+  "elapsed_seconds": 588.3461653999984,
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "script_sha256": "3c19382a60c36c76aeeb8700b9d3f32bd63570074eefe6f1716a6c1ff5c29574",
+  "validation_split_added": false
+}

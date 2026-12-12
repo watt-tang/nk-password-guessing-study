@@ -1,5 +1,7 @@
 # B：位置条件 PCFG 与低频回退
 
+完整B交付、数据路径准备和干净重训入口见 [DELIVERY_README.md](DELIVERY_README.md)，最终七方法对照与专属画像见 [完善报告](../../../reports/member_B/completion/analysis.md)。本页保留最早位置实验的复现步骤。
+
 独立的下一轮Leet联合掩码实验见 [LEET_README.md](LEET_README.md)，其模型、冻结配置和报告单独保存。
 
 固定50:50参数插值与原始BPE片段PCFG的后续对照见 [ROUND3_README.md](ROUND3_README.md)。

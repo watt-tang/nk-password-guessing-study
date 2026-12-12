@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "source": "rockyou",
+      "sha256": "ae57d53ea3b05da6b26339b36b2071048144e361d1f2dde9810c3c9c5bb6710c",
+      "action": "copied_to_documented_path"
+    },
+    {
+      "source": "000webhost",
+      "sha256": "9ab1bc94e88e62dd0555ff439622b532728322e6ca19297d100667884edb4d31",
+      "action": "copied_to_documented_path"
+    },
+    {
+      "source": "taobao",
+      "sha256": "7e002a28c59b5bde54740633bf9ca978e81f42623f56903522fd6b6c441ac1c3",
+      "action": "copied_to_documented_path"
+    },
+    {
+      "source": "libero",
+      "sha256": "95c95b2e8d99a7ce36e87b6e21a0852151884dee2d805afa368ff5458a8c8e97",
+      "action": "copied_to_documented_path"
+    }
+  ],
+  "raw_values_published": false
+}

@@ -1,5 +1,7 @@
 # 口令猜测课程作业｜数据集准备
 
+成员B的完整个人交付见 [PCFG交付入口](src/models/pcfg/DELIVERY_README.md) 与 [七方法实验及完善报告](reports/member_B/completion/analysis.md)。已有冻结实验的数据检查使用只读 `completion_delivery.py verify-data`，避免覆盖历史清单。
+
 数据来源和划分规则见课程材料第 3、4 页。脚本只使用 Python 3.12 标准库。
 
 ## 生成和验证

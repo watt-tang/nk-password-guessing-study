@@ -1,0 +1,10 @@
+{
+  "source": "000webhost",
+  "structures": 34897,
+  "terminal_tables": 128,
+  "terminal_tables_exactly_equal": true,
+  "observed_structure_support_equal": true,
+  "weight": 0.1,
+  "unseen_structures_added": false,
+  "prior_l1_change": 0.0784582157317187
+}

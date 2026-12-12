@@ -1,0 +1,38 @@
+{
+  "test_files_opened": false,
+  "source_hashes": {
+    "completion_model.py": "71eee46eefb512e44f2353c4cfec903fb63145db7b3c333162ced79a45561034",
+    "completion_experiment.py": "3c9148692d0389453a41f9912904a0a61aa5071aa8179289fc8088f8095740b0",
+    "test_completion.py": "01ced056401703238d43afe61f1698b6bc8500bec9b1a225120ed5e1a9543f5b"
+  },
+  "checks": [
+    {
+      "source": "rockyou",
+      "zero_endpoint": false,
+      "valid_rows": 100000,
+      "sha256": "ed98b8efa2112b95b9df372747af38ff175b0003eae6f266502c53ef509013b2",
+      "endpoint_equal_or_prefix_repeat_equal": true
+    },
+    {
+      "source": "rockyou",
+      "zero_endpoint": true,
+      "valid_rows": 100000,
+      "sha256": "4cdfc9094a8eac0f2528f208c0b3cc889742422ecdb692cdeccc06c5149f8f31",
+      "endpoint_equal_or_prefix_repeat_equal": true
+    },
+    {
+      "source": "000webhost",
+      "zero_endpoint": false,
+      "valid_rows": 100000,
+      "sha256": "97f06f78ac5f7a75bd959043d2b2f79c70f6037e22779bfd06bee04e75ecf463",
+      "endpoint_equal_or_prefix_repeat_equal": true
+    },
+    {
+      "source": "000webhost",
+      "zero_endpoint": true,
+      "valid_rows": 100000,
+      "sha256": "01cdab7b5a5fa20da6c0b4a84cac45abbbc0397cdae2407bd1d24bb95bb7f667",
+      "endpoint_equal_or_prefix_repeat_equal": true
+    }
+  ]
+}
