@@ -40,3 +40,16 @@ py -3.12 scripts/prepare_dataset.py --verify
     & $python scripts/run_markov_pcfg_benchmark.py --max-guesses 100000000
 
 运行需要 Python 3.12 和可用的 g++。结果写入 results/markov_pcfg/real_benchmark.json、CSV 及 SVG 曲线，报告写入 reports/member_C/real_benchmark.md。原始口令和候选列表不会写入结果文件。可用 --beam-width 2000 试验 Markov beam 终结符扩展；默认 --beam-width 0 对应当前正式报告结果。详细方法、八场景结果、课件参考基线和限制见 [C 模块真实实验报告](reports/member_C/real_benchmark.md)。
+
+## C 模块：开放词表 Markov-PCFG 改进版
+
+在保留原始 closed-vocabulary 基线及其结果文件的基础上，新增开放词表模型。终结符概率由经验片段分布与位置/长度条件的正反向字符 Markov 分布混合；结构概率由经验结构分布与长度不超过 32 的 run-token Markov grammar 混合。未见片段和未见结构因此可以获得非零概率。参数在训练来源内部按不同口令去重的 holdout 上选择，最终模型仍使用完整 1,000,000 条训练记录重新拟合。
+
+```powershell
+$venv = Join-Path $env:TEMP 'nk-markov-pcfg-run-venv'
+$python = Join-Path $venv 'Scripts\python.exe'
+& $python -m unittest tests.test_markov_pcfg_open_vocab -v
+& $python scripts/run_open_vocab_benchmark.py --max-guesses 100000000 --terminal-beam-width 5000 --structure-width 100000
+```
+
+改进版结果单独写入 `results/markov_pcfg/open_vocab_benchmark.json`、CSV 和 `reports/member_C/open_vocab_benchmark.md`，不会覆盖原始 `real_benchmark`。报告同时列出 24 个逐场景/逐预算指标相对课件最高基线的提升幅度，以及八场景平均值的 +20% 验收结果。

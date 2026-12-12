@@ -1,0 +1,9 @@
+﻿scenario,train_source,test_source,test_records,mean_nll_nats_per_password,cross_entropy_bits_per_password,elapsed_seconds,evaluation_kind
+rockyou->rockyou,rockyou,rockyou,100000,25.66002885661616,37.019596380507835,27.227737799999886,normalized_probability_scoring_only
+rockyou->000webhost,rockyou,000webhost,100000,39.59726877473523,57.126783294057915,18.606412499997532,normalized_probability_scoring_only
+rockyou->taobao,rockyou,taobao,100000,31.104097452823535,44.873727146515556,16.51571939999849,normalized_probability_scoring_only
+rockyou->libero,rockyou,libero,100000,27.360195781839337,39.47241877221075,15.33984700000292,normalized_probability_scoring_only
+000webhost->rockyou,000webhost,rockyou,100000,28.04539758479143,40.46095601533791,24.18065399999614,normalized_probability_scoring_only
+000webhost->000webhost,000webhost,000webhost,100000,34.79607117508311,50.20011932671181,18.24056500000006,normalized_probability_scoring_only
+000webhost->taobao,000webhost,taobao,100000,30.140125350892227,43.48300937550395,15.859031899999536,normalized_probability_scoring_only
+000webhost->libero,000webhost,libero,100000,27.960811238248706,40.3389237126538,14.039573800000653,normalized_probability_scoring_only

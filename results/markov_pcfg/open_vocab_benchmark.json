@@ -1,0 +1,2954 @@
+{
+  "scope": "official_eight_scenario_open_vocabulary_markov_pcfg",
+  "dataset_seed": 20261106,
+  "validation_seed": 20261211,
+  "max_guesses": 100000000,
+  "terminal_beam_width": 5000,
+  "structure_width": 100000,
+  "checkpoints": [
+    1000000,
+    10000000,
+    100000000
+  ],
+  "test_record_counts": {
+    "rockyou": 100000,
+    "000webhost": 100000,
+    "taobao": 100000,
+    "libero": 100000
+  },
+  "training": {
+    "rockyou": {
+      "model": {
+        "training_records": 1000000,
+        "observed_structures": 15894,
+        "candidate_structures": 106947,
+        "grammar_generated_structures": 91053,
+        "observed_unique_segments": 507239,
+        "candidate_terminal_vocabulary": 1573821,
+        "markov_generated_terminal_candidates": 1066582,
+        "markov_order": 6,
+        "forward_markov_weight": 0.5,
+        "terminal_markov_mass": 0.9,
+        "structure_grammar_mass": 0.08,
+        "terminal_beam_width_per_direction_and_key": 5000,
+        "structure_grammar_top_k": 100000,
+        "candidate_space_size_capped_at_2^63_minus_1": 9223372036854775807
+      },
+      "validation": {
+        "seed": 20261211,
+        "validation_fraction": 0.1,
+        "fitting_records": 899997,
+        "validation_records": 100003,
+        "validation_unique_passwords": 72590,
+        "selected": {
+          "order": 6,
+          "forward_weight": 0.5,
+          "terminal_markov_mass": 0.9,
+          "structure_grammar_mass": 0.08,
+          "validation_nll_unique": 23.223598158412926,
+          "validation_nll_frequency_weighted": 20.64462043409311
+        },
+        "grid": [
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.587309186491428,
+            "validation_nll_frequency_weighted": 20.894450341913405
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.5732983886173,
+            "validation_nll_frequency_weighted": 20.88472846702692
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.576630293591048,
+            "validation_nll_frequency_weighted": 20.888347560171823
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.512464164869836,
+            "validation_nll_frequency_weighted": 20.877950768634822
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.498453366995182,
+            "validation_nll_frequency_weighted": 20.86822889374793
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.50178527196842,
+            "validation_nll_frequency_weighted": 20.871847986893027
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.502449798251746,
+            "validation_nll_frequency_weighted": 20.938331409890015
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.488439000377802,
+            "validation_nll_frequency_weighted": 20.92860953500331
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.491770905351515,
+            "validation_nll_frequency_weighted": 20.932228628148685
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.678377133480126,
+            "validation_nll_frequency_weighted": 21.236328462672393
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.66436633560586,
+            "validation_nll_frequency_weighted": 21.226606587785867
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.6676982405795,
+            "validation_nll_frequency_weighted": 21.230225680930655
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.541745835782983,
+            "validation_nll_frequency_weighted": 20.85802375697451
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.52773503790866,
+            "validation_nll_frequency_weighted": 20.848301882087565
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.5310669428821,
+            "validation_nll_frequency_weighted": 20.85192097523277
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.466479995616904,
+            "validation_nll_frequency_weighted": 20.840922829392532
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.452469197742623,
+            "validation_nll_frequency_weighted": 20.831200954505668
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.455801102716368,
+            "validation_nll_frequency_weighted": 20.834820047650805
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.455635085130407,
+            "validation_nll_frequency_weighted": 20.900125453127885
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.441624287256033,
+            "validation_nll_frequency_weighted": 20.89040357824128
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.44495619222923,
+            "validation_nll_frequency_weighted": 20.894022671385926
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.627738277003026,
+            "validation_nll_frequency_weighted": 21.19239954580222
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.61372747912899,
+            "validation_nll_frequency_weighted": 21.182677670915457
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.61705938410244,
+            "validation_nll_frequency_weighted": 21.186296764060387
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.545275326256412,
+            "validation_nll_frequency_weighted": 20.85943925834537
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.531264528382234,
+            "validation_nll_frequency_weighted": 20.84971738345867
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.534596433355738,
+            "validation_nll_frequency_weighted": 20.85333647660367
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.470204872236796,
+            "validation_nll_frequency_weighted": 20.842310502749807
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.45619407436242,
+            "validation_nll_frequency_weighted": 20.83258862786318
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.459525979336014,
+            "validation_nll_frequency_weighted": 20.8362077210082
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.4596721895568,
+            "validation_nll_frequency_weighted": 20.90147271967533
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.445661391682872,
+            "validation_nll_frequency_weighted": 20.891750844788618
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.448993296656155,
+            "validation_nll_frequency_weighted": 20.895369937933545
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.632220040790592,
+            "validation_nll_frequency_weighted": 21.193162431320804
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.618209242916524,
+            "validation_nll_frequency_weighted": 21.183440556434267
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.621541147889534,
+            "validation_nll_frequency_weighted": 21.18705964957898
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.453827522528893,
+            "validation_nll_frequency_weighted": 20.762266703683732
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.43981672465491,
+            "validation_nll_frequency_weighted": 20.752544828797323
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.443148629628187,
+            "validation_nll_frequency_weighted": 20.756163921942054
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.363501616808247,
+            "validation_nll_frequency_weighted": 20.720490259688436
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.34949081893382,
+            "validation_nll_frequency_weighted": 20.710768384801437
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.352822723907114,
+            "validation_nll_frequency_weighted": 20.714387477946662
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.32540454720342,
+            "validation_nll_frequency_weighted": 20.735288997143424
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.311393749329135,
+            "validation_nll_frequency_weighted": 20.72556712225667
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.314725654302705,
+            "validation_nll_frequency_weighted": 20.729186215401796
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.412868795407384,
+            "validation_nll_frequency_weighted": 20.892788503834975
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.398857997533277,
+            "validation_nll_frequency_weighted": 20.883066628948516
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.402189902507036,
+            "validation_nll_frequency_weighted": 20.886685722093386
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.39470926163685,
+            "validation_nll_frequency_weighted": 20.715120916202025
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.380698463762272,
+            "validation_nll_frequency_weighted": 20.705399041314926
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.384030368735935,
+            "validation_nll_frequency_weighted": 20.709018134460216
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.30394963271564,
+            "validation_nll_frequency_weighted": 20.672658357483222
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.2899388348409,
+            "validation_nll_frequency_weighted": 20.66293648259638
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.293270739814762,
+            "validation_nll_frequency_weighted": 20.666555575741526
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.26485054698716,
+            "validation_nll_frequency_weighted": 20.68600821559889
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.250839749112522,
+            "validation_nll_frequency_weighted": 20.676286340711933
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.254171654086278,
+            "validation_nll_frequency_weighted": 20.679905433857133
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.348256638019706,
+            "validation_nll_frequency_weighted": 20.8380839887358
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.334245840145506,
+            "validation_nll_frequency_weighted": 20.82836211384894
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.337577745119074,
+            "validation_nll_frequency_weighted": 20.831981206994072
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.40435560077072,
+            "validation_nll_frequency_weighted": 20.72178941328297
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.39034480289627,
+            "validation_nll_frequency_weighted": 20.7120675383961
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.393676707870114,
+            "validation_nll_frequency_weighted": 20.71568663154135
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.314263667879143,
+            "validation_nll_frequency_weighted": 20.679802891730283
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.300252870004407,
+            "validation_nll_frequency_weighted": 20.67008101684332
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.303584774978304,
+            "validation_nll_frequency_weighted": 20.673700109988356
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.276189048889513,
+            "validation_nll_frequency_weighted": 20.693925732619437
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.262178251014888,
+            "validation_nll_frequency_weighted": 20.68420385773234
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.265510155988544,
+            "validation_nll_frequency_weighted": 20.687822950877617
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.36141822275691,
+            "validation_nll_frequency_weighted": 20.847834416502856
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.347407424882704,
+            "validation_nll_frequency_weighted": 20.838112541616233
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.350739329856125,
+            "validation_nll_frequency_weighted": 20.841731634761302
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.43610257017724,
+            "validation_nll_frequency_weighted": 20.746740268931607
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.422091772302924,
+            "validation_nll_frequency_weighted": 20.73701839404503
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.425423677276267,
+            "validation_nll_frequency_weighted": 20.740637487189886
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.342667374220422,
+            "validation_nll_frequency_weighted": 20.69933484572941
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.32865657634615,
+            "validation_nll_frequency_weighted": 20.689612970842685
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.331988481319804,
+            "validation_nll_frequency_weighted": 20.69323206398789
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.2986966940971,
+            "validation_nll_frequency_weighted": 20.70378131601788
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.28468589622281,
+            "validation_nll_frequency_weighted": 20.694059441131046
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.288017801196286,
+            "validation_nll_frequency_weighted": 20.69767853427608
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.366652309809293,
+            "validation_nll_frequency_weighted": 20.829139181570373
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.35264151193462,
+            "validation_nll_frequency_weighted": 20.819417306683583
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.355973416908366,
+            "validation_nll_frequency_weighted": 20.82303639982868
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.376752752597483,
+            "validation_nll_frequency_weighted": 20.69981537911882
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.362741954723077,
+            "validation_nll_frequency_weighted": 20.69009350423169
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.366073859696325,
+            "validation_nll_frequency_weighted": 20.693712597376916
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.282781975827803,
+            "validation_nll_frequency_weighted": 20.651620661819358
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.26877117795316,
+            "validation_nll_frequency_weighted": 20.64189878693263
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.27210308292695,
+            "validation_nll_frequency_weighted": 20.645517880077733
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.237608956287403,
+            "validation_nll_frequency_weighted": 20.654342308979896
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.223598158412926,
+            "validation_nll_frequency_weighted": 20.64462043409311
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.22693006338644,
+            "validation_nll_frequency_weighted": 20.648239527238392
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.30141301297609,
+            "validation_nll_frequency_weighted": 20.77410562621497
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.287402215101796,
+            "validation_nll_frequency_weighted": 20.76438375132818
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.290734120075168,
+            "validation_nll_frequency_weighted": 20.768002844473212
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.389302031712138,
+            "validation_nll_frequency_weighted": 20.70956414200104
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.375291233838077,
+            "validation_nll_frequency_weighted": 20.699842267114324
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.378623138811655,
+            "validation_nll_frequency_weighted": 20.70346136025932
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.296078228541916,
+            "validation_nll_frequency_weighted": 20.662000571338965
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.282067430667585,
+            "validation_nll_frequency_weighted": 20.65227869645221
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.285399335641127,
+            "validation_nll_frequency_weighted": 20.655897789597397
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.252072320656755,
+            "validation_nll_frequency_weighted": 20.66572547305294
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.238061522782523,
+            "validation_nll_frequency_weighted": 20.656003598166034
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.241393427755742,
+            "validation_nll_frequency_weighted": 20.659622691310897
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.318102727940612,
+            "validation_nll_frequency_weighted": 20.787929442012075
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.30409193006659,
+            "validation_nll_frequency_weighted": 20.778207567125357
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.307423835039845,
+            "validation_nll_frequency_weighted": 20.781826660270227
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.439295149190755,
+            "validation_nll_frequency_weighted": 20.749100730110374
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.425284351316606,
+            "validation_nll_frequency_weighted": 20.739378855224057
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.42861625628996,
+            "validation_nll_frequency_weighted": 20.742997948368675
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.3455791165846,
+            "validation_nll_frequency_weighted": 20.700922098316628
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.33156831871037,
+            "validation_nll_frequency_weighted": 20.69120022342999
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.334900223684084,
+            "validation_nll_frequency_weighted": 20.69481931657509
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.301013883760785,
+            "validation_nll_frequency_weighted": 20.703916525174545
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.28700308588673,
+            "validation_nll_frequency_weighted": 20.69419465028797
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.29033499086016,
+            "validation_nll_frequency_weighted": 20.69781374343276
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.36557066846047,
+            "validation_nll_frequency_weighted": 20.823292495792845
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.351559870586097,
+            "validation_nll_frequency_weighted": 20.813570620906237
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.354891775559963,
+            "validation_nll_frequency_weighted": 20.817189714051217
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.37997490572487,
+            "validation_nll_frequency_weighted": 20.70198096713982
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.36596410785033,
+            "validation_nll_frequency_weighted": 20.692259092252577
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.369296012823774,
+            "validation_nll_frequency_weighted": 20.695878185397905
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.285707712266404,
+            "validation_nll_frequency_weighted": 20.652947329854864
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.271696914391992,
+            "validation_nll_frequency_weighted": 20.6432254549683
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.275028819365737,
+            "validation_nll_frequency_weighted": 20.646844548113304
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.23989735003559,
+            "validation_nll_frequency_weighted": 20.6541191763535
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.225886552161207,
+            "validation_nll_frequency_weighted": 20.64439730146658
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.229218457134458,
+            "validation_nll_frequency_weighted": 20.64801639461178
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.300224795555803,
+            "validation_nll_frequency_weighted": 20.76787869239375
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.286213997681447,
+            "validation_nll_frequency_weighted": 20.758156817506983
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.289545902654794,
+            "validation_nll_frequency_weighted": 20.761775910652066
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.3926472555256,
+            "validation_nll_frequency_weighted": 20.71169180408551
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.378636457651492,
+            "validation_nll_frequency_weighted": 20.701969929198814
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.38196836262526,
+            "validation_nll_frequency_weighted": 20.705589022343993
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.299139711672264,
+            "validation_nll_frequency_weighted": 20.6632867538979
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.285128913797923,
+            "validation_nll_frequency_weighted": 20.653564879011153
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.2884608187712,
+            "validation_nll_frequency_weighted": 20.657183972156208
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.254525617026882,
+            "validation_nll_frequency_weighted": 20.665496652506615
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.240514819152548,
+            "validation_nll_frequency_weighted": 20.655774777619712
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.243846724126122,
+            "validation_nll_frequency_weighted": 20.659393870764728
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 23.31722043558132,
+            "validation_nll_frequency_weighted": 20.781954844541346
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 23.303209637706775,
+            "validation_nll_frequency_weighted": 20.772232969654358
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 23.30654154268061,
+            "validation_nll_frequency_weighted": 20.775852062799604
+          }
+        ]
+      },
+      "validation_seconds": 0.0014467000000877306,
+      "model_build_seconds": 1176.1602881,
+      "test_probability_metrics": {
+        "rockyou": {
+          "records": 100000,
+          "represented_records": 31840,
+          "candidate_coverage_pct": 31.84,
+          "mean_nll": 25.66002885661616
+        },
+        "000webhost": {
+          "records": 100000,
+          "represented_records": 28382,
+          "candidate_coverage_pct": 28.382,
+          "mean_nll": 39.59726877473523
+        },
+        "taobao": {
+          "records": 100000,
+          "represented_records": 13127,
+          "candidate_coverage_pct": 13.127,
+          "mean_nll": 31.104097452823535
+        },
+        "libero": {
+          "records": 100000,
+          "represented_records": 37587,
+          "candidate_coverage_pct": 37.587,
+          "mean_nll": 27.360195781839337
+        }
+      },
+      "guessing": {
+        "generated_guesses": 100000000,
+        "elapsed_seconds": 232.083,
+        "exhausted_candidate_space": false,
+        "checkpoints": {
+          "1000000": {
+            "rockyou": 3421,
+            "000webhost": 1589,
+            "taobao": 657,
+            "libero": 5700
+          },
+          "10000000": {
+            "rockyou": 11716,
+            "000webhost": 5757,
+            "taobao": 1872,
+            "libero": 10823
+          },
+          "100000000": {
+            "rockyou": 19014,
+            "000webhost": 10510,
+            "taobao": 4006,
+            "libero": 15703
+          }
+        }
+      }
+    },
+    "000webhost": {
+      "model": {
+        "training_records": 1000000,
+        "observed_structures": 116214,
+        "candidate_structures": 194863,
+        "grammar_generated_structures": 78649,
+        "observed_unique_segments": 601028,
+        "candidate_terminal_vocabulary": 1665593,
+        "markov_generated_terminal_candidates": 1064565,
+        "markov_order": 7,
+        "forward_markov_weight": 0.5,
+        "terminal_markov_mass": 0.9,
+        "structure_grammar_mass": 0.2,
+        "terminal_beam_width_per_direction_and_key": 5000,
+        "structure_grammar_top_k": 100000,
+        "candidate_space_size_capped_at_2^63_minus_1": 9223372036854775807
+      },
+      "validation": {
+        "seed": 20261211,
+        "validation_fraction": 0.1,
+        "fitting_records": 900000,
+        "validation_records": 100000,
+        "validation_unique_passwords": 90015,
+        "selected": {
+          "order": 7,
+          "forward_weight": 0.5,
+          "terminal_markov_mass": 0.9,
+          "structure_grammar_mass": 0.2,
+          "validation_nll_unique": 32.99361210307269,
+          "validation_nll_frequency_weighted": 31.71199383566123
+        },
+        "grid": [
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.42940492608202,
+            "validation_nll_frequency_weighted": 32.102141115376085
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.30618261354632,
+            "validation_nll_frequency_weighted": 31.99263395104896
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.26643006064519,
+            "validation_nll_frequency_weighted": 31.962661527502203
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.37132326535193,
+            "validation_nll_frequency_weighted": 32.056110003428685
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.24810095281677,
+            "validation_nll_frequency_weighted": 31.94660283910191
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.2083483999153,
+            "validation_nll_frequency_weighted": 31.91663041555499
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.38115482593426,
+            "validation_nll_frequency_weighted": 32.07797871711956
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.257932513398124,
+            "validation_nll_frequency_weighted": 31.96847155279167
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.218179960496435,
+            "validation_nll_frequency_weighted": 31.938499129244224
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.64366172593008,
+            "validation_nll_frequency_weighted": 32.35285270167559
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.52043941339454,
+            "validation_nll_frequency_weighted": 32.2433455373484
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.48068686049322,
+            "validation_nll_frequency_weighted": 32.21337311380123
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.401859836297575,
+            "validation_nll_frequency_weighted": 32.0763809467238
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.27863752376124,
+            "validation_nll_frequency_weighted": 31.966873782395986
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.23888497085996,
+            "validation_nll_frequency_weighted": 31.936901358848875
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.34362018028718,
+            "validation_nll_frequency_weighted": 32.03016605233678
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.22039786775168,
+            "validation_nll_frequency_weighted": 31.92065888800968
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.18064531484994,
+            "validation_nll_frequency_weighted": 31.890686464462508
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.35306008345202,
+            "validation_nll_frequency_weighted": 32.05160213276436
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.22983777091542,
+            "validation_nll_frequency_weighted": 31.942094968435782
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.19008521801433,
+            "validation_nll_frequency_weighted": 31.912122544889176
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.61262486129091,
+            "validation_nll_frequency_weighted": 32.32333891941877
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.489402548754704,
+            "validation_nll_frequency_weighted": 32.21383175509078
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.44964999585359,
+            "validation_nll_frequency_weighted": 32.18385933154398
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.41486164474263,
+            "validation_nll_frequency_weighted": 32.088451656060826
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.2916393322071,
+            "validation_nll_frequency_weighted": 31.97894449173325
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.25188677930561,
+            "validation_nll_frequency_weighted": 31.948972068186375
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.35690282469368,
+            "validation_nll_frequency_weighted": 32.04248800714612
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.23368051215787,
+            "validation_nll_frequency_weighted": 31.932980842818868
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.193927959256605,
+            "validation_nll_frequency_weighted": 31.903008419272002
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.36677342160171,
+            "validation_nll_frequency_weighted": 32.06430668260218
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.24355110906616,
+            "validation_nll_frequency_weighted": 31.95479951827497
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.20379855616498,
+            "validation_nll_frequency_weighted": 31.924827094728084
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.62750731555485,
+            "validation_nll_frequency_weighted": 32.33702600057335
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.5042850030185,
+            "validation_nll_frequency_weighted": 32.227518836244855
+          },
+          {
+            "order": 4,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.46453245011748,
+            "validation_nll_frequency_weighted": 32.19754641269815
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.31660372989854,
+            "validation_nll_frequency_weighted": 31.99100557713379
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.19338141736276,
+            "validation_nll_frequency_weighted": 31.88149841280609
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.15362886446132,
+            "validation_nll_frequency_weighted": 31.851525989258917
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.24353782779957,
+            "validation_nll_frequency_weighted": 31.92825168644312
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.12031551526296,
+            "validation_nll_frequency_weighted": 31.818744522114667
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.080562962361974,
+            "validation_nll_frequency_weighted": 31.788772098568256
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.22521086046246,
+            "validation_nll_frequency_weighted": 31.919177222595927
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.1019885479262,
+            "validation_nll_frequency_weighted": 31.809670058267894
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.0622359950253,
+            "validation_nll_frequency_weighted": 31.779697634721366
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.37945568524456,
+            "validation_nll_frequency_weighted": 32.08035279742253
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.25623337270948,
+            "validation_nll_frequency_weighted": 31.970845633095614
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.21648081980771,
+            "validation_nll_frequency_weighted": 31.94087320954811
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.282987075487334,
+            "validation_nll_frequency_weighted": 31.959391198922326
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.15976476295162,
+            "validation_nll_frequency_weighted": 31.84988403459492
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.12001221005026,
+            "validation_nll_frequency_weighted": 31.819911611048287
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.209810073434156,
+            "validation_nll_frequency_weighted": 31.896500956124306
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.086587760898134,
+            "validation_nll_frequency_weighted": 31.78699379179652
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.046835207997056,
+            "validation_nll_frequency_weighted": 31.757021368249664
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.19101747247224,
+            "validation_nll_frequency_weighted": 31.886915875574132
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.067795159935905,
+            "validation_nll_frequency_weighted": 31.777408711246046
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.02804260703463,
+            "validation_nll_frequency_weighted": 31.747436287699067
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.341872934855644,
+            "validation_nll_frequency_weighted": 32.04459299901357
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.218650622319885,
+            "validation_nll_frequency_weighted": 31.93508583468623
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.17889806941842,
+            "validation_nll_frequency_weighted": 31.905113411139283
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.30242467429996,
+            "validation_nll_frequency_weighted": 31.977449526060877
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.179202361764204,
+            "validation_nll_frequency_weighted": 31.867942361732805
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.13944980886295,
+            "validation_nll_frequency_weighted": 31.83796993818605
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.22995540232376,
+            "validation_nll_frequency_weighted": 31.915237277350975
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.10673308978714,
+            "validation_nll_frequency_weighted": 31.80573011302287
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.06698053688642,
+            "validation_nll_frequency_weighted": 31.77575768947685
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.21227388507043,
+            "validation_nll_frequency_weighted": 31.90670859232345
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.08905157253477,
+            "validation_nll_frequency_weighted": 31.797201427996193
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.0492990196337,
+            "validation_nll_frequency_weighted": 31.767229004449444
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.36571630264948,
+            "validation_nll_frequency_weighted": 32.066834418045545
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.242493990113104,
+            "validation_nll_frequency_weighted": 31.957327253717338
+          },
+          {
+            "order": 5,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.202741437211905,
+            "validation_nll_frequency_weighted": 31.927354830170284
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.29463479525763,
+            "validation_nll_frequency_weighted": 31.96912305991704
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.17141248272155,
+            "validation_nll_frequency_weighted": 31.859615895589375
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.131659929820096,
+            "validation_nll_frequency_weighted": 31.829643472042424
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.218199166969335,
+            "validation_nll_frequency_weighted": 31.902677423158
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.09497685443293,
+            "validation_nll_frequency_weighted": 31.793170258829935
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.05522430153161,
+            "validation_nll_frequency_weighted": 31.763197835282938
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.19336513146059,
+            "validation_nll_frequency_weighted": 31.886609920307798
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.07014281892433,
+            "validation_nll_frequency_weighted": 31.77710275597995
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.03039026602369,
+            "validation_nll_frequency_weighted": 31.747130332433436
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.32109445184912,
+            "validation_nll_frequency_weighted": 32.0203564275236
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.19787213931363,
+            "validation_nll_frequency_weighted": 31.910849263196248
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.158119586412376,
+            "validation_nll_frequency_weighted": 31.88087683964933
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.26064028312273,
+            "validation_nll_frequency_weighted": 31.937121225524187
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.13741797058675,
+            "validation_nll_frequency_weighted": 31.827614061196606
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.09766541768536,
+            "validation_nll_frequency_weighted": 31.797641637649686
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.18396740652226,
+            "validation_nll_frequency_weighted": 31.870414034770885
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.06074509398625,
+            "validation_nll_frequency_weighted": 31.760906870443417
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.02099254108512,
+            "validation_nll_frequency_weighted": 31.730934446896594
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.15843459252804,
+            "validation_nll_frequency_weighted": 31.853602168054344
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.03521227999138,
+            "validation_nll_frequency_weighted": 31.74409500372593
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 32.99545972709062,
+            "validation_nll_frequency_weighted": 31.714122580179318
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.28256808816086,
+            "validation_nll_frequency_weighted": 31.98366556865044
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.1593457756247,
+            "validation_nll_frequency_weighted": 31.874158404322475
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.11959322272416,
+            "validation_nll_frequency_weighted": 31.844185980776533
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.2812309356758,
+            "validation_nll_frequency_weighted": 31.956265178820995
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.15800862313971,
+            "validation_nll_frequency_weighted": 31.846758014492703
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.11825607023826,
+            "validation_nll_frequency_weighted": 31.81678559094558
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.205259017971265,
+            "validation_nll_frequency_weighted": 31.890229791607382
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.082036705435144,
+            "validation_nll_frequency_weighted": 31.780722627279506
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.04228415253398,
+            "validation_nll_frequency_weighted": 31.750750203733126
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.18085527445628,
+            "validation_nll_frequency_weighted": 31.874490797116685
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.05763296192103,
+            "validation_nll_frequency_weighted": 31.76498363278982
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.0178804090195,
+            "validation_nll_frequency_weighted": 31.735011209243098
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.307818319111306,
+            "validation_nll_frequency_weighted": 32.00727215529275
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.18459600657512,
+            "validation_nll_frequency_weighted": 31.89776499096444
+          },
+          {
+            "order": 6,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.14484345367402,
+            "validation_nll_frequency_weighted": 31.867792567417567
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.2941327554931,
+            "validation_nll_frequency_weighted": 31.96843223050815
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.17091044295697,
+            "validation_nll_frequency_weighted": 31.858925066180454
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.13115789005557,
+            "validation_nll_frequency_weighted": 31.828952642633435
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.21728774695367,
+            "validation_nll_frequency_weighted": 31.901545391982623
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.09406543441774,
+            "validation_nll_frequency_weighted": 31.792038227655002
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.05431288151597,
+            "validation_nll_frequency_weighted": 31.762065804107756
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.191557034858384,
+            "validation_nll_frequency_weighted": 31.884517939170944
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.06833472232219,
+            "validation_nll_frequency_weighted": 31.775010774843143
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.02858216942124,
+            "validation_nll_frequency_weighted": 31.745038351296223
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.312861041265485,
+            "validation_nll_frequency_weighted": 32.01156711250515
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.18963872872998,
+            "validation_nll_frequency_weighted": 31.90205994817787
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.25,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.149886175828215,
+            "validation_nll_frequency_weighted": 31.872087524630558
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.26016452141018,
+            "validation_nll_frequency_weighted": 31.936468180350573
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.136942208874046,
+            "validation_nll_frequency_weighted": 31.82696101602289
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.09718965597279,
+            "validation_nll_frequency_weighted": 31.796988592476193
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.183062185346856,
+            "validation_nll_frequency_weighted": 31.869296694024523
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.05983987281099,
+            "validation_nll_frequency_weighted": 31.759789529696995
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.02008731990958,
+            "validation_nll_frequency_weighted": 31.729817106150055
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.15658696851082,
+            "validation_nll_frequency_weighted": 31.85147342353685
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.03336465597417,
+            "validation_nll_frequency_weighted": 31.7419662592085
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 32.99361210307269,
+            "validation_nll_frequency_weighted": 31.71199383566123
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.274289723561566,
+            "validation_nll_frequency_weighted": 31.974830570400187
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.151067411025466,
+            "validation_nll_frequency_weighted": 31.86532340607209
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.5,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.111314858125056,
+            "validation_nll_frequency_weighted": 31.83535098252608
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.28086668385121,
+            "validation_nll_frequency_weighted": 31.95573926008288
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.1576443713154,
+            "validation_nll_frequency_weighted": 31.84623209575507
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.6,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.117891818413725,
+            "validation_nll_frequency_weighted": 31.816259672207664
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.204465418725064,
+            "validation_nll_frequency_weighted": 31.889236795375798
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.081243106189014,
+            "validation_nll_frequency_weighted": 31.77972963104787
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.75,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.04149055328775,
+            "validation_nll_frequency_weighted": 31.749757207501357
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.179127058522106,
+            "validation_nll_frequency_weighted": 31.872489246620518
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.05590474598696,
+            "validation_nll_frequency_weighted": 31.762982082293554
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 0.9,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.01615219308571,
+            "validation_nll_frequency_weighted": 31.733009658747214
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.02,
+            "validation_nll_unique": 33.299853717780934,
+            "validation_nll_frequency_weighted": 31.998761744727506
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.08,
+            "validation_nll_unique": 33.176631405244706,
+            "validation_nll_frequency_weighted": 31.889254580399268
+          },
+          {
+            "order": 7,
+            "forward_weight": 0.75,
+            "terminal_markov_mass": 1.0,
+            "structure_grammar_mass": 0.2,
+            "validation_nll_unique": 33.136878852343415,
+            "validation_nll_frequency_weighted": 31.859282156852142
+          }
+        ]
+      },
+      "validation_seconds": 0.0013844999994034879,
+      "model_build_seconds": 1342.918606399995,
+      "test_probability_metrics": {
+        "rockyou": {
+          "records": 100000,
+          "represented_records": 29001,
+          "candidate_coverage_pct": 29.001,
+          "mean_nll": 28.04539758479143
+        },
+        "000webhost": {
+          "records": 100000,
+          "represented_records": 36119,
+          "candidate_coverage_pct": 36.119,
+          "mean_nll": 34.79607117508311
+        },
+        "taobao": {
+          "records": 100000,
+          "represented_records": 15863,
+          "candidate_coverage_pct": 15.863,
+          "mean_nll": 30.140125350892227
+        },
+        "libero": {
+          "records": 100000,
+          "represented_records": 40819,
+          "candidate_coverage_pct": 40.819,
+          "mean_nll": 27.960811238248706
+        }
+      },
+      "guessing": {
+        "generated_guesses": 100000000,
+        "elapsed_seconds": 294.565,
+        "exhausted_candidate_space": false,
+        "checkpoints": {
+          "1000000": {
+            "rockyou": 2315,
+            "000webhost": 2978,
+            "taobao": 1074,
+            "libero": 6017
+          },
+          "10000000": {
+            "rockyou": 7450,
+            "000webhost": 7628,
+            "taobao": 2807,
+            "libero": 12392
+          },
+          "100000000": {
+            "rockyou": 13961,
+            "000webhost": 12875,
+            "taobao": 5619,
+            "libero": 18073
+          }
+        }
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": 1,
+      "train_source": "rockyou",
+      "test_source": "rockyou",
+      "same_site": true,
+      "checkpoints": {
+        "1000000": {
+          "hits": 3421,
+          "test_records": 100000,
+          "success_rate_pct": 3.421
+        },
+        "10000000": {
+          "hits": 11716,
+          "test_records": 100000,
+          "success_rate_pct": 11.716
+        },
+        "100000000": {
+          "hits": 19014,
+          "test_records": 100000,
+          "success_rate_pct": 19.014
+        }
+      }
+    },
+    {
+      "scenario": 2,
+      "train_source": "rockyou",
+      "test_source": "000webhost",
+      "same_site": false,
+      "checkpoints": {
+        "1000000": {
+          "hits": 1589,
+          "test_records": 100000,
+          "success_rate_pct": 1.589
+        },
+        "10000000": {
+          "hits": 5757,
+          "test_records": 100000,
+          "success_rate_pct": 5.757
+        },
+        "100000000": {
+          "hits": 10510,
+          "test_records": 100000,
+          "success_rate_pct": 10.51
+        }
+      }
+    },
+    {
+      "scenario": 3,
+      "train_source": "rockyou",
+      "test_source": "taobao",
+      "same_site": false,
+      "checkpoints": {
+        "1000000": {
+          "hits": 657,
+          "test_records": 100000,
+          "success_rate_pct": 0.657
+        },
+        "10000000": {
+          "hits": 1872,
+          "test_records": 100000,
+          "success_rate_pct": 1.872
+        },
+        "100000000": {
+          "hits": 4006,
+          "test_records": 100000,
+          "success_rate_pct": 4.006
+        }
+      }
+    },
+    {
+      "scenario": 4,
+      "train_source": "rockyou",
+      "test_source": "libero",
+      "same_site": false,
+      "checkpoints": {
+        "1000000": {
+          "hits": 5700,
+          "test_records": 100000,
+          "success_rate_pct": 5.7
+        },
+        "10000000": {
+          "hits": 10823,
+          "test_records": 100000,
+          "success_rate_pct": 10.823
+        },
+        "100000000": {
+          "hits": 15703,
+          "test_records": 100000,
+          "success_rate_pct": 15.703
+        }
+      }
+    },
+    {
+      "scenario": 5,
+      "train_source": "000webhost",
+      "test_source": "rockyou",
+      "same_site": false,
+      "checkpoints": {
+        "1000000": {
+          "hits": 2315,
+          "test_records": 100000,
+          "success_rate_pct": 2.315
+        },
+        "10000000": {
+          "hits": 7450,
+          "test_records": 100000,
+          "success_rate_pct": 7.45
+        },
+        "100000000": {
+          "hits": 13961,
+          "test_records": 100000,
+          "success_rate_pct": 13.961
+        }
+      }
+    },
+    {
+      "scenario": 6,
+      "train_source": "000webhost",
+      "test_source": "000webhost",
+      "same_site": true,
+      "checkpoints": {
+        "1000000": {
+          "hits": 2978,
+          "test_records": 100000,
+          "success_rate_pct": 2.978
+        },
+        "10000000": {
+          "hits": 7628,
+          "test_records": 100000,
+          "success_rate_pct": 7.628
+        },
+        "100000000": {
+          "hits": 12875,
+          "test_records": 100000,
+          "success_rate_pct": 12.875
+        }
+      }
+    },
+    {
+      "scenario": 7,
+      "train_source": "000webhost",
+      "test_source": "taobao",
+      "same_site": false,
+      "checkpoints": {
+        "1000000": {
+          "hits": 1074,
+          "test_records": 100000,
+          "success_rate_pct": 1.074
+        },
+        "10000000": {
+          "hits": 2807,
+          "test_records": 100000,
+          "success_rate_pct": 2.807
+        },
+        "100000000": {
+          "hits": 5619,
+          "test_records": 100000,
+          "success_rate_pct": 5.619
+        }
+      }
+    },
+    {
+      "scenario": 8,
+      "train_source": "000webhost",
+      "test_source": "libero",
+      "same_site": false,
+      "checkpoints": {
+        "1000000": {
+          "hits": 6017,
+          "test_records": 100000,
+          "success_rate_pct": 6.017
+        },
+        "10000000": {
+          "hits": 12392,
+          "test_records": 100000,
+          "success_rate_pct": 12.392
+        },
+        "100000000": {
+          "hits": 18073,
+          "test_records": 100000,
+          "success_rate_pct": 18.073
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "1000000": {
+      "all_eight_mean_pct": 2.968875,
+      "same_site_mean_pct": 3.1995,
+      "cross_site_mean_pct": 2.892
+    },
+    "10000000": {
+      "all_eight_mean_pct": 7.555625,
+      "same_site_mean_pct": 9.672,
+      "cross_site_mean_pct": 6.8501666666666665
+    },
+    "100000000": {
+      "all_eight_mean_pct": 12.470125,
+      "same_site_mean_pct": 15.9445,
+      "cross_site_mean_pct": 11.312
+    }
+  },
+  "target_analysis": {
+    "relative_margin_required_pct": 20.0,
+    "cell_pass_count": 1,
+    "cell_count": 24,
+    "cell_pass_fraction_pct": 4.166666666666667,
+    "cell_passes_required": 20,
+    "mean_targets": {
+      "1000000": {
+        "measured_pct": 2.968875,
+        "teacher_best_mean_pct": 4.22,
+        "target_pct": 5.063999999999999,
+        "relative_improvement_pct": -29.647511848341225,
+        "passed": false
+      },
+      "10000000": {
+        "measured_pct": 7.555625,
+        "teacher_best_mean_pct": 10.95,
+        "target_pct": 13.139999999999999,
+        "relative_improvement_pct": -30.998858447488576,
+        "passed": false
+      },
+      "100000000": {
+        "measured_pct": 12.470125,
+        "teacher_best_mean_pct": 20.63,
+        "target_pct": 24.755999999999997,
+        "relative_improvement_pct": -39.55344158991759,
+        "passed": false
+      }
+    },
+    "all_mean_targets_passed": false,
+    "comprehensive_target_achieved": false,
+    "cells": [
+      {
+        "scenario": 1,
+        "guesses": 1000000,
+        "measured_pct": 3.421,
+        "teacher_best_pct": 5.657,
+        "target_pct": 6.7884,
+        "relative_improvement_pct": -39.526250662895535,
+        "passed": false
+      },
+      {
+        "scenario": 1,
+        "guesses": 10000000,
+        "measured_pct": 11.716,
+        "teacher_best_pct": 21.062,
+        "target_pct": 25.2744,
+        "relative_improvement_pct": -44.373753679612584,
+        "passed": false
+      },
+      {
+        "scenario": 1,
+        "guesses": 100000000,
+        "measured_pct": 19.014,
+        "teacher_best_pct": 40.628,
+        "target_pct": 48.7536,
+        "relative_improvement_pct": -53.19976370975682,
+        "passed": false
+      },
+      {
+        "scenario": 2,
+        "guesses": 1000000,
+        "measured_pct": 1.589,
+        "teacher_best_pct": 1.983,
+        "target_pct": 2.3796,
+        "relative_improvement_pct": -19.86888552697933,
+        "passed": false
+      },
+      {
+        "scenario": 2,
+        "guesses": 10000000,
+        "measured_pct": 5.757,
+        "teacher_best_pct": 6.068,
+        "target_pct": 7.281599999999999,
+        "relative_improvement_pct": -5.1252471984179255,
+        "passed": false
+      },
+      {
+        "scenario": 2,
+        "guesses": 100000000,
+        "measured_pct": 10.51,
+        "teacher_best_pct": 11.509,
+        "target_pct": 13.8108,
+        "relative_improvement_pct": -8.68016335042141,
+        "passed": false
+      },
+      {
+        "scenario": 3,
+        "guesses": 1000000,
+        "measured_pct": 0.657,
+        "teacher_best_pct": 1.46,
+        "target_pct": 1.752,
+        "relative_improvement_pct": -55.00000000000001,
+        "passed": false
+      },
+      {
+        "scenario": 3,
+        "guesses": 10000000,
+        "measured_pct": 1.872,
+        "teacher_best_pct": 4.943,
+        "target_pct": 5.9315999999999995,
+        "relative_improvement_pct": -62.12826218895407,
+        "passed": false
+      },
+      {
+        "scenario": 3,
+        "guesses": 100000000,
+        "measured_pct": 4.006,
+        "teacher_best_pct": 13.807,
+        "target_pct": 16.5684,
+        "relative_improvement_pct": -70.9857318751358,
+        "passed": false
+      },
+      {
+        "scenario": 4,
+        "guesses": 1000000,
+        "measured_pct": 5.7,
+        "teacher_best_pct": 11.979,
+        "target_pct": 14.374799999999999,
+        "relative_improvement_pct": -52.4167292762334,
+        "passed": false
+      },
+      {
+        "scenario": 4,
+        "guesses": 10000000,
+        "measured_pct": 10.823,
+        "teacher_best_pct": 22.686,
+        "target_pct": 27.2232,
+        "relative_improvement_pct": -52.292162567222064,
+        "passed": false
+      },
+      {
+        "scenario": 4,
+        "guesses": 100000000,
+        "measured_pct": 15.703,
+        "teacher_best_pct": 34.395,
+        "target_pct": 41.274,
+        "relative_improvement_pct": -54.345108300625085,
+        "passed": false
+      },
+      {
+        "scenario": 5,
+        "guesses": 1000000,
+        "measured_pct": 2.315,
+        "teacher_best_pct": 2.727,
+        "target_pct": 3.2723999999999998,
+        "relative_improvement_pct": -15.108177484415108,
+        "passed": false
+      },
+      {
+        "scenario": 5,
+        "guesses": 10000000,
+        "measured_pct": 7.45,
+        "teacher_best_pct": 8.606,
+        "target_pct": 10.3272,
+        "relative_improvement_pct": -13.43248896118986,
+        "passed": false
+      },
+      {
+        "scenario": 5,
+        "guesses": 100000000,
+        "measured_pct": 13.961,
+        "teacher_best_pct": 18.048,
+        "target_pct": 21.6576,
+        "relative_improvement_pct": -22.6451684397163,
+        "passed": false
+      },
+      {
+        "scenario": 6,
+        "guesses": 1000000,
+        "measured_pct": 2.978,
+        "teacher_best_pct": 4.281,
+        "target_pct": 5.137199999999999,
+        "relative_improvement_pct": -30.436813828544718,
+        "passed": false
+      },
+      {
+        "scenario": 6,
+        "guesses": 10000000,
+        "measured_pct": 7.628,
+        "teacher_best_pct": 10.437,
+        "target_pct": 12.524399999999998,
+        "relative_improvement_pct": -26.91386413720417,
+        "passed": false
+      },
+      {
+        "scenario": 6,
+        "guesses": 100000000,
+        "measured_pct": 12.875,
+        "teacher_best_pct": 17.961,
+        "target_pct": 21.553199999999997,
+        "relative_improvement_pct": -28.31690885808139,
+        "passed": false
+      },
+      {
+        "scenario": 7,
+        "guesses": 1000000,
+        "measured_pct": 1.074,
+        "teacher_best_pct": 0.848,
+        "target_pct": 1.0175999999999998,
+        "relative_improvement_pct": 26.650943396226424,
+        "passed": true
+      },
+      {
+        "scenario": 7,
+        "guesses": 10000000,
+        "measured_pct": 2.807,
+        "teacher_best_pct": 2.629,
+        "target_pct": 3.1548,
+        "relative_improvement_pct": 6.770635222518062,
+        "passed": false
+      },
+      {
+        "scenario": 7,
+        "guesses": 100000000,
+        "measured_pct": 5.619,
+        "teacher_best_pct": 6.714,
+        "target_pct": 8.0568,
+        "relative_improvement_pct": -16.309204647006258,
+        "passed": false
+      },
+      {
+        "scenario": 8,
+        "guesses": 1000000,
+        "measured_pct": 6.017,
+        "teacher_best_pct": 5.202,
+        "target_pct": 6.2424,
+        "relative_improvement_pct": 15.667051134179166,
+        "passed": false
+      },
+      {
+        "scenario": 8,
+        "guesses": 10000000,
+        "measured_pct": 12.392,
+        "teacher_best_pct": 11.917,
+        "target_pct": 14.3004,
+        "relative_improvement_pct": 3.9859024922379804,
+        "passed": false
+      },
+      {
+        "scenario": 8,
+        "guesses": 100000000,
+        "measured_pct": 18.073,
+        "teacher_best_pct": 21.967,
+        "target_pct": 26.3604,
+        "relative_improvement_pct": -17.726589884827238,
+        "passed": false
+      }
+    ]
+  }
+}

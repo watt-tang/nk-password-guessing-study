@@ -1,0 +1,120 @@
+{
+  "scope": "eight_scenario_open_vocab_probability_quality_audit",
+  "not_a_guess_success_benchmark": true,
+  "candidate_generation_or_ranking_performed": false,
+  "dataset_seed": 20261106,
+  "training": {
+    "rockyou": {
+      "training_records": 1000000,
+      "training_unique_passwords": 707677,
+      "selected_parameters": {
+        "order": 6,
+        "forward_weight": 0.5,
+        "terminal_markov_mass": 0.9,
+        "structure_grammar_mass": 0.08,
+        "validation_nll_unique": 23.223598158412926,
+        "validation_nll_frequency_weighted": 20.64462043409311
+      },
+      "validation_seed": 20261211,
+      "validation_unique_passwords": 72590
+    },
+    "000webhost": {
+      "training_records": 1000000,
+      "training_unique_passwords": 896666,
+      "selected_parameters": {
+        "order": 7,
+        "forward_weight": 0.5,
+        "terminal_markov_mass": 0.9,
+        "structure_grammar_mass": 0.2,
+        "validation_nll_unique": 32.99361210307269,
+        "validation_nll_frequency_weighted": 31.71199383566123
+      },
+      "validation_seed": 20261211,
+      "validation_unique_passwords": 90015
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "rockyou->rockyou",
+      "train_source": "rockyou",
+      "test_source": "rockyou",
+      "test_records": 100000,
+      "mean_nll_nats_per_password": 25.66002885661616,
+      "cross_entropy_bits_per_password": 37.019596380507835,
+      "elapsed_seconds": 27.227737799999886,
+      "evaluation_kind": "normalized_probability_scoring_only"
+    },
+    {
+      "scenario": "rockyou->000webhost",
+      "train_source": "rockyou",
+      "test_source": "000webhost",
+      "test_records": 100000,
+      "mean_nll_nats_per_password": 39.59726877473523,
+      "cross_entropy_bits_per_password": 57.126783294057915,
+      "elapsed_seconds": 18.606412499997532,
+      "evaluation_kind": "normalized_probability_scoring_only"
+    },
+    {
+      "scenario": "rockyou->taobao",
+      "train_source": "rockyou",
+      "test_source": "taobao",
+      "test_records": 100000,
+      "mean_nll_nats_per_password": 31.104097452823535,
+      "cross_entropy_bits_per_password": 44.873727146515556,
+      "elapsed_seconds": 16.51571939999849,
+      "evaluation_kind": "normalized_probability_scoring_only"
+    },
+    {
+      "scenario": "rockyou->libero",
+      "train_source": "rockyou",
+      "test_source": "libero",
+      "test_records": 100000,
+      "mean_nll_nats_per_password": 27.360195781839337,
+      "cross_entropy_bits_per_password": 39.47241877221075,
+      "elapsed_seconds": 15.33984700000292,
+      "evaluation_kind": "normalized_probability_scoring_only"
+    },
+    {
+      "scenario": "000webhost->rockyou",
+      "train_source": "000webhost",
+      "test_source": "rockyou",
+      "test_records": 100000,
+      "mean_nll_nats_per_password": 28.04539758479143,
+      "cross_entropy_bits_per_password": 40.46095601533791,
+      "elapsed_seconds": 24.18065399999614,
+      "evaluation_kind": "normalized_probability_scoring_only"
+    },
+    {
+      "scenario": "000webhost->000webhost",
+      "train_source": "000webhost",
+      "test_source": "000webhost",
+      "test_records": 100000,
+      "mean_nll_nats_per_password": 34.79607117508311,
+      "cross_entropy_bits_per_password": 50.20011932671181,
+      "elapsed_seconds": 18.24056500000006,
+      "evaluation_kind": "normalized_probability_scoring_only"
+    },
+    {
+      "scenario": "000webhost->taobao",
+      "train_source": "000webhost",
+      "test_source": "taobao",
+      "test_records": 100000,
+      "mean_nll_nats_per_password": 30.140125350892227,
+      "cross_entropy_bits_per_password": 43.48300937550395,
+      "elapsed_seconds": 15.859031899999536,
+      "evaluation_kind": "normalized_probability_scoring_only"
+    },
+    {
+      "scenario": "000webhost->libero",
+      "train_source": "000webhost",
+      "test_source": "libero",
+      "test_records": 100000,
+      "mean_nll_nats_per_password": 27.960811238248706,
+      "cross_entropy_bits_per_password": 40.3389237126538,
+      "elapsed_seconds": 14.039573800000653,
+      "evaluation_kind": "normalized_probability_scoring_only"
+    }
+  ],
+  "status": "completed",
+  "completed_scenarios": 8
+}
