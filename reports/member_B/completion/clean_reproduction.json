@@ -1,0 +1,133 @@
+{
+  "learned_models_or_candidates_copied": false,
+  "prepared_training_files_verified_by_hash": true,
+  "pinned_upstream_source_only_copied": true,
+  "tokenizer_trained_from_scratch_per_source": true,
+  "checks": [
+    {
+      "source": "rockyou",
+      "method": "PCFG_Weir_pure_c1",
+      "generated_rows": 100000,
+      "fresh_model_prefix_exactly_equal": true,
+      "prefix_sha256": "db50e62c43695a97b9927fae4480794a3dc83661326453335b9e164c881e19b3"
+    },
+    {
+      "source": "rockyou",
+      "method": "PCFG_Position",
+      "generated_rows": 100000,
+      "fresh_model_prefix_exactly_equal": true,
+      "prefix_sha256": "94b7b78bc352eb1dc36871b47b2f938ee14d445a049c73a07b0852b316b68c58"
+    },
+    {
+      "source": "rockyou",
+      "method": "PCFG_Position_Backoff",
+      "generated_rows": 100000,
+      "fresh_model_prefix_exactly_equal": true,
+      "prefix_sha256": "c3780f77dec48abf325a62d3e04a06c31e5a394ceb2c64a1343fee7f8724fd42"
+    },
+    {
+      "source": "rockyou",
+      "method": "PCFG_Leet_JointMask",
+      "generated_rows": 100000,
+      "fresh_model_prefix_exactly_equal": true,
+      "prefix_sha256": "827f2fbb76f55734f1ecb81c8822153bacdd0a525df28e47029c9e1431989ef9"
+    },
+    {
+      "source": "rockyou",
+      "method": "PCFG_Interp50",
+      "generated_rows": 100000,
+      "fresh_model_prefix_exactly_equal": true,
+      "prefix_sha256": "4cdfc9094a8eac0f2528f208c0b3cc889742422ecdb692cdeccc06c5149f8f31"
+    },
+    {
+      "source": "rockyou",
+      "method": "PCFG_BPE4096",
+      "generated_rows": 100000,
+      "fresh_model_prefix_exactly_equal": true,
+      "prefix_sha256": "c452987b21d02f9125050693b8420730fd098be13d95d5a9c53518f1f74fedee"
+    },
+    {
+      "source": "rockyou",
+      "method": "PCFG_Structure10",
+      "generated_rows": 100000,
+      "fresh_model_prefix_exactly_equal": true,
+      "prefix_sha256": "ed98b8efa2112b95b9df372747af38ff175b0003eae6f266502c53ef509013b2"
+    },
+    {
+      "source": "000webhost",
+      "method": "PCFG_Weir_pure_c1",
+      "generated_rows": 100000,
+      "fresh_model_prefix_exactly_equal": true,
+      "prefix_sha256": "ebd4fc9feb009efa6430bddbed7322d048b1489d8efb555321f005f0834c688b"
+    },
+    {
+      "source": "000webhost",
+      "method": "PCFG_Position",
+      "generated_rows": 100000,
+      "fresh_model_prefix_exactly_equal": true,
+      "prefix_sha256": "f73ee8d5b73c870e1d28e862d268db68b8ec090bd6c534848d56402ab181d61d"
+    },
+    {
+      "source": "000webhost",
+      "method": "PCFG_Position_Backoff",
+      "generated_rows": 100000,
+      "fresh_model_prefix_exactly_equal": true,
+      "prefix_sha256": "697d98c228ba414f2628c8c25286ede24a977d45880c281a3f7060eee433149d"
+    },
+    {
+      "source": "000webhost",
+      "method": "PCFG_Leet_JointMask",
+      "generated_rows": 100000,
+      "fresh_model_prefix_exactly_equal": true,
+      "prefix_sha256": "d6a416c922204fa70f31e28dcf182bac05c0f8700b7342d7b4ac5ffceb362473"
+    },
+    {
+      "source": "000webhost",
+      "method": "PCFG_Interp50",
+      "generated_rows": 100000,
+      "fresh_model_prefix_exactly_equal": true,
+      "prefix_sha256": "01cdab7b5a5fa20da6c0b4a84cac45abbbc0397cdae2407bd1d24bb95bb7f667"
+    },
+    {
+      "source": "000webhost",
+      "method": "PCFG_BPE4096",
+      "generated_rows": 100000,
+      "fresh_model_prefix_exactly_equal": true,
+      "prefix_sha256": "7e5ab2ed2393d25f0cc8bc0626dd9781bbed18eef7b9da5c51e65eb1858adc73"
+    },
+    {
+      "source": "000webhost",
+      "method": "PCFG_Structure10",
+      "generated_rows": 100000,
+      "fresh_model_prefix_exactly_equal": true,
+      "prefix_sha256": "97f06f78ac5f7a75bd959043d2b2f79c70f6037e22779bfd06bee04e75ecf463"
+    }
+  ],
+  "baseline_resource_remeasurements": [
+    {
+      "source": "rockyou",
+      "training_records": 1000000,
+      "training_sha256": "bd3938b7d9b8845ab6371d14a7a98de02b9d9c0c6fbb21412ee083147a500b18",
+      "training_seconds": 136.8389016000001,
+      "trainer_process_peak_memory_bytes": 732917760,
+      "rules_bytes_including_unused_auxiliary_OMEN": 19130200,
+      "measured_in_trainer_process": true,
+      "within_clean_rebuild_tasks_sequential": true
+    },
+    {
+      "source": "000webhost",
+      "training_records": 1000000,
+      "training_sha256": "b814f35a1a8edd67659796115d96c32748e7338490655009df032c51e9ace161",
+      "training_seconds": 221.71602630000052,
+      "trainer_process_peak_memory_bytes": 1488211968,
+      "rules_bytes_including_unused_auxiliary_OMEN": 37279887,
+      "measured_in_trainer_process": true,
+      "within_clean_rebuild_tasks_sequential": true
+    }
+  ],
+  "candidate_limit_per_method_source": 100000,
+  "reference": "saved audited formal stream prefixes",
+  "scope": "Fresh source-only training plus exact100k prefix reproduction, not a second complete100M benchmark. Training source copies only; no test files in clean workspace.",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "delivery_source_sha256": "3c19382a60c36c76aeeb8700b9d3f32bd63570074eefe6f1716a6c1ff5c29574"
+}

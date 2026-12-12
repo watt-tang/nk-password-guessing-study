@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660">
+<rect width="1200" height="660" fill="white"/>
+<text x="80" y="32" font-family="Arial" font-size="20">Canonical PCFG comparison: composition</text>
+<text x="80" y="54" font-family="Arial" font-size="12">Pooled category hit rates at10M; official ranking uses eight-scenario macro means.</text>
+<path d="M80 400.0 H1150" stroke="#ddd"/>
+<text x="70" y="404.0" text-anchor="end" font-family="Arial" font-size="12">0.00%</text>
+<path d="M80 338.0 H1150" stroke="#ddd"/>
+<text x="70" y="342.0" text-anchor="end" font-family="Arial" font-size="12">2.74%</text>
+<path d="M80 276.0 H1150" stroke="#ddd"/>
+<text x="70" y="280.0" text-anchor="end" font-family="Arial" font-size="12">5.48%</text>
+<path d="M80 214.0 H1150" stroke="#ddd"/>
+<text x="70" y="218.0" text-anchor="end" font-family="Arial" font-size="12">8.21%</text>
+<path d="M80 152.0 H1150" stroke="#ddd"/>
+<text x="70" y="156.0" text-anchor="end" font-family="Arial" font-size="12">10.95%</text>
+<path d="M80 90.0 H1150" stroke="#ddd"/>
+<text x="70" y="94.0" text-anchor="end" font-family="Arial" font-size="12">13.69%</text>
+<rect x="94.86" y="186.45" width="28.72" height="213.55" fill="#2563eb"><title>PCFG_Weir_pure_c1: 9.430767%</title></rect>
+<rect x="124.58" y="187.62" width="28.72" height="212.38" fill="#059669"><title>PCFG_Interp50: 9.379349%</title></rect>
+<rect x="154.31" y="187.24" width="28.72" height="212.76" fill="#b45309"><title>PCFG_Structure10: 9.396166%</title></rect>
+<text transform="translate(139.44,420) rotate(25)" font-family="Arial" font-size="11">letters_digits</text>
+<rect x="213.75" y="330.76" width="28.72" height="69.24" fill="#2563eb"><title>PCFG_Weir_pure_c1: 3.057914%</title></rect>
+<rect x="243.47" y="296.06" width="28.72" height="103.94" fill="#059669"><title>PCFG_Interp50: 4.590159%</title></rect>
+<rect x="273.19" y="295.10" width="28.72" height="104.90" fill="#b45309"><title>PCFG_Structure10: 4.632539%</title></rect>
+<text transform="translate(258.33,420) rotate(25)" font-family="Arial" font-size="11">lower_only</text>
+<rect x="332.64" y="373.82" width="28.72" height="26.18" fill="#2563eb"><title>PCFG_Weir_pure_c1: 1.156199%</title></rect>
+<rect x="362.36" y="374.10" width="28.72" height="25.90" fill="#059669"><title>PCFG_Interp50: 1.143921%</title></rect>
+<rect x="392.08" y="374.14" width="28.72" height="25.86" fill="#b45309"><title>PCFG_Structure10: 1.141875%</title></rect>
+<text transform="translate(377.22,420) rotate(25)" font-family="Arial" font-size="11">digits_only</text>
+<rect x="451.53" y="376.25" width="28.72" height="23.75" fill="#2563eb"><title>PCFG_Weir_pure_c1: 1.048676%</title></rect>
+<rect x="481.25" y="376.25" width="28.72" height="23.75" fill="#059669"><title>PCFG_Interp50: 1.048676%</title></rect>
+<rect x="510.97" y="375.76" width="28.72" height="24.24" fill="#b45309"><title>PCFG_Structure10: 1.070523%</title></rect>
+<text transform="translate(496.11,420) rotate(25)" font-family="Arial" font-size="11">letters_digits_special</text>
+<rect x="570.42" y="296.99" width="28.72" height="103.01" fill="#2563eb"><title>PCFG_Weir_pure_c1: 4.549066%</title></rect>
+<rect x="600.14" y="297.67" width="28.72" height="102.33" fill="#059669"><title>PCFG_Interp50: 4.519269%</title></rect>
+<rect x="629.86" y="296.09" width="28.72" height="103.91" fill="#b45309"><title>PCFG_Structure10: 4.588796%</title></rect>
+<text transform="translate(615.00,420) rotate(25)" font-family="Arial" font-size="11">letters_special</text>
+<rect x="689.31" y="179.77" width="28.72" height="220.23" fill="#2563eb"><title>PCFG_Weir_pure_c1: 9.725954%</title></rect>
+<rect x="719.03" y="156.96" width="28.72" height="243.04" fill="#059669"><title>PCFG_Interp50: 10.733477%</title></rect>
+<rect x="748.75" y="156.65" width="28.72" height="243.35" fill="#b45309"><title>PCFG_Structure10: 10.746910%</title></rect>
+<text transform="translate(733.89,420) rotate(25)" font-family="Arial" font-size="11">upper_only</text>
+<rect x="808.19" y="218.74" width="28.72" height="181.26" fill="#2563eb"><title>PCFG_Weir_pure_c1: 8.004759%</title></rect>
+<rect x="837.92" y="162.56" width="28.72" height="237.44" fill="#059669"><title>PCFG_Interp50: 10.486064%</title></rect>
+<rect x="867.64" y="163.33" width="28.72" height="236.67" fill="#b45309"><title>PCFG_Structure10: 10.452073%</title></rect>
+<text transform="translate(852.78,420) rotate(25)" font-family="Arial" font-size="11">mixed_case_letters</text>
+<rect x="927.08" y="311.03" width="28.72" height="88.97" fill="#2563eb"><title>PCFG_Weir_pure_c1: 3.929385%</title></rect>
+<rect x="956.81" y="311.03" width="28.72" height="88.97" fill="#059669"><title>PCFG_Interp50: 3.929385%</title></rect>
+<rect x="986.53" y="313.60" width="28.72" height="86.40" fill="#b45309"><title>PCFG_Structure10: 3.815490%</title></rect>
+<text transform="translate(971.67,420) rotate(25)" font-family="Arial" font-size="11">digits_special</text>
+<rect x="1045.97" y="130.43" width="28.72" height="269.57" fill="#2563eb"><title>PCFG_Weir_pure_c1: 11.904762%</title></rect>
+<rect x="1075.69" y="130.43" width="28.72" height="269.57" fill="#059669"><title>PCFG_Interp50: 11.904762%</title></rect>
+<rect x="1105.42" y="130.43" width="28.72" height="269.57" fill="#b45309"><title>PCFG_Structure10: 11.904762%</title></rect>
+<text transform="translate(1090.56,420) rotate(25)" font-family="Arial" font-size="11">special_only</text>
+<text x="80" y="582" fill="#2563eb" font-family="Arial" font-size="14">PCFG_Weir_pure_c1</text>
+<text x="80" y="603" fill="#059669" font-family="Arial" font-size="14">PCFG_Interp50</text>
+<text x="80" y="624" fill="#b45309" font-family="Arial" font-size="14">PCFG_Structure10</text>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "length": "1-4, 5-8, 9-12, 13-16, 17-24, 25-32; ASCII characters",
+  "composition": "disjoint lower/upper/mixed letters, digits, special-only, letters+digits, letters+special, digits+special, all-three; ordinary spaces are special",
+  "character_structure": "maximal A(letter), D(digit), S(other printable ASCII) runs, with lengths; common across all methods/sources",
+  "grammar_structure": "Source-specific canonical Leet parser, same grouping for original/interpolation/structure-smoothed guessers. Not a marginal reachability bound.",
+  "grammar_training_frequency": "Canonical source Leet structure occurrence count: unseen,1-4,5-49,50+,unsupported.",
+  "adjacent_character_repeat": "at least one pair of identical adjacent characters",
+  "substring_repeat": "any immediately consecutive repeated unit of length >=2, at least two copies; overlaps with adjacent repeat are allowed",
+  "numeric_fragment_training_frequency": "Minimum source training count over canonical D/Y fragments; no_numeric/unseen/1-4/5-49/50+. Not all vocabulary frequency.",
+  "alpha_fragment_training_frequency": "Minimum source training count over canonical A fragments after Leet folding; no_alpha/unseen/1-4/5-49/50+. This is alphabetic terminal frequency, not capitalization-mask frequency.",
+  "rare_grouping": "Only canonical grammar and common character structure categories smaller than100 targets per source/test site are pooled, using denominators only.",
+  "denominator": "Targets within this site/category; each dimension partitions100k targets.",
+  "no_feedback_to_generation": true
+}

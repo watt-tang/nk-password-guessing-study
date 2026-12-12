@@ -1,0 +1,16 @@
+{
+  "unit_tests_passed": 41,
+  "formal_unique_metric_rows": 168,
+  "profile_rows": 17451,
+  "profile_partition_totals_reconstructed": 648,
+  "all_method_category_denominators_equal": true,
+  "independently_hashed_full_profile_streams": 6,
+  "clean_retrained_prefixes_verified": 14,
+  "clean_workspace_has_no_test_files": true,
+  "two_actual_baseline_trainer_peaks_recorded": true,
+  "source_config_profile_hashes_equal": true,
+  "svg_xml_files_valid": 14,
+  "frozen_earlier_experiments_unchanged": true,
+  "best_method": "PCFG_Structure10",
+  "all_raw_six_file_replay_passed": true
+}

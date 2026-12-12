@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660">
+<rect width="1200" height="660" fill="white"/>
+<text x="80" y="32" font-family="Arial" font-size="20">Canonical PCFG comparison: substring_repeat</text>
+<text x="80" y="54" font-family="Arial" font-size="12">Pooled category hit rates at10M; official ranking uses eight-scenario macro means.</text>
+<path d="M80 400.0 H1150" stroke="#ddd"/>
+<text x="70" y="404.0" text-anchor="end" font-family="Arial" font-size="12">0.00%</text>
+<path d="M80 338.0 H1150" stroke="#ddd"/>
+<text x="70" y="342.0" text-anchor="end" font-family="Arial" font-size="12">1.68%</text>
+<path d="M80 276.0 H1150" stroke="#ddd"/>
+<text x="70" y="280.0" text-anchor="end" font-family="Arial" font-size="12">3.36%</text>
+<path d="M80 214.0 H1150" stroke="#ddd"/>
+<text x="70" y="218.0" text-anchor="end" font-family="Arial" font-size="12">5.04%</text>
+<path d="M80 152.0 H1150" stroke="#ddd"/>
+<text x="70" y="156.0" text-anchor="end" font-family="Arial" font-size="12">6.72%</text>
+<path d="M80 90.0 H1150" stroke="#ddd"/>
+<text x="70" y="94.0" text-anchor="end" font-family="Arial" font-size="12">8.40%</text>
+<rect x="146.88" y="140.61" width="132.75" height="259.39" fill="#2563eb"><title>PCFG_Weir_pure_c1: 7.032719%</title></rect>
+<rect x="280.62" y="131.31" width="132.75" height="268.69" fill="#059669"><title>PCFG_Interp50: 7.284970%</title></rect>
+<rect x="414.38" y="130.43" width="132.75" height="269.57" fill="#b45309"><title>PCFG_Structure10: 7.308614%</title></rect>
+<text transform="translate(347.50,420) rotate(25)" font-family="Arial" font-size="11">no</text>
+<rect x="681.88" y="155.60" width="132.75" height="244.40" fill="#2563eb"><title>PCFG_Weir_pure_c1: 6.626251%</title></rect>
+<rect x="815.62" y="144.81" width="132.75" height="255.19" fill="#059669"><title>PCFG_Interp50: 6.918772%</title></rect>
+<rect x="949.38" y="146.85" width="132.75" height="253.15" fill="#b45309"><title>PCFG_Structure10: 6.863659%</title></rect>
+<text transform="translate(882.50,420) rotate(25)" font-family="Arial" font-size="11">yes</text>
+<text x="80" y="582" fill="#2563eb" font-family="Arial" font-size="14">PCFG_Weir_pure_c1</text>
+<text x="80" y="603" fill="#059669" font-family="Arial" font-size="14">PCFG_Interp50</text>
+<text x="80" y="624" fill="#b45309" font-family="Arial" font-size="14">PCFG_Structure10</text>
+</svg>

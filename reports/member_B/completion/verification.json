@@ -1,0 +1,71 @@
+{
+  "all_methods": [
+    "PCFG_Weir_pure_c1",
+    "PCFG_Position",
+    "PCFG_Position_Backoff",
+    "PCFG_Leet_JointMask",
+    "PCFG_Interp50",
+    "PCFG_BPE4096",
+    "PCFG_Structure10"
+  ],
+  "unique_metric_rows": 168,
+  "profile_rows": 17451,
+  "profile_group_totals": 648,
+  "new_full_100M_streams": 2,
+  "profile_full_stream_checks": [
+    {
+      "method": "PCFG_Weir_pure_c1",
+      "source": "rockyou",
+      "full_100M_sha256_equal": true,
+      "all_site_checkpoint_dimension_totals_match": true,
+      "groups": 968
+    },
+    {
+      "method": "PCFG_Interp50",
+      "source": "rockyou",
+      "full_100M_sha256_equal": true,
+      "all_site_checkpoint_dimension_totals_match": true,
+      "groups": 968
+    },
+    {
+      "method": "PCFG_Structure10",
+      "source": "rockyou",
+      "full_100M_sha256_equal": true,
+      "all_site_checkpoint_dimension_totals_match": true,
+      "groups": 968
+    },
+    {
+      "method": "PCFG_Weir_pure_c1",
+      "source": "000webhost",
+      "full_100M_sha256_equal": true,
+      "all_site_checkpoint_dimension_totals_match": true,
+      "groups": 971
+    },
+    {
+      "method": "PCFG_Interp50",
+      "source": "000webhost",
+      "full_100M_sha256_equal": true,
+      "all_site_checkpoint_dimension_totals_match": true,
+      "groups": 971
+    },
+    {
+      "method": "PCFG_Structure10",
+      "source": "000webhost",
+      "full_100M_sha256_equal": true,
+      "all_site_checkpoint_dimension_totals_match": true,
+      "groups": 971
+    }
+  ],
+  "feature_profile_sha256": "d9ee53561103d5c08233de1324a035c4b694e45105b80e54f29d0b41d9ed3a1e",
+  "frozen_config_sha256": "788c8949c42916a35847b5c4a68484d92960f87bbae733002b35782c1c7cfa5b",
+  "source_hashes": {
+    "completion_model.py": "71eee46eefb512e44f2353c4cfec903fb63145db7b3c333162ced79a45561034",
+    "completion_experiment.py": "3c9148692d0389453a41f9912904a0a61aa5071aa8179289fc8088f8095740b0",
+    "test_completion.py": "01ced056401703238d43afe61f1698b6bc8500bec9b1a225120ed5e1a9543f5b"
+  },
+  "data_fingerprint": "7cd00ba8b0d7e57dfbda3afc2ed07a016a7d60faefe8731382f1ae69bcda510d",
+  "clean_prefix_checks": 14,
+  "raw_six_file_replay_passed": true,
+  "best_method": "PCFG_Structure10",
+  "report_source_sha256": "0bcda654bbec59044fc72a0f6225abd04a3974180e8581c4491ec2dfbe3361d0"
+}
