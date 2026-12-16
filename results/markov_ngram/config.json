@@ -1,0 +1,48 @@
+{
+  "description": "分工A · Markov N-gram 实验配置（基础版 vs 改进版，八场景三档）。interp 为长度 order+1 的权重表：interp[0]=均匀分布，interp[i]=i阶(i-gram)权重，求和须为1。",
+  "versions": {
+    "base": {
+      "order": 3,
+      "k": 1.0,
+      "interp": null,
+      "branch": 20,
+      "band_width": 0.3
+    },
+    "improved": {
+      "order": 4,
+      "k": 0.5,
+      "interp": [
+        0.02,
+        0.05,
+        0.13,
+        0.3,
+        0.5
+      ],
+      "branch": 20,
+      "band_width": 0.3
+    }
+  },
+  "evaluation": {
+    "budgets": [
+      1000000,
+      10000000,
+      100000000
+    ],
+    "min_len": 1,
+    "max_len": 32,
+    "test_size": 100000,
+    "fragment_top_k": 2000
+  },
+  "data": {
+    "train": {
+      "rockyou": "../data/train/rockyou_train.txt",
+      "000webhost": "../data/train/000webhost_train.txt"
+    },
+    "test": {
+      "rockyou": "../data/test/rockyou_test.txt",
+      "000webhost": "../data/test/000webhost_test.txt",
+      "taobao": "../data/test/taobao_test.txt",
+      "libero": "../data/test/libero_test.txt"
+    }
+  }
+}

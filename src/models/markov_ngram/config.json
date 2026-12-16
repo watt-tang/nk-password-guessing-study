@@ -1,0 +1,38 @@
+{
+  "description": "分工A · Markov N-gram 实验配置（基础版 vs 改进版，八场景三档）。数据路径相对本文件所在目录解析；本仓库数据位于 data/processed/。",
+  "versions": {
+    "base": {
+      "order": 3,
+      "k": 1.0,
+      "interp": null,
+      "branch": 20,
+      "band_width": 0.3
+    },
+    "improved": {
+      "order": 4,
+      "k": 0.5,
+      "interp": [0.02, 0.05, 0.13, 0.30, 0.50],
+      "branch": 20,
+      "band_width": 0.3
+    }
+  },
+  "evaluation": {
+    "budgets": [1000000, 10000000, 100000000],
+    "min_len": 1,
+    "max_len": 32,
+    "test_size": 100000,
+    "fragment_top_k": 2000
+  },
+  "data": {
+    "train": {
+      "rockyou": "../../../data/processed/train/rockyou_train.txt",
+      "000webhost": "../../../data/processed/train/000webhost_train.txt"
+    },
+    "test": {
+      "rockyou": "../../../data/processed/test/rockyou_test.txt",
+      "000webhost": "../../../data/processed/test/000webhost_test.txt",
+      "taobao": "../../../data/processed/test/taobao_test.txt",
+      "libero": "../../../data/processed/test/libero_test.txt"
+    }
+  }
+}

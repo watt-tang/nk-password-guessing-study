@@ -1,0 +1,25 @@
+{
+  "description": "合成自测配置（仅验证流水线，非实验）。",
+  "versions": {
+    "base": { "order": 3, "k": 1.0, "interp": null },
+    "improved": { "order": 4, "k": 0.5, "interp": [0.02, 0.05, 0.13, 0.30, 0.50] }
+  },
+  "evaluation": {
+    "budgets": [1000, 5000, 10000],
+    "min_len": 1,
+    "max_len": 8,
+    "fragment_top_k": 500
+  },
+  "data": {
+    "train": {
+      "rockyou": "synthetic_data/train/rockyou_train.txt",
+      "000webhost": "synthetic_data/train/000webhost_train.txt"
+    },
+    "test": {
+      "rockyou": "synthetic_data/test/rockyou_test.txt",
+      "000webhost": "synthetic_data/test/000webhost_test.txt",
+      "taobao": "synthetic_data/test/taobao_test.txt",
+      "libero": "synthetic_data/test/libero_test.txt"
+    }
+  }
+}

@@ -27,3 +27,22 @@ py -3.12 scripts/prepare_dataset.py --verify
 下载链接和引用信息见 [MAYA 官方 README](https://github.com/williamcorrias/MAYA-Password-Benchmarking#datasets) 和 [官方下载脚本](https://github.com/williamcorrias/MAYA-Password-Benchmarking/blob/e529a09585301ee7f8d53e9489615a057c499b6c/script/utils/download_raw_data.py)。四份数据在上游均标记为 `formatted`，使用压缩包中的原始 pickle 字节。原始数据和生成的口令字典应保留在本地，项目的 `.gitignore` 已排除这些文件。
 
 完成数据验证后，MAYA 工作树中的无关文件已移入 Windows 回收站。保留了上游 Git 元数据、来源和引用说明、许可文件及下载代码。逐项清理记录见 [maya_cleanup.json](reports/maya_cleanup.json)。
+
+## A 模块：Markov N-gram 真实八场景实验
+
+成员 A（邹瑛琦 2412744）的完整个人交付见 [交付入口](reports/member_A/README.md)、
+[模型与运行说明](src/models/markov_ngram/README.md) 与 [自动生成报告](reports/member_A/analysis.md)。
+代码在 `src/models/markov_ngram/`，结果在 `results/markov_ngram/`，报告在
+`reports/member_A/`，单元测试为 `tests/test_markov_ngram.py`。
+
+```powershell
+py -3.12 tests/test_markov_ngram.py
+py -3.12 scripts/run_markov_ngram_benchmark.py `
+  --config src/models/markov_ngram/config.json `
+  --limit 100000000 --budgets 1000000,10000000,100000000 --out-dir results/markov_ngram
+```
+
+八场景均值（本人实测）：1e6 基础版 1.574% / 改进版 2.097%；1e7 4.312% / 5.460%；
+1e8 8.551% / 10.506%。结果文件与 `reports/dataset_manifest.json` 数据清单同源（六份
+文件 SHA-256 一致，核查见 `reports/member_A/数据核查与仓库接入说明.md`）。原始口令与
+完整猜测字典不进入版本库。五维特征分类口径以组长最终定稿为准。
