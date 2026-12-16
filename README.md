@@ -42,7 +42,8 @@ py -3.12 scripts/run_markov_ngram_benchmark.py `
   --limit 100000000 --budgets 1000000,10000000,100000000 --out-dir results/markov_ngram
 ```
 
-八场景均值（本人实测）：1e6 基础版 1.574% / 改进版 2.097%；1e7 4.312% / 5.460%；
-1e8 8.551% / 10.506%。结果文件与 `reports/dataset_manifest.json` 数据清单同源（六份
+八场景均值（本人实测，改进版经训练集内部 holdout 调参）：1e6 基础版 1.574% / 改进版 2.244%；
+1e7 4.312% / 6.900%；1e8 8.551% / 14.863%。结果文件与 `reports/dataset_manifest.json` 数据清单同源（六份
 文件 SHA-256 一致，核查见 `reports/member_A/数据核查与仓库接入说明.md`）。原始口令与
-完整猜测字典不进入版本库。五维特征分类口径以组长最终定稿为准。
+完整猜测字典不进入版本库。五维特征分类口径以组长最终定稿为准。调参实验见
+`reports/member_A/调参实验.md`，与其他方法对比见 `reports/member_A/与其他方法对比.md`。
