@@ -1,0 +1,10 @@
+{
+  "source": "rockyou",
+  "cfg": "cur",
+  "branch": 30,
+  "limit": 1000000,
+  "hits": 7104,
+  "targets": 71222,
+  "rate_pct": 9.9744,
+  "seconds": 77.0
+}

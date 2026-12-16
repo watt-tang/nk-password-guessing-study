@@ -1,0 +1,13 @@
+{
+  "source": "000webhost",
+  "cfg": "comp",
+  "branch": 60,
+  "limit": 1000000,
+  "same_hits": 2614,
+  "same_targets": 90028,
+  "same_rate_pct": 2.9035,
+  "cross_hits": 3215,
+  "cross_targets": 69624,
+  "cross_rate_pct": 4.6177,
+  "seconds": 1033.5
+}

@@ -1,0 +1,64 @@
+{
+  "environment": {
+    "python": "3.14.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "created_at": "2026-12-16T15:56:28+08:00",
+    "command": "markov_ngram/evaluate.py --config markov_ngram/config.json --limit 100000000 --budgets 1000000,10000000,100000000 --out-dir 分工A\\组内汇总"
+  },
+  "note": "本人实测资源记录，随真实数据运行生成；模型大小按序列化模型计数统计。",
+  "models": {
+    "base@rockyou": {
+      "train_source": "rockyou",
+      "version": "base",
+      "train_seconds": 37.415,
+      "model_size_bytes": 576514,
+      "param_count": 114891,
+      "guesses_generated": 100000000,
+      "generation_seconds": {
+        "1000000": 45.165,
+        "10000000": 670.473,
+        "100000000": 7784.822
+      }
+    },
+    "improved@rockyou": {
+      "train_source": "rockyou",
+      "version": "improved",
+      "train_seconds": 98.726,
+      "model_size_bytes": 4447623,
+      "param_count": 639968,
+      "guesses_generated": 100000000,
+      "generation_seconds": {
+        "1000000": 415.643,
+        "10000000": 2830.542,
+        "100000000": 19563.857
+      }
+    },
+    "base@000webhost": {
+      "train_source": "000webhost",
+      "version": "base",
+      "train_seconds": 47.237,
+      "model_size_bytes": 1276978,
+      "param_count": 287297,
+      "guesses_generated": 100000000,
+      "generation_seconds": {
+        "1000000": 241.329,
+        "10000000": 1819.581,
+        "100000000": 10097.597
+      }
+    },
+    "improved@000webhost": {
+      "train_source": "000webhost",
+      "version": "improved",
+      "train_seconds": 169.475,
+      "model_size_bytes": 13708854,
+      "param_count": 2181158,
+      "guesses_generated": 100000000,
+      "generation_seconds": {
+        "1000000": 2098.287,
+        "10000000": 9713.001,
+        "100000000": 38818.703
+      }
+    }
+  },
+  "peak_memory_bytes_approx": 3750076009
+}
