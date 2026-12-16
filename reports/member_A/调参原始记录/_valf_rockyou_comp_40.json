@@ -1,0 +1,13 @@
+{
+  "source": "rockyou",
+  "cfg": "comp",
+  "branch": 40,
+  "limit": 1000000,
+  "same_hits": 7490,
+  "same_targets": 71222,
+  "same_rate_pct": 10.5164,
+  "cross_hits": 618,
+  "cross_targets": 88430,
+  "cross_rate_pct": 0.6989,
+  "seconds": 76.0
+}
