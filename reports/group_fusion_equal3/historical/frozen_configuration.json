@@ -1,0 +1,52 @@
+{
+  "methods": {
+    "OMEN3": {
+      "ngram": 3,
+      "alphabet": "printable ASCII 32..126",
+      "max_length": 32,
+      "optimizer_length": 4,
+      "smoothing": "upstream unchanged",
+      "score": "IP+CP+LN; no EP"
+    },
+    "OMEN4": {
+      "ngram": 4,
+      "alphabet": "printable ASCII 32..126",
+      "max_length": 32,
+      "optimizer_length": 4,
+      "smoothing": "upstream unchanged",
+      "score": "IP+CP+LN; no EP"
+    },
+    "LearnedAffix": {
+      "root": "longest ASCII letter run; leftmost tie; minimum 3",
+      "case": [
+        "lower",
+        "upper",
+        "title"
+      ],
+      "rank": "root_count * joint_prefix_case_suffix_count",
+      "ties": "root/pattern count descending then ASCII; heap row/column",
+      "max_length": 32
+    },
+    "FusionEqual3": {
+      "cycle": [
+        "PCFG_Weir_pure_c1",
+        "OMEN4",
+        "LearnedAffix"
+      ],
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "duplicates": "retained and counted",
+      "exclude_training": false
+    }
+  },
+  "models_script_sha256": "0cf41879f3a3d89e02907fb7eddf8c6f09f9b735b27516d6cbc3adabede70198",
+  "runner_script_sha256": "77c89526d221e265fccd1995af710e14c320f2f1f15f0d663dfd4854525125a6",
+  "evaluator_sha256": "c966dd76cd1b73acd565e6f4f2cac3d6edd228c45cebd3d166192fdb1554bf66",
+  "plan_sha256": "4ce321c506731dca986f72d17d70fe345dfc1064d55eba652c48d589ce2b8417",
+  "upstream_commit": "b04bbdadfe8928fd1287fa73ad1aa46a297ff83a",
+  "budget_counting": "all emitted lines, including duplicates",
+  "target_feedback": false
+}

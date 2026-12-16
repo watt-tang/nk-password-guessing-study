@@ -1,0 +1,62 @@
+{
+  "rockyou": {
+    "candidate_sha256_at_rows": {
+      "1000": "d358c39d57d86883751e35e6e27ab32897c236e6211a2e6bfed7237acd259eef",
+      "1000000": "6f952f0a1386d4c69d3c7bee763cf9e92d4cced3b9d78e436f70ff0af8ee66fc",
+      "10000000": "1059e0d5856f54226154f24d153892f16592380c819e06b73cd5e9e031892f14",
+      "100000000": "af0c7e6dd81f3b02bf1a92cced427e9387dd8efa5f4708240d067537f3e171cf"
+    },
+    "complete_rows": 100000000,
+    "invalid_rows": 0,
+    "checkpoints": {
+      "1000000": {
+        "rockyou": 1974,
+        "000webhost": 417,
+        "taobao": 670,
+        "libero": 5433
+      },
+      "10000000": {
+        "rockyou": 12987,
+        "000webhost": 4521,
+        "taobao": 2764,
+        "libero": 14968
+      },
+      "100000000": {
+        "rockyou": 29063,
+        "000webhost": 9815,
+        "taobao": 8074,
+        "libero": 26905
+      }
+    }
+  },
+  "000webhost": {
+    "candidate_sha256_at_rows": {
+      "1000": "7ff2108cd3eb41ef07a5546bed9e4b492f380b3751f13d8b8aa0f5fec5bd8316",
+      "1000000": "b55c6133254d2d6b14ae2b2e8e6a6d847743fcf6ce6acf10bd0cd3b03283558a",
+      "10000000": "bc5b405f0c6cc64b5f9982a129904d00bca8aadb0abe1661d4d8215aa1597468",
+      "100000000": "54fcd17ba3f8fdbc019137a6e97f66e4fcb0ccce9215c24ebeb2b0ce69e4a4a2"
+    },
+    "complete_rows": 100000000,
+    "invalid_rows": 0,
+    "checkpoints": {
+      "1000000": {
+        "rockyou": 2022,
+        "000webhost": 2207,
+        "taobao": 818,
+        "libero": 4903
+      },
+      "10000000": {
+        "rockyou": 7516,
+        "000webhost": 6560,
+        "taobao": 2547,
+        "libero": 14108
+      },
+      "100000000": {
+        "rockyou": 18516,
+        "000webhost": 12457,
+        "taobao": 7173,
+        "libero": 26473
+      }
+    }
+  }
+}

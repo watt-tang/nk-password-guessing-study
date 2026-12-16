@@ -1,0 +1,30 @@
+{
+  "method": "LearnedAffix",
+  "source": "000webhost",
+  "configuration": {
+    "root": "longest ASCII letter run; leftmost tie; minimum 3",
+    "case": [
+      "lower",
+      "upper",
+      "title"
+    ],
+    "rank": "root_count * joint_prefix_case_suffix_count",
+    "ties": "root/pattern count descending then ASCII; heap row/column",
+    "max_length": 32
+  },
+  "upstream_commit": "b04bbdadfe8928fd1287fa73ad1aa46a297ff83a",
+  "training_sha256": "b814f35a1a8edd67659796115d96c32748e7338490655009df032c51e9ace161",
+  "training_records": 1000000,
+  "modeled_records": 769544,
+  "details": {
+    "roots": 418611,
+    "patterns": 200958,
+    "not_modeled_records": 230456
+  },
+  "model_files": {
+    "affix.json": "06eccee29c49ef8c0cae8be4cdc5b9bf907c8ae0158871985ba7ae4686e50308"
+  },
+  "training_seconds": 10.185936199995922,
+  "implementation_sha256": "0cf41879f3a3d89e02907fb7eddf8c6f09f9b735b27516d6cbc3adabede70198",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+}

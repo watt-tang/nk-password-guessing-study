@@ -1,6 +1,16 @@
-# 口令猜测课程作业｜数据集准备
+# 口令猜测课程作业｜实验与数据
+
+## 独立共享方案：三模型融合（小组第二阶段候选）
+
+**请组内优先查看：[PCFG＋OMEN4＋词根词缀，固定1:1:1融合](experiments/fusion_equal3/README.md)。** 当前固定划分上，1000万次八场景均值为 **8.246375%**，1亿次为 **17.309500%**；两档高于本次核对的A/B/C个人方案。100万预算及部分场景存在退步，详见[完整对比与24项成绩](reports/group_fusion_equal3/README.md)。
+
+此方案单独放在 `experiments/fusion_equal3/` 与 `reports/group_fusion_equal3/`，供全组选择第二阶段方案；不计入成员B个人PCFG任务，也不替代C的联合概率模型。
+
+## 成员B个人交付
 
 成员B的完整个人交付见 [PCFG交付入口](src/models/pcfg/DELIVERY_README.md) 与 [七方法实验及完善报告](reports/member_B/completion/analysis.md)。已有冻结实验的数据检查使用只读 `completion_delivery.py verify-data`，避免覆盖历史清单。
+
+## 课程数据
 
 数据来源和划分规则见课程材料第 3、4 页。脚本只使用 Python 3.12 标准库。
 

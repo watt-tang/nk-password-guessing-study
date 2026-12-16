@@ -1,0 +1,18 @@
+{
+  "original_location": "independent historical course experiment, 2026-12-11",
+  "historical_files_sha256": {
+    "docs/plans/2026-12-11-alternative-models.md": "4ce321c506731dca986f72d17d70fe345dfc1064d55eba652c48d589ce2b8417",
+    "docs/plans/2026-12-11-fusion-extension.md": "944700d3a91f6ddb0faf4cc0710e991f1a9d8d0e58bb2659327194822fac9506",
+    "scripts/alternative_models.py": "0cf41879f3a3d89e02907fb7eddf8c6f09f9b735b27516d6cbc3adabede70198",
+    "scripts/analyze_fusion_complementarity.py": "4becef20dc415bf18a72c4e30d3594856502f0a14e4bafd6ba59841edba270ed",
+    "scripts/evaluate_guesses.py": "c966dd76cd1b73acd565e6f4f2cac3d6edd228c45cebd3d166192fdb1554bf66",
+    "scripts/extend_fusion_experiment.py": "45f0465d335af00653f7dfc4b4b050e9ebe6169d165c369dad992f628e21c822",
+    "scripts/pcfg_vendor_entry.py": "f55f3e4eef20992f3ce85801ef769bd187ce656fa6555b23b07892b96c2eb84c",
+    "scripts/run_alternative_models.py": "77c89526d221e265fccd1995af710e14c320f2f1f15f0d663dfd4854525125a6",
+    "scripts/run_pcfg_baseline.py": "024e5ef2a5405e7690a5e475f6fe8ae95e06071a50c468e47a129a04d040b731",
+    "scripts/test_alternative_models.py": "e39324a81e3348818b16d5a54cb7559af2f940283345ad1fbe149df1ee662078",
+    "upstream.json": "3f6b84eb823b497178f592467ba86ecf24b09e38c5d8d328a6f7840630d77363"
+  },
+  "transport_only_changes": "new isolated workspace and team-data path adapter; historical generator/evaluator files unchanged",
+  "no_B_frozen_files_changed": true
+}

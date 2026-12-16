@@ -1,0 +1,39 @@
+{
+  "state": "complete",
+  "method": "FusionEqual3",
+  "source": "000webhost",
+  "budget": 100000000,
+  "configuration": {
+    "cycle": [
+      "PCFG_Weir_pure_c1",
+      "OMEN4",
+      "LearnedAffix"
+    ],
+    "weights": [
+      1,
+      1,
+      1
+    ],
+    "duplicates": "retained and counted",
+    "exclude_training": false
+  },
+  "guess_file": "D:\\人工智能数据与模型安全\\results\\alternatives\\guesses\\FusionEqual3\\000webhost_100000000.txt",
+  "component_files": [
+    "D:\\人工智能数据与模型安全\\results\\pcfg\\guesses\\000webhost_full.txt",
+    "D:\\人工智能数据与模型安全\\results\\alternatives\\fusion_extension\\components\\OMEN4\\000webhost_33333334.txt",
+    "D:\\人工智能数据与模型安全\\results\\alternatives\\fusion_extension\\components\\LearnedAffix\\000webhost_33333334.txt"
+  ],
+  "extension_configuration_sha256": "a8299daea9637d600a52be836b69c564dc2880a2df9ab58631313dccca0e5196",
+  "elapsed_seconds": 324.81859729997814,
+  "prefix_sha256": "54fcd17ba3f8fdbc019137a6e97f66e4fcb0ccce9215c24ebeb2b0ce69e4a4a2",
+  "prefix_hashes": {
+    "1000": "7ff2108cd3eb41ef07a5546bed9e4b492f380b3751f13d8b8aa0f5fec5bd8316",
+    "1000000": "b55c6133254d2d6b14ae2b2e8e6a6d847743fcf6ce6acf10bd0cd3b03283558a",
+    "10000000": "bc5b405f0c6cc64b5f9982a129904d00bca8aadb0abe1661d4d8215aa1597468",
+    "100000000": "54fcd17ba3f8fdbc019137a6e97f66e4fcb0ccce9215c24ebeb2b0ce69e4a4a2"
+  },
+  "actual_guesses": 100000000,
+  "invalid_guesses": 0,
+  "result_json": "D:\\人工智能数据与模型安全\\results\\alternatives\\100000000\\FusionEqual3\\000webhost\\result.json",
+  "original_prefixes_and_scores_equal": true
+}

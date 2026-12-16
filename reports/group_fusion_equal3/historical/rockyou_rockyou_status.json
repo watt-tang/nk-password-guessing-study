@@ -1,0 +1,39 @@
+{
+  "state": "complete",
+  "method": "FusionEqual3",
+  "source": "rockyou",
+  "budget": 100000000,
+  "configuration": {
+    "cycle": [
+      "PCFG_Weir_pure_c1",
+      "OMEN4",
+      "LearnedAffix"
+    ],
+    "weights": [
+      1,
+      1,
+      1
+    ],
+    "duplicates": "retained and counted",
+    "exclude_training": false
+  },
+  "guess_file": "D:\\人工智能数据与模型安全\\results\\alternatives\\guesses\\FusionEqual3\\rockyou_100000000.txt",
+  "component_files": [
+    "D:\\人工智能数据与模型安全\\results\\pcfg\\guesses\\rockyou_full.txt",
+    "D:\\人工智能数据与模型安全\\results\\alternatives\\fusion_extension\\components\\OMEN4\\rockyou_33333334.txt",
+    "D:\\人工智能数据与模型安全\\results\\alternatives\\fusion_extension\\components\\LearnedAffix\\rockyou_33333334.txt"
+  ],
+  "extension_configuration_sha256": "a8299daea9637d600a52be836b69c564dc2880a2df9ab58631313dccca0e5196",
+  "elapsed_seconds": 317.87149900000077,
+  "prefix_sha256": "af0c7e6dd81f3b02bf1a92cced427e9387dd8efa5f4708240d067537f3e171cf",
+  "prefix_hashes": {
+    "1000": "d358c39d57d86883751e35e6e27ab32897c236e6211a2e6bfed7237acd259eef",
+    "1000000": "6f952f0a1386d4c69d3c7bee763cf9e92d4cced3b9d78e436f70ff0af8ee66fc",
+    "10000000": "1059e0d5856f54226154f24d153892f16592380c819e06b73cd5e9e031892f14",
+    "100000000": "af0c7e6dd81f3b02bf1a92cced427e9387dd8efa5f4708240d067537f3e171cf"
+  },
+  "actual_guesses": 100000000,
+  "invalid_guesses": 0,
+  "result_json": "D:\\人工智能数据与模型安全\\results\\alternatives\\100000000\\FusionEqual3\\rockyou\\result.json",
+  "original_prefixes_and_scores_equal": true
+}

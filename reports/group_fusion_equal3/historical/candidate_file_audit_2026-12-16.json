@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-16",
+  "means_pct": {
+    "A_Markov": {
+      "1000000": 2.097375,
+      "10000000": 5.460125,
+      "100000000": 10.505875000000001
+    },
+    "B_PCFG": {
+      "1000000": 2.730875,
+      "10000000": 7.282375,
+      "100000000": 12.986749999999999
+    },
+    "C_Open": {
+      "1000000": 2.968875,
+      "10000000": 7.555625,
+      "100000000": 12.470125
+    },
+    "FusionEqual3": {
+      "1000000": 2.3055,
+      "10000000": 8.246375,
+      "100000000": 17.3095
+    }
+  },
+  "fusion_vs_current": {
+    "A_Markov": {
+      "1000000": {
+        "delta_percentage_points": 0.2081249999999999,
+        "relative_improvement_pct": 9.92311818344358,
+        "scenarios_won": 5,
+        "scenarios_tied": 0,
+        "scenarios_lost": 3
+      },
+      "10000000": {
+        "delta_percentage_points": 2.786250000000001,
+        "relative_improvement_pct": 51.02905153270303,
+        "scenarios_won": 8,
+        "scenarios_tied": 0,
+        "scenarios_lost": 0
+      },
+      "100000000": {
+        "delta_percentage_points": 6.8036249999999985,
+        "relative_improvement_pct": 64.7601937011434,
+        "scenarios_won": 8,
+        "scenarios_tied": 0,
+        "scenarios_lost": 0
+      }
+    },
+    "B_PCFG": {
+      "1000000": {
+        "delta_percentage_points": -0.4253750000000003,
+        "relative_improvement_pct": -15.576509360552947,
+        "scenarios_won": 4,
+        "scenarios_tied": 0,
+        "scenarios_lost": 4
+      },
+      "10000000": {
+        "delta_percentage_points": 0.9640000000000004,
+        "relative_improvement_pct": 13.237439708886178,
+        "scenarios_won": 6,
+        "scenarios_tied": 0,
+        "scenarios_lost": 2
+      },
+      "100000000": {
+        "delta_percentage_points": 4.322750000000001,
+        "relative_improvement_pct": 33.28584903844305,
+        "scenarios_won": 6,
+        "scenarios_tied": 0,
+        "scenarios_lost": 2
+      }
+    },
+    "C_Open": {
+      "1000000": {
+        "delta_percentage_points": -0.6633750000000003,
+        "relative_improvement_pct": -22.344322344322354,
+        "scenarios_won": 1,
+        "scenarios_tied": 0,
+        "scenarios_lost": 7
+      },
+      "10000000": {
+        "delta_percentage_points": 0.6907500000000004,
+        "relative_improvement_pct": 9.142195384233599,
+        "scenarios_won": 5,
+        "scenarios_tied": 0,
+        "scenarios_lost": 3
+      },
+      "100000000": {
+        "delta_percentage_points": 4.839375,
+        "relative_improvement_pct": 38.807750523751785,
+        "scenarios_won": 6,
+        "scenarios_tied": 0,
+        "scenarios_lost": 2
+      }
+    }
+  },
+  "candidate_file_audits": [
+    {
+      "source": "rockyou",
+      "lines": 100000000,
+      "bytes": 919363075,
+      "sha256": "af0c7e6dd81f3b02bf1a92cced427e9387dd8efa5f4708240d067537f3e171cf",
+      "saved_file_hash_and_count_equal": true,
+      "training_files_equal": true
+    },
+    {
+      "source": "000webhost",
+      "lines": 100000000,
+      "bytes": 950660554,
+      "sha256": "54fcd17ba3f8fdbc019137a6e97f66e4fcb0ccce9215c24ebeb2b0ce69e4a4a2",
+      "saved_file_hash_and_count_equal": true,
+      "training_files_equal": true
+    }
+  ],
+  "same_four_test_hashes": true,
+  "same_team_dataset_manifest": true,
+  "data_fingerprint": "7cd00ba8b0d7e57dfbda3afc2ed07a016a7d60faefe8731382f1ae69bcda510d",
+  "source_csv_sha256": {
+    "branch_reviews\\2026-12-16\\邹瑛琦-c7d9bc5c6a92\\results\\markov_ngram\\metrics.csv": "9e8ae65abe1e6d41ac489d019374709bcd66c730d2b8907d49e49dcd4509d489",
+    "nk-password-guessing-study\\reports\\member_B\\completion\\all_methods_metrics.csv": "624a6e87c911bf7856d89db32add1c5abd1b7020de0d79470a5396c00ff69c06",
+    "branch_reviews\\2026-12-16\\tangjian-f0d6a24146b0\\results\\markov_pcfg\\open_vocab_benchmark.csv": "e2eed9a25ed9417a415ce6dfaca79208f82ee41a0cc1d46a25b158f03c99f085",
+    "results\\alternatives\\100000000\\FusionEqual3\\summary\\scenarios.csv": "d9850ca75ca55b5315ef9779a3ff5258fe9f7d875468bc3a1a2dc24a70f8a58e"
+  },
+  "verification_scope": "Recomputed all CSV means and scene deltas; freshly checked both saved 100M fusion byte hashes and LF counts; did not retrain or newly recount all 100M checkpoint hits."
+}

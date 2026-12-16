@@ -1,0 +1,32 @@
+{
+  "method": "OMEN4",
+  "source": "000webhost",
+  "configuration": {
+    "ngram": 4,
+    "alphabet": "printable ASCII 32..126",
+    "max_length": 32,
+    "optimizer_length": 4,
+    "smoothing": "upstream unchanged",
+    "score": "IP+CP+LN; no EP"
+  },
+  "upstream_commit": "b04bbdadfe8928fd1287fa73ad1aa46a297ff83a",
+  "training_sha256": "b814f35a1a8edd67659796115d96c32748e7338490655009df032c51e9ace161",
+  "training_records": 1000000,
+  "modeled_records": 999715,
+  "details": {
+    "contexts": 274747,
+    "short_records_without_transitions": 285,
+    "length_table_entries": 32
+  },
+  "model_files": {
+    "alphabet.txt": "361567d5bc4fe3e631cd40631b333a1932c3a772bde5f09069814a4fb9b028b0",
+    "config.txt": "a0c981ff37103d6324b8faaaab42ac3ad2084126f9d0c00da61bca25761b3a1e",
+    "CP.level": "dea0f9ca7d0c09b3e1ebdc230a5679f26de65e159dd81e4ed39cc4e354758f90",
+    "EP.level": "3f0737de9cbb0f974bf61a26591827aaff4a5347e330ccd91a751f8f7da561f7",
+    "IP.level": "bd9f028c0101a449366a430d1642a87869e06500beb3dc578864f9102b323c8a",
+    "LN.level": "bdc028275a2886251ccb9d46a57f7b7f73e22a32cdf458cee6bc264cd784b37a"
+  },
+  "training_seconds": 16.385601499991026,
+  "implementation_sha256": "0cf41879f3a3d89e02907fb7eddf8c6f09f9b735b27516d6cbc3adabede70198",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+}

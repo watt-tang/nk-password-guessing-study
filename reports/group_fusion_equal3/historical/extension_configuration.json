@@ -1,0 +1,14 @@
+{
+  "initial_configuration_sha256": "f5510dbe9864f83c0d65b5545a1ee77c8213c87a99dd5772520aa7c02427bf63",
+  "extension_script_sha256": "45f0465d335af00653f7dfc4b4b050e9ebe6169d165c369dad992f628e21c822",
+  "method": "FusionEqual3",
+  "cycle": [
+    "PCFG_Weir_pure_c1",
+    "OMEN4",
+    "LearnedAffix"
+  ],
+  "budget": 100000000,
+  "component_pool_size": 33333334,
+  "candidate_algorithm_changed": false,
+  "reason": "complete 100M measurement for the leading fixed 10M method; all 10M alternatives retained"
+}

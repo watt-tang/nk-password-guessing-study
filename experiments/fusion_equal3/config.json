@@ -1,0 +1,63 @@
+{
+  "method": "FusionEqual3",
+  "scope": "independent group stage-two candidate; not member B PCFG delivery",
+  "cycle": [
+    "PCFG_Weir_pure_c1",
+    "OMEN4",
+    "LearnedAffix"
+  ],
+  "weights": [
+    1,
+    1,
+    1
+  ],
+  "budget_rule": "total physical output lines across all three components; duplicates retained",
+  "upstream_commit": "b04bbdadfe8928fd1287fa73ad1aa46a297ff83a",
+  "inputs": {
+    "data/processed/test/rockyou_test.txt": {
+      "records": 100000,
+      "unique_passwords": 100000,
+      "duplicate_records": 0,
+      "records_with_boundary_spaces": 0,
+      "sha256": "a20e735775aaf893e5fb9eec9ae3b360f185103f478e25cbd51b667c94179210"
+    },
+    "data/processed/test/000webhost_test.txt": {
+      "records": 100000,
+      "unique_passwords": 100000,
+      "duplicate_records": 0,
+      "records_with_boundary_spaces": 0,
+      "sha256": "646011ed2a54f73a33e22cb470cc37317aedec48d01b119abccff006843c4711"
+    },
+    "data/processed/test/taobao_test.txt": {
+      "records": 100000,
+      "unique_passwords": 100000,
+      "duplicate_records": 0,
+      "records_with_boundary_spaces": 0,
+      "sha256": "eb809c2765ea9e78a2e9064956eafaa259d236aa0199bf0b41b4292d946bf6d0"
+    },
+    "data/processed/test/libero_test.txt": {
+      "records": 100000,
+      "unique_passwords": 100000,
+      "duplicate_records": 0,
+      "records_with_boundary_spaces": 0,
+      "sha256": "9e46867540830b5c5283e827ac0cfd8bdedb741a6b72b27576c38db13b904c8a"
+    },
+    "data/processed/train/rockyou_train.txt": {
+      "records": 1000000,
+      "unique_passwords": 707677,
+      "duplicate_records": 292323,
+      "records_with_boundary_spaces": 0,
+      "sha256": "bd3938b7d9b8845ab6371d14a7a98de02b9d9c0c6fbb21412ee083147a500b18"
+    },
+    "data/processed/train/000webhost_train.txt": {
+      "records": 1000000,
+      "unique_passwords": 896666,
+      "duplicate_records": 103334,
+      "records_with_boundary_spaces": 0,
+      "sha256": "b814f35a1a8edd67659796115d96c32748e7338490655009df032c51e9ace161"
+    }
+  },
+  "historical_data_fingerprint": "7cd00ba8b0d7e57dfbda3afc2ed07a016a7d60faefe8731382f1ae69bcda510d",
+  "no_validation_split": true,
+  "selection_limit": "Several fixed methods were evaluated on the same test split; fusion was then chosen for an unchanged 100M extension. Exploratory results, not an independent blind evaluation."
+}

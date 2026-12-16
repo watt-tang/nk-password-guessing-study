@@ -1,0 +1,33 @@
+{
+  "scope": "comparison of previously submitted fixed versions; no new teammate benchmark rerun",
+  "versions": {
+    "A": {
+      "branch": "邹瑛琦",
+      "commit": "c7d9bc5c6a92e5a8089eff429e542e3975f16961"
+    },
+    "B": {
+      "branch": "丁子昂",
+      "commit": "d1ebc1823c22bb8def7d5ced89ecd8111ff91246"
+    },
+    "C": {
+      "branch": "tangjian",
+      "commit": "f0d6a24146b05394dde5a51e5e1ad9c88ba9944b"
+    }
+  },
+  "historical_files_sha256": {
+    "000webhost_000webhost_status.json": "847af2cada50966809396526dceb024ddaa45d6203d3e8218eddb64448884455",
+    "000webhost_result.json": "7d299bff0e61ca48fd3479630cdf68d3016dbeaa7c52501d3075e3df7e71426a",
+    "averages.csv": "d7e9af215edf47f108896860171467a2e196a32fd70516db1c14b1bc119828ca",
+    "candidate_file_audit_2026-12-16.json": "9d90c0e5c52a5b861485e971a83d54035c54b1e92acb30db18f8325d1a6dd290",
+    "extension_configuration.json": "a8299daea9637d600a52be836b69c564dc2880a2df9ab58631313dccca0e5196",
+    "frozen_configuration.json": "f5510dbe9864f83c0d65b5545a1ee77c8213c87a99dd5772520aa7c02427bf63",
+    "fusion_complementarity.json": "9954379573e57fc472634bb2d4b5ecf290adcb5f9a4bbbdb007420d3c23257fe",
+    "LearnedAffix_000webhost_training_metadata.json": "7bb2919f6b6bedabf0e26dcafc3f19732e15e8820cf5d7f9015f754f601a7569",
+    "LearnedAffix_rockyou_training_metadata.json": "1b24a8894e5a60201d619c8217829f87cb91123e99ea7f7247d6ea0a6e6b7ac3",
+    "OMEN4_000webhost_training_metadata.json": "89f76014a88cfb48b08b73c9a2c83e2d0b5b56ab9c1d5b29cd2966f0ddaf1277",
+    "OMEN4_rockyou_training_metadata.json": "549ebe636c9b52cecb2399859c33023452d9ecdb93c6645726f4baf407dcd28e",
+    "rockyou_result.json": "3f38f625ae73ec0323c0b173ee8bfa0566c7127ad7ad2aa9907bdeaa7e463cd4",
+    "rockyou_rockyou_status.json": "dfe2cfb6c0120e1307e37bcff612d96e1ec0731a68d1374c36603f37942d3be3",
+    "scenario_metrics.csv": "d9850ca75ca55b5315ef9779a3ff5258fe9f7d875468bc3a1a2dc24a70f8a58e"
+  }
+}
