@@ -1,0 +1,51 @@
+{
+  "method": "RFGuess",
+  "scenario": "trawling (普通批量猜测)",
+  "reference_paper": "Wang, Zou, Zhang, Xiu. Password Guessing Using Random Forest. USENIX Security 2023.",
+  "feature_encoding": {
+    "dim": 26,
+    "desc": "6-order 前缀 × 4 维(字符类型0/1/2/3, 类内序号, 键盘行, 键盘列) + 2 个长度特征(口令内位置, 片段内位置)",
+    "char_type_map": "0=特殊 1=数字 2=大写 3=小写",
+    "serial_map": "a-z=1..26, A-Z=1..26, 1-9=1..9, 0=10, 特殊按ASCII升序1..33",
+    "label": "96 类 = 95 个可打印ASCII + 结束符Es(-1), 起始符Bs=0"
+  },
+  "model": {
+    "n_estimators": 30,
+    "criterion": "gini",
+    "min_samples_leaf": 10,
+    "max_features": 0.8,
+    "n_jobs": 30,
+    "random_state": 20261106
+  },
+  "smoothing": {
+    "type": "add-delta",
+    "delta": 0.001
+  },
+  "training": {
+    "sources": [
+      "rockyou",
+      "000webhost"
+    ],
+    "records_per_source": 1000000,
+    "n_samples": {
+      "rockyou": 8908437,
+      "000webhost": 11054004
+    }
+  },
+  "evaluation": {
+    "method": "Monte Carlo guess-number estimation (Dell'Amico & Filippone, CCS 2015)",
+    "n_samples_mc": 10000000,
+    "seed": 20261106,
+    "note": "显式枚举 1 亿次在 RFGuess 生成速度(论文实测 130~677 pw/s)下不可行，采用论文同款蒙特卡洛估计"
+  },
+  "hardware": {
+    "cpu": "192 核",
+    "ram": "1TB",
+    "gpu": "RTX 4090 D 24GB (训练未用GPU，随机森林为CPU)"
+  },
+  "env": {
+    "python": "3.12.3",
+    "sklearn": "1.10.0",
+    "numpy": "2.4.6"
+  }
+}

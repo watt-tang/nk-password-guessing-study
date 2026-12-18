@@ -1,0 +1,23 @@
+{
+  "model": {
+    "rockyou": {
+      "train_seconds": 606.0,
+      "peak_rss_mb": 25208.0,
+      "model_mb": 9205.1
+    },
+    "000webhost": {
+      "train_seconds": 779.4,
+      "peak_rss_mb": 38881.0,
+      "model_mb": 16548.3
+    }
+  },
+  "sampling": {
+    "rockyou_seconds": 1708,
+    "000webhost_seconds": 3020,
+    "n_samples": 10000000
+  },
+  "guess_number_estimation": {
+    "per_test_set_seconds": "约 20~25"
+  },
+  "note": "训练在 GPU 服务器(192核/1TB内存)完成；随机森林为 CPU 计算，未使用 GPU。"
+}
