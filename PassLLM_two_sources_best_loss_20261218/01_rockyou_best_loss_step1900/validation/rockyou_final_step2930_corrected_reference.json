@@ -1,0 +1,52 @@
+{
+  "model": "Mistral-7B-v0.1 NF4 QLoRA",
+  "method": "PassLLM Monte Carlo rank estimation",
+  "sample_size": 100000,
+  "max_length": 30,
+  "trial_counts": [
+    1000000,
+    10000000,
+    100000000
+  ],
+  "checkpoints": [
+    {
+      "step": "final-corrected",
+      "checkpoint_loss": null,
+      "checkpoint_path": "D:\\杨思远\\PassLLM_7B_QLoRA_16GB_20261210\\PassLLM_7B_QLoRA_16GB\\runs\\rockyou_mb8\\final",
+      "sources": {
+        "rockyou": {
+          "hits_1m": 5524,
+          "accuracy_1m": 0.05524,
+          "hits_10m": 19952,
+          "accuracy_10m": 0.19952,
+          "hits_100m": 39097,
+          "accuracy_100m": 0.39097
+        },
+        "000webhost": {
+          "hits_1m": 1549,
+          "accuracy_1m": 0.01549,
+          "hits_10m": 4996,
+          "accuracy_10m": 0.04996,
+          "hits_100m": 10934,
+          "accuracy_100m": 0.10934
+        },
+        "taobao": {
+          "hits_1m": 1511,
+          "accuracy_1m": 0.01511,
+          "hits_10m": 4875,
+          "accuracy_10m": 0.04875,
+          "hits_100m": 13604,
+          "accuracy_100m": 0.13604
+        },
+        "libero": {
+          "hits_1m": 11887,
+          "accuracy_1m": 0.11887,
+          "hits_10m": 22097,
+          "accuracy_10m": 0.22097,
+          "hits_100m": 33584,
+          "accuracy_100m": 0.33584
+        }
+      }
+    }
+  ]
+}

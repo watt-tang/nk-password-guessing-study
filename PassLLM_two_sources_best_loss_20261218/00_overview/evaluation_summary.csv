@@ -1,0 +1,9 @@
+model_or_checkpoint,source,test_records,sample_size,hits_1m,accuracy_1m,hits_10m,accuracy_10m,hits_100m,accuracy_100m,method
+000webhost_step2175_lowest_training_loss,RockYou,100000,100000,2537,0.02537,8204,0.08204,17099,0.17099,corrected_monte_carlo_rank_estimation
+000webhost_step2175_lowest_training_loss,000webhost,100000,100000,3854,0.03854,9576,0.09576,16688,0.16688,corrected_monte_carlo_rank_estimation
+000webhost_step2175_lowest_training_loss,Taobao,100000,100000,853,0.00853,2610,0.02610,6614,0.06614,corrected_monte_carlo_rank_estimation
+000webhost_step2175_lowest_training_loss,Libero,100000,100000,4931,0.04931,11286,0.11286,20046,0.20046,corrected_monte_carlo_rank_estimation
+RockYou_final_step2930_reference,RockYou,100000,100000,5524,0.05524,19952,0.19952,39097,0.39097,corrected_monte_carlo_rank_estimation
+RockYou_final_step2930_reference,000webhost,100000,100000,1549,0.01549,4996,0.04996,10934,0.10934,corrected_monte_carlo_rank_estimation
+RockYou_final_step2930_reference,Taobao,100000,100000,1511,0.01511,4875,0.04875,13604,0.13604,corrected_monte_carlo_rank_estimation
+RockYou_final_step2930_reference,Libero,100000,100000,11887,0.11887,22097,0.22097,33584,0.33584,corrected_monte_carlo_rank_estimation

@@ -1,0 +1,52 @@
+{
+  "model": "Mistral-7B-v0.1 NF4 QLoRA",
+  "method": "PassLLM Monte Carlo rank estimation",
+  "sample_size": 100000,
+  "max_length": 30,
+  "trial_counts": [
+    1000000,
+    10000000,
+    100000000
+  ],
+  "checkpoints": [
+    {
+      "step": "000webhost-step2175-lowest-loss",
+      "checkpoint_loss": null,
+      "checkpoint_path": "D:\\杨思远\\PassLLM_7B_QLoRA_16GB_20261210\\PassLLM_7B_QLoRA_16GB\\runs\\000webhost\\best_loss\\selected\\step-02175_loss-2.540200",
+      "sources": {
+        "rockyou": {
+          "hits_1m": 2537,
+          "accuracy_1m": 0.02537,
+          "hits_10m": 8204,
+          "accuracy_10m": 0.08204,
+          "hits_100m": 17099,
+          "accuracy_100m": 0.17099
+        },
+        "000webhost": {
+          "hits_1m": 3854,
+          "accuracy_1m": 0.03854,
+          "hits_10m": 9576,
+          "accuracy_10m": 0.09576,
+          "hits_100m": 16688,
+          "accuracy_100m": 0.16688
+        },
+        "taobao": {
+          "hits_1m": 853,
+          "accuracy_1m": 0.00853,
+          "hits_10m": 2610,
+          "accuracy_10m": 0.0261,
+          "hits_100m": 6614,
+          "accuracy_100m": 0.06614
+        },
+        "libero": {
+          "hits_1m": 4931,
+          "accuracy_1m": 0.04931,
+          "hits_10m": 11286,
+          "accuracy_10m": 0.11286,
+          "hits_100m": 20046,
+          "accuracy_100m": 0.20046
+        }
+      }
+    }
+  ]
+}

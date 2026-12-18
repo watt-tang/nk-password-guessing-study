@@ -1,0 +1,36 @@
+{
+  "signature": "1d6496c4ac5e9ef97d7ca0a4f4f392c9592c920816ec165d3cd3875cf8cbaf93",
+  "config": {
+    "dataset": "000webhost",
+    "model_id": "mistralai/Mistral-7B-v0.1",
+    "model_revision": "27d67f1b5f57dc0953326b2601d68371d40ea8da",
+    "model_dir": "models/Mistral-7B-v0.1",
+    "output_dir": "runs/000webhost",
+    "train_file": "data/train/000webhost.txt",
+    "train_records": 1000000,
+    "epochs": 3,
+    "micro_batch": 4,
+    "gradient_accumulation": 256,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.1,
+    "scheduler": "linear",
+    "rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.3,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj"
+    ],
+    "save_steps": 25,
+    "save_total_limit": 2,
+    "seed": 42,
+    "data_seed": 42
+  },
+  "train_sha256": "b814f35a1a8edd67659796115d96c32748e7338490655009df032c51e9ace161",
+  "training_code_sha256": "34bff1b5034561c5a37c2c705c841a4490fa709d6cfa2b1c61555f3d5d2ed30e",
+  "core_code_sha256": "703a33563c7c61788c97deb219e4b15a6b0c39efbac26f088ca5bef89c39731e",
+  "tokenizer_sha256": "ddb008229511e51607002ffe28925001c4a9ca4177dc4de3a655d085cc610b99",
+  "recipe": "PassLLM QLoRA NF4 double-quant; BF16; no validation; character-level v1"
+}

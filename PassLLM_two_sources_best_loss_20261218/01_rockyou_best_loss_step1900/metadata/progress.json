@@ -1,0 +1,12 @@
+{
+  "step": 2930,
+  "max_steps": 2931,
+  "epoch": 3.0,
+  "train_runtime": 79376.9775,
+  "train_samples_per_second": 37.794,
+  "train_steps_per_second": 0.037,
+  "total_flos": 4.789908397487555e+18,
+  "train_loss": 1.431920957321193,
+  "gpu_allocated_GiB": 4.456290245056152,
+  "gpu_peak_GiB": 6.623046875
+}

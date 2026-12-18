@@ -1,0 +1,246 @@
+Loading checkpoint step=000webhost-step2175-lowest-loss loss=None
+step=000webhost-step2175-lowest-loss samples=512 elapsed=4.9s
+step=000webhost-step2175-lowest-loss samples=1024 elapsed=7.8s
+step=000webhost-step2175-lowest-loss samples=1535 elapsed=11.7s
+step=000webhost-step2175-lowest-loss samples=2047 elapsed=15.1s
+step=000webhost-step2175-lowest-loss samples=2559 elapsed=18.1s
+step=000webhost-step2175-lowest-loss samples=3071 elapsed=21.1s
+step=000webhost-step2175-lowest-loss samples=3583 elapsed=24.3s
+step=000webhost-step2175-lowest-loss samples=4095 elapsed=27.5s
+step=000webhost-step2175-lowest-loss samples=4607 elapsed=30.4s
+step=000webhost-step2175-lowest-loss samples=5117 elapsed=33.9s
+step=000webhost-step2175-lowest-loss samples=5629 elapsed=36.9s
+step=000webhost-step2175-lowest-loss samples=6141 elapsed=39.9s
+step=000webhost-step2175-lowest-loss samples=6653 elapsed=43.0s
+step=000webhost-step2175-lowest-loss samples=7165 elapsed=45.8s
+step=000webhost-step2175-lowest-loss samples=7677 elapsed=48.8s
+step=000webhost-step2175-lowest-loss samples=8188 elapsed=52.3s
+step=000webhost-step2175-lowest-loss samples=8700 elapsed=55.3s
+step=000webhost-step2175-lowest-loss samples=9212 elapsed=58.2s
+step=000webhost-step2175-lowest-loss samples=9724 elapsed=61.6s
+step=000webhost-step2175-lowest-loss samples=10236 elapsed=64.7s
+step=000webhost-step2175-lowest-loss samples=10748 elapsed=68.2s
+step=000webhost-step2175-lowest-loss samples=11260 elapsed=71.0s
+step=000webhost-step2175-lowest-loss samples=11772 elapsed=74.2s
+step=000webhost-step2175-lowest-loss samples=12284 elapsed=77.1s
+step=000webhost-step2175-lowest-loss samples=12796 elapsed=80.2s
+step=000webhost-step2175-lowest-loss samples=13308 elapsed=83.1s
+step=000webhost-step2175-lowest-loss samples=13820 elapsed=86.0s
+step=000webhost-step2175-lowest-loss samples=14332 elapsed=88.7s
+step=000webhost-step2175-lowest-loss samples=14844 elapsed=91.6s
+step=000webhost-step2175-lowest-loss samples=15355 elapsed=95.0s
+step=000webhost-step2175-lowest-loss samples=15867 elapsed=98.1s
+step=000webhost-step2175-lowest-loss samples=16379 elapsed=101.1s
+step=000webhost-step2175-lowest-loss samples=16890 elapsed=104.5s
+step=000webhost-step2175-lowest-loss samples=17402 elapsed=107.5s
+step=000webhost-step2175-lowest-loss samples=17914 elapsed=110.4s
+step=000webhost-step2175-lowest-loss samples=18426 elapsed=113.3s
+step=000webhost-step2175-lowest-loss samples=18938 elapsed=116.5s
+step=000webhost-step2175-lowest-loss samples=19450 elapsed=120.0s
+step=000webhost-step2175-lowest-loss samples=19962 elapsed=123.2s
+step=000webhost-step2175-lowest-loss samples=20474 elapsed=126.5s
+step=000webhost-step2175-lowest-loss samples=20986 elapsed=129.4s
+step=000webhost-step2175-lowest-loss samples=21498 elapsed=132.8s
+step=000webhost-step2175-lowest-loss samples=22010 elapsed=136.4s
+step=000webhost-step2175-lowest-loss samples=22522 elapsed=139.5s
+step=000webhost-step2175-lowest-loss samples=23034 elapsed=142.5s
+step=000webhost-step2175-lowest-loss samples=23546 elapsed=145.4s
+step=000webhost-step2175-lowest-loss samples=24058 elapsed=149.0s
+step=000webhost-step2175-lowest-loss samples=24570 elapsed=152.0s
+step=000webhost-step2175-lowest-loss samples=25082 elapsed=155.1s
+step=000webhost-step2175-lowest-loss samples=25594 elapsed=158.4s
+step=000webhost-step2175-lowest-loss samples=26106 elapsed=161.6s
+step=000webhost-step2175-lowest-loss samples=26617 elapsed=165.2s
+step=000webhost-step2175-lowest-loss samples=27129 elapsed=168.4s
+step=000webhost-step2175-lowest-loss samples=27641 elapsed=171.3s
+step=000webhost-step2175-lowest-loss samples=28153 elapsed=174.1s
+step=000webhost-step2175-lowest-loss samples=28665 elapsed=177.6s
+step=000webhost-step2175-lowest-loss samples=29177 elapsed=181.0s
+step=000webhost-step2175-lowest-loss samples=29689 elapsed=183.9s
+step=000webhost-step2175-lowest-loss samples=30201 elapsed=186.6s
+step=000webhost-step2175-lowest-loss samples=30713 elapsed=189.7s
+step=000webhost-step2175-lowest-loss samples=31225 elapsed=192.6s
+step=000webhost-step2175-lowest-loss samples=31737 elapsed=195.5s
+step=000webhost-step2175-lowest-loss samples=32249 elapsed=198.5s
+step=000webhost-step2175-lowest-loss samples=32761 elapsed=201.3s
+step=000webhost-step2175-lowest-loss samples=33273 elapsed=204.3s
+step=000webhost-step2175-lowest-loss samples=33785 elapsed=207.0s
+step=000webhost-step2175-lowest-loss samples=34297 elapsed=209.9s
+step=000webhost-step2175-lowest-loss samples=34809 elapsed=213.2s
+step=000webhost-step2175-lowest-loss samples=35321 elapsed=216.2s
+step=000webhost-step2175-lowest-loss samples=35833 elapsed=219.1s
+step=000webhost-step2175-lowest-loss samples=36345 elapsed=222.3s
+step=000webhost-step2175-lowest-loss samples=36857 elapsed=225.2s
+step=000webhost-step2175-lowest-loss samples=37369 elapsed=228.2s
+step=000webhost-step2175-lowest-loss samples=37881 elapsed=231.1s
+step=000webhost-step2175-lowest-loss samples=38393 elapsed=234.2s
+step=000webhost-step2175-lowest-loss samples=38904 elapsed=237.7s
+step=000webhost-step2175-lowest-loss samples=39416 elapsed=240.6s
+step=000webhost-step2175-lowest-loss samples=39928 elapsed=243.6s
+step=000webhost-step2175-lowest-loss samples=40440 elapsed=246.8s
+step=000webhost-step2175-lowest-loss samples=40952 elapsed=249.9s
+step=000webhost-step2175-lowest-loss samples=41464 elapsed=253.3s
+step=000webhost-step2175-lowest-loss samples=41976 elapsed=256.1s
+step=000webhost-step2175-lowest-loss samples=42488 elapsed=259.6s
+step=000webhost-step2175-lowest-loss samples=43000 elapsed=262.4s
+step=000webhost-step2175-lowest-loss samples=43512 elapsed=265.7s
+step=000webhost-step2175-lowest-loss samples=44024 elapsed=268.6s
+step=000webhost-step2175-lowest-loss samples=44536 elapsed=271.3s
+step=000webhost-step2175-lowest-loss samples=45048 elapsed=274.8s
+step=000webhost-step2175-lowest-loss samples=45560 elapsed=277.9s
+step=000webhost-step2175-lowest-loss samples=46072 elapsed=280.9s
+step=000webhost-step2175-lowest-loss samples=46583 elapsed=284.4s
+step=000webhost-step2175-lowest-loss samples=47095 elapsed=287.9s
+step=000webhost-step2175-lowest-loss samples=47607 elapsed=290.9s
+step=000webhost-step2175-lowest-loss samples=48119 elapsed=293.9s
+step=000webhost-step2175-lowest-loss samples=48631 elapsed=296.8s
+step=000webhost-step2175-lowest-loss samples=49143 elapsed=300.0s
+step=000webhost-step2175-lowest-loss samples=49654 elapsed=303.5s
+step=000webhost-step2175-lowest-loss samples=50166 elapsed=306.5s
+step=000webhost-step2175-lowest-loss samples=50678 elapsed=309.7s
+step=000webhost-step2175-lowest-loss samples=51190 elapsed=312.8s
+step=000webhost-step2175-lowest-loss samples=51702 elapsed=315.9s
+step=000webhost-step2175-lowest-loss samples=52214 elapsed=319.0s
+step=000webhost-step2175-lowest-loss samples=52726 elapsed=322.1s
+step=000webhost-step2175-lowest-loss samples=53237 elapsed=325.5s
+step=000webhost-step2175-lowest-loss samples=53749 elapsed=328.5s
+step=000webhost-step2175-lowest-loss samples=54261 elapsed=331.5s
+step=000webhost-step2175-lowest-loss samples=54773 elapsed=334.4s
+step=000webhost-step2175-lowest-loss samples=55285 elapsed=337.6s
+step=000webhost-step2175-lowest-loss samples=55797 elapsed=340.2s
+step=000webhost-step2175-lowest-loss samples=56308 elapsed=343.7s
+step=000webhost-step2175-lowest-loss samples=56820 elapsed=347.0s
+step=000webhost-step2175-lowest-loss samples=57332 elapsed=350.0s
+step=000webhost-step2175-lowest-loss samples=57844 elapsed=353.0s
+step=000webhost-step2175-lowest-loss samples=58356 elapsed=356.1s
+step=000webhost-step2175-lowest-loss samples=58868 elapsed=359.4s
+step=000webhost-step2175-lowest-loss samples=59380 elapsed=362.4s
+step=000webhost-step2175-lowest-loss samples=59892 elapsed=365.6s
+step=000webhost-step2175-lowest-loss samples=60404 elapsed=369.0s
+step=000webhost-step2175-lowest-loss samples=60916 elapsed=371.6s
+step=000webhost-step2175-lowest-loss samples=61428 elapsed=374.3s
+step=000webhost-step2175-lowest-loss samples=61940 elapsed=377.9s
+step=000webhost-step2175-lowest-loss samples=62452 elapsed=380.9s
+step=000webhost-step2175-lowest-loss samples=62964 elapsed=384.1s
+step=000webhost-step2175-lowest-loss samples=63476 elapsed=387.6s
+step=000webhost-step2175-lowest-loss samples=63988 elapsed=390.6s
+step=000webhost-step2175-lowest-loss samples=64500 elapsed=393.6s
+step=000webhost-step2175-lowest-loss samples=65012 elapsed=396.5s
+step=000webhost-step2175-lowest-loss samples=65524 elapsed=399.6s
+step=000webhost-step2175-lowest-loss samples=66036 elapsed=402.6s
+step=000webhost-step2175-lowest-loss samples=66548 elapsed=405.8s
+step=000webhost-step2175-lowest-loss samples=67060 elapsed=408.6s
+step=000webhost-step2175-lowest-loss samples=67572 elapsed=411.5s
+step=000webhost-step2175-lowest-loss samples=68084 elapsed=414.4s
+step=000webhost-step2175-lowest-loss samples=68596 elapsed=417.3s
+step=000webhost-step2175-lowest-loss samples=69108 elapsed=420.6s
+step=000webhost-step2175-lowest-loss samples=69619 elapsed=424.3s
+step=000webhost-step2175-lowest-loss samples=70131 elapsed=427.5s
+step=000webhost-step2175-lowest-loss samples=70643 elapsed=430.8s
+step=000webhost-step2175-lowest-loss samples=71155 elapsed=433.8s
+step=000webhost-step2175-lowest-loss samples=71667 elapsed=437.1s
+step=000webhost-step2175-lowest-loss samples=72179 elapsed=440.3s
+step=000webhost-step2175-lowest-loss samples=72691 elapsed=443.2s
+step=000webhost-step2175-lowest-loss samples=73203 elapsed=446.5s
+step=000webhost-step2175-lowest-loss samples=73715 elapsed=449.6s
+step=000webhost-step2175-lowest-loss samples=74227 elapsed=452.5s
+step=000webhost-step2175-lowest-loss samples=74739 elapsed=455.7s
+step=000webhost-step2175-lowest-loss samples=75251 elapsed=458.6s
+step=000webhost-step2175-lowest-loss samples=75763 elapsed=461.9s
+step=000webhost-step2175-lowest-loss samples=76275 elapsed=465.3s
+step=000webhost-step2175-lowest-loss samples=76787 elapsed=468.4s
+step=000webhost-step2175-lowest-loss samples=77299 elapsed=471.3s
+step=000webhost-step2175-lowest-loss samples=77811 elapsed=474.4s
+step=000webhost-step2175-lowest-loss samples=78323 elapsed=477.6s
+step=000webhost-step2175-lowest-loss samples=78834 elapsed=481.2s
+step=000webhost-step2175-lowest-loss samples=79346 elapsed=484.4s
+step=000webhost-step2175-lowest-loss samples=79858 elapsed=487.1s
+step=000webhost-step2175-lowest-loss samples=80370 elapsed=490.0s
+step=000webhost-step2175-lowest-loss samples=80882 elapsed=492.8s
+step=000webhost-step2175-lowest-loss samples=81394 elapsed=496.2s
+step=000webhost-step2175-lowest-loss samples=81906 elapsed=499.0s
+step=000webhost-step2175-lowest-loss samples=82418 elapsed=502.2s
+step=000webhost-step2175-lowest-loss samples=82930 elapsed=505.4s
+step=000webhost-step2175-lowest-loss samples=83442 elapsed=508.6s
+step=000webhost-step2175-lowest-loss samples=83954 elapsed=512.0s
+step=000webhost-step2175-lowest-loss samples=84466 elapsed=515.3s
+step=000webhost-step2175-lowest-loss samples=84978 elapsed=518.6s
+step=000webhost-step2175-lowest-loss samples=85490 elapsed=521.8s
+step=000webhost-step2175-lowest-loss samples=86002 elapsed=524.9s
+step=000webhost-step2175-lowest-loss samples=86514 elapsed=528.0s
+step=000webhost-step2175-lowest-loss samples=87026 elapsed=531.4s
+step=000webhost-step2175-lowest-loss samples=87538 elapsed=534.2s
+step=000webhost-step2175-lowest-loss samples=88050 elapsed=537.6s
+step=000webhost-step2175-lowest-loss samples=88562 elapsed=540.2s
+step=000webhost-step2175-lowest-loss samples=89073 elapsed=543.7s
+step=000webhost-step2175-lowest-loss samples=89585 elapsed=546.6s
+step=000webhost-step2175-lowest-loss samples=90097 elapsed=549.5s
+step=000webhost-step2175-lowest-loss samples=90609 elapsed=552.3s
+step=000webhost-step2175-lowest-loss samples=91121 elapsed=555.6s
+step=000webhost-step2175-lowest-loss samples=91632 elapsed=559.0s
+step=000webhost-step2175-lowest-loss samples=92144 elapsed=562.4s
+step=000webhost-step2175-lowest-loss samples=92656 elapsed=565.2s
+step=000webhost-step2175-lowest-loss samples=93168 elapsed=568.2s
+step=000webhost-step2175-lowest-loss samples=93680 elapsed=571.5s
+step=000webhost-step2175-lowest-loss samples=94192 elapsed=574.5s
+step=000webhost-step2175-lowest-loss samples=94704 elapsed=577.3s
+step=000webhost-step2175-lowest-loss samples=95216 elapsed=580.3s
+step=000webhost-step2175-lowest-loss samples=95728 elapsed=583.6s
+step=000webhost-step2175-lowest-loss samples=96240 elapsed=586.6s
+step=000webhost-step2175-lowest-loss samples=96752 elapsed=589.9s
+step=000webhost-step2175-lowest-loss samples=97264 elapsed=593.2s
+step=000webhost-step2175-lowest-loss samples=97776 elapsed=596.0s
+step=000webhost-step2175-lowest-loss samples=98288 elapsed=599.1s
+step=000webhost-step2175-lowest-loss samples=98799 elapsed=602.7s
+step=000webhost-step2175-lowest-loss samples=99311 elapsed=606.0s
+step=000webhost-step2175-lowest-loss samples=99823 elapsed=609.3s
+step=000webhost-step2175-lowest-loss samples=100335 elapsed=612.0s
+step=000webhost-step2175-lowest-loss source=rockyou scoring
+scored=10065/100000 elapsed=54.7s
+scored=20037/100000 elapsed=109.4s
+scored=30021/100000 elapsed=164.7s
+scored=40119/100000 elapsed=221.6s
+scored=50103/100000 elapsed=278.2s
+scored=60000/100000 elapsed=335.2s
+scored=70043/100000 elapsed=393.7s
+scored=80027/100000 elapsed=452.3s
+scored=90111/100000 elapsed=514.3s
+scored=100000/100000 elapsed=580.4s
+step=000webhost-step2175-lowest-loss source=rockyou {"hits_1m": 2537, "accuracy_1m": 0.02537, "hits_10m": 8204, "accuracy_10m": 0.08204, "hits_100m": 17099, "accuracy_100m": 0.17099}
+step=000webhost-step2175-lowest-loss source=000webhost scoring
+scored=10006/100000 elapsed=55.4s
+scored=20121/100000 elapsed=113.0s
+scored=30105/100000 elapsed=169.6s
+scored=40091/100000 elapsed=227.5s
+scored=50116/100000 elapsed=286.0s
+scored=60100/100000 elapsed=344.6s
+scored=70082/100000 elapsed=407.3s
+scored=80030/100000 elapsed=471.7s
+scored=90113/100000 elapsed=537.9s
+scored=100000/100000 elapsed=607.3s
+step=000webhost-step2175-lowest-loss source=000webhost {"hits_1m": 3854, "accuracy_1m": 0.03854, "hits_10m": 9576, "accuracy_10m": 0.09576, "hits_100m": 16688, "accuracy_100m": 0.16688}
+step=000webhost-step2175-lowest-loss source=taobao scoring
+scored=10000/100000 elapsed=55.0s
+scored=20025/100000 elapsed=110.5s
+scored=30009/100000 elapsed=167.1s
+scored=40102/100000 elapsed=225.0s
+scored=50086/100000 elapsed=283.0s
+scored=60106/100000 elapsed=341.6s
+scored=70090/100000 elapsed=400.1s
+scored=80061/100000 elapsed=462.0s
+scored=90070/100000 elapsed=525.4s
+scored=100000/100000 elapsed=590.3s
+step=000webhost-step2175-lowest-loss source=taobao {"hits_1m": 853, "accuracy_1m": 0.00853, "hits_10m": 2610, "accuracy_10m": 0.0261, "hits_100m": 6614, "accuracy_100m": 0.06614}
+step=000webhost-step2175-lowest-loss source=libero scoring
+scored=10052/100000 elapsed=55.2s
+scored=20028/100000 elapsed=110.2s
+scored=30045/100000 elapsed=167.1s
+scored=40029/100000 elapsed=223.7s
+scored=50013/100000 elapsed=280.3s
+scored=60061/100000 elapsed=338.5s
+scored=70030/100000 elapsed=396.5s
+scored=80014/100000 elapsed=455.0s
+scored=90125/100000 elapsed=517.8s
+scored=100000/100000 elapsed=583.5s
+step=000webhost-step2175-lowest-loss source=libero {"hits_1m": 4931, "accuracy_1m": 0.04931, "hits_10m": 11286, "accuracy_10m": 0.11286, "hits_100m": 20046, "accuracy_100m": 0.20046}
+Wrote D:\ÑîË¼Ô¶\polyguess_eval\runs\mistral_000webhost_step2175_lowestloss_guess_rates.json

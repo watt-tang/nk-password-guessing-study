@@ -1,0 +1,9 @@
+{
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "torch": "2.10.0+cu128",
+  "transformers": "4.55.4",
+  "peft": "0.17.1",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "vram_bytes": 17094475776,
+  "resume": "D:\\杨思远\\PassLLM_7B_QLoRA_16GB_20261210\\PassLLM_7B_QLoRA_16GB\\runs\\rockyou_mb8\\checkpoint-950"
+}

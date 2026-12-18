@@ -1,0 +1,10 @@
+{
+  "step": 2592,
+  "max_steps": 2931,
+  "epoch": 2.653312,
+  "loss": 2.5807,
+  "grad_norm": 0.7177412509918213,
+  "learning_rate": 1.2893439514599925e-05,
+  "gpu_allocated_GiB": 4.456015110015869,
+  "gpu_peak_GiB": 6.623046875
+}

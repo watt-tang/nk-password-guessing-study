@@ -1,0 +1,148 @@
+{
+  "method": "fixed full-logit float32 probability evaluation",
+  "fixed_train_records": 1045,
+  "fixed_train_strata": {
+    "freq1|1-6": 100,
+    "freq1|11-16": 100,
+    "freq1|17-32": 100,
+    "freq1|7-10": 100,
+    "freq2-3|1-6": 100,
+    "freq2-3|11-16": 100,
+    "freq2-3|17-32": 16,
+    "freq2-3|7-10": 100,
+    "freq4+|1-6": 100,
+    "freq4+|11-16": 100,
+    "freq4+|17-32": 29,
+    "freq4+|7-10": 100
+  },
+  "dev_records": 50000,
+  "sample_size": 100000,
+  "checkpoints": {
+    "early_800": {
+      "adapter": "D:\\杨思远\\PassLLM_7B_QLoRA_16GB_20261210\\PassLLM_7B_QLoRA_16GB\\runs\\rockyou_mb8\\best_loss\\replaced\\step-00800_loss-2.119500",
+      "train_character_nll": 2.0266540992056017,
+      "train_eos_nll": 0.7288046946704531,
+      "dev_character_nll": 2.770849322023058,
+      "dev_eos_nll": 0.8587532499594986,
+      "dev_accuracy_10m": 0.16992,
+      "dev_fold_accuracy_10m": [
+        0.1697,
+        0.16858,
+        0.17074,
+        0.1708
+      ],
+      "groups": {
+        "single_segment": {
+          "count": 22066,
+          "accuracy_10m": 0.20275537025287774,
+          "fold_accuracy_mean": 0.20277802954772048,
+          "fold_accuracy_std": 0.001084178788845478
+        },
+        "template_seen_segment_seen_combination_unseen": {
+          "count": 14264,
+          "accuracy_10m": 0.2523135165451486,
+          "fold_accuracy_mean": 0.25241867638810994,
+          "fold_accuracy_std": 0.001576488593711229
+        },
+        "template_seen_segment_unseen": {
+          "count": 12596,
+          "accuracy_10m": 0.0335026992696094,
+          "fold_accuracy_mean": 0.03348285169895205,
+          "fold_accuracy_std": 0.00047799279845952365
+        },
+        "template_unseen": {
+          "count": 1074,
+          "accuracy_10m": 0.000931098696461825,
+          "fold_accuracy_mean": 0.000931098696461825,
+          "fold_accuracy_std": 0.0
+        }
+      },
+      "sampling_speed_mean": 180.99153566975556,
+      "duplicate_rate_mean": 0.06115999999999999
+    },
+    "middle_1900": {
+      "adapter": "D:\\杨思远\\PassLLM_7B_QLoRA_16GB_20261210\\PassLLM_7B_QLoRA_16GB\\runs\\rockyou_mb8\\best_loss\\selected\\step-01900_loss-2.052500",
+      "train_character_nll": 1.979959000235228,
+      "train_eos_nll": 0.6341704084417609,
+      "dev_character_nll": 2.770165560865062,
+      "dev_eos_nll": 0.7839630499550141,
+      "dev_accuracy_10m": 0.17946,
+      "dev_fold_accuracy_10m": [
+        0.17872,
+        0.17958,
+        0.17778,
+        0.18168
+      ],
+      "groups": {
+        "single_segment": {
+          "count": 22066,
+          "accuracy_10m": 0.2082389196048219,
+          "fold_accuracy_mean": 0.20843152361098521,
+          "fold_accuracy_std": 0.0016470777335991272
+        },
+        "template_seen_segment_seen_combination_unseen": {
+          "count": 14264,
+          "accuracy_10m": 0.2767106001121705,
+          "fold_accuracy_mean": 0.2764126472237801,
+          "fold_accuracy_std": 0.00275199883749367
+        },
+        "template_seen_segment_unseen": {
+          "count": 12596,
+          "accuracy_10m": 0.03413782153064465,
+          "fold_accuracy_mean": 0.03405843124801524,
+          "fold_accuracy_std": 0.0006578703765563725
+        },
+        "template_unseen": {
+          "count": 1074,
+          "accuracy_10m": 0.000931098696461825,
+          "fold_accuracy_mean": 0.000931098696461825,
+          "fold_accuracy_std": 0.0
+        }
+      },
+      "sampling_speed_mean": 188.33343445623953,
+      "duplicate_rate_mean": 0.08582000000000001
+    },
+    "final": {
+      "adapter": "D:\\杨思远\\PassLLM_7B_QLoRA_16GB_20261210\\PassLLM_7B_QLoRA_16GB\\runs\\rockyou_mb8\\final",
+      "train_character_nll": 1.957801078286476,
+      "train_eos_nll": 0.6378540751038556,
+      "dev_character_nll": 2.7587468884987083,
+      "dev_eos_nll": 0.8013967392569594,
+      "dev_accuracy_10m": 0.18408,
+      "dev_fold_accuracy_10m": [
+        0.18334,
+        0.1864,
+        0.18332,
+        0.18364
+      ],
+      "groups": {
+        "single_segment": {
+          "count": 22066,
+          "accuracy_10m": 0.21290673434242727,
+          "fold_accuracy_mean": 0.21311066799601197,
+          "fold_accuracy_std": 0.0016487913575066009
+        },
+        "template_seen_segment_seen_combination_unseen": {
+          "count": 14264,
+          "accuracy_10m": 0.2848429613011778,
+          "fold_accuracy_mean": 0.2849656477846326,
+          "fold_accuracy_std": 0.002319086498460883
+        },
+        "template_seen_segment_unseen": {
+          "count": 12596,
+          "accuracy_10m": 0.03509050492219752,
+          "fold_accuracy_mean": 0.034971419498253414,
+          "fold_accuracy_std": 0.0004125240094241548
+        },
+        "template_unseen": {
+          "count": 1074,
+          "accuracy_10m": 0.000931098696461825,
+          "fold_accuracy_mean": 0.000931098696461825,
+          "fold_accuracy_std": 0.0
+        }
+      },
+      "sampling_speed_mean": 187.18290818662936,
+      "duplicate_rate_mean": 0.08431
+    }
+  }
+}

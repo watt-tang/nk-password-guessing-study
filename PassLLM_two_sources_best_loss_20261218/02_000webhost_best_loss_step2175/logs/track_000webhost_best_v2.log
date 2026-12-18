@@ -1,0 +1,68 @@
+Tracking D:\杨思远\PassLLM_7B_QLoRA_16GB_20261210\PassLLM_7B_QLoRA_16GB\runs\000webhost; keeping 3 lowest-loss checkpoints
+KEEP step=25 loss=4.571000 archive=step-00025_loss-4.571000
+KEEP step=50 loss=3.214200 archive=step-00050_loss-3.214200
+KEEP step=75 loss=2.948000 archive=step-00075_loss-2.948000
+KEEP step=100 loss=2.826000 archive=step-00100_loss-2.826000
+REPLACE step=25 loss=4.571000
+KEEP step=125 loss=2.868000 archive=step-00125_loss-2.868000
+REPLACE step=50 loss=3.214200
+KEEP step=150 loss=2.836700 archive=step-00150_loss-2.836700
+REPLACE step=75 loss=2.948000
+KEEP step=175 loss=2.816000 archive=step-00175_loss-2.816000
+REPLACE step=125 loss=2.868000
+KEEP step=200 loss=2.767500 archive=step-00200_loss-2.767500
+REPLACE step=150 loss=2.836700
+KEEP step=225 loss=2.759900 archive=step-00225_loss-2.759900
+REPLACE step=100 loss=2.826000
+KEEP step=250 loss=2.743400 archive=step-00250_loss-2.743400
+REPLACE step=175 loss=2.816000
+KEEP step=275 loss=2.699400 archive=step-00275_loss-2.699400
+REPLACE step=200 loss=2.767500
+KEEP step=300 loss=2.740400 archive=step-00300_loss-2.740400
+REPLACE step=225 loss=2.759900
+KEEP step=325 loss=2.719300 archive=step-00325_loss-2.719300
+REPLACE step=250 loss=2.743400
+KEEP step=350 loss=2.706100 archive=step-00350_loss-2.706100
+REPLACE step=300 loss=2.740400
+KEEP step=375 loss=2.707400 archive=step-00375_loss-2.707400
+REPLACE step=325 loss=2.719300
+KEEP step=400 loss=2.660200 archive=step-00400_loss-2.660200
+REPLACE step=375 loss=2.707400
+KEEP step=425 loss=2.671500 archive=step-00425_loss-2.671500
+REPLACE step=350 loss=2.706100
+KEEP step=525 loss=2.647900 archive=step-00525_loss-2.647900
+REPLACE step=275 loss=2.699400
+KEEP step=575 loss=2.659800 archive=step-00575_loss-2.659800
+REPLACE step=425 loss=2.671500
+KEEP step=600 loss=2.626200 archive=step-00600_loss-2.626200
+REPLACE step=400 loss=2.660200
+KEEP step=675 loss=2.647700 archive=step-00675_loss-2.647700
+REPLACE step=575 loss=2.659800
+KEEP step=700 loss=2.618000 archive=step-00700_loss-2.618000
+REPLACE step=525 loss=2.647900
+KEEP step=800 loss=2.644900 archive=step-00800_loss-2.644900
+REPLACE step=675 loss=2.647700
+KEEP step=850 loss=2.629900 archive=step-00850_loss-2.629900
+REPLACE step=800 loss=2.644900
+KEEP step=1025 loss=2.614200 archive=step-01025_loss-2.614200
+REPLACE step=850 loss=2.629900
+KEEP step=1200 loss=2.615100 archive=step-01200_loss-2.615100
+REPLACE step=600 loss=2.626200
+KEEP step=1325 loss=2.590400 archive=step-01325_loss-2.590400
+REPLACE step=700 loss=2.618000
+KEEP step=1400 loss=2.606400 archive=step-01400_loss-2.606400
+REPLACE step=1200 loss=2.615100
+KEEP step=1550 loss=2.588200 archive=step-01550_loss-2.588200
+REPLACE step=1025 loss=2.614200
+KEEP step=1575 loss=2.580300 archive=step-01575_loss-2.580300
+REPLACE step=1400 loss=2.606400
+KEEP step=1800 loss=2.574100 archive=step-01800_loss-2.574100
+REPLACE step=1325 loss=2.590400
+KEEP step=2000 loss=2.578600 archive=step-02000_loss-2.578600
+REPLACE step=1550 loss=2.588200
+KEEP step=2050 loss=2.575200 archive=step-02050_loss-2.575200
+REPLACE step=1575 loss=2.580300
+KEEP step=2175 loss=2.540200 archive=step-02175_loss-2.540200
+REPLACE step=2000 loss=2.578600
+KEEP step=2550 loss=2.567700 archive=step-02550_loss-2.567700
+REPLACE step=2050 loss=2.575200
