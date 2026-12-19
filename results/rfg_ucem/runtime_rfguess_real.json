@@ -1,0 +1,25 @@
+{
+  "method": "real_enumeration",
+  "budgets": [
+    1000000,
+    10000000,
+    100000000
+  ],
+  "sources": {
+    "rockyou": {
+      "path": "results\\rfg_ucem\\rockyou\\rfguess_sequence.txt",
+      "lines_read": 10000,
+      "actual_checks": 10000,
+      "elapsed_seconds": 0.02149959999951534,
+      "truncated": true
+    },
+    "000webhost": {
+      "path": "results\\rfg_ucem\\000webhost\\rfguess_sequence.txt",
+      "lines_read": 10000,
+      "actual_checks": 10000,
+      "elapsed_seconds": 0.01928340000085882,
+      "truncated": true
+    }
+  },
+  "output_note": "Directly enumerated generated unique physical sequence; no Monte-Carlo estimate."
+}

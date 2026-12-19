@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "source": "000webhost",
+  "output_path": "D:\\dasanshangbaogao\\rengongzhinenganquan\\results\\rfg_ucem\\000webhost\\rfguess_sequence.txt",
+  "checkpoint_path": "D:\\dasanshangbaogao\\rengongzhinenganquan\\results\\rfg_ucem\\000webhost\\rfguess_sequence.checkpoint.pkl",
+  "model_path": "D:\\dasanshangbaogao\\rengongzhinenganquan\\rfguess_000webhost.joblib",
+  "model_sha256": "8864a7505cbff461cc4cc3b897914ce2b03608f091a30e74190a9e2326dcf17a",
+  "budget": 10000,
+  "actual_output_count": 10000,
+  "checked_candidates": 10000,
+  "duplicate_skips": 0,
+  "invalid_skips": 0,
+  "duplicate_rate_pct": 0.0,
+  "elapsed_seconds": 413.5912018000017,
+  "peak_memory_mb": 11529.63671875,
+  "random_seed": 20261106,
+  "truncated": false,
+  "validation": {
+    "path": "D:\\dasanshangbaogao\\rengongzhinenganquan\\results\\rfg_ucem\\000webhost\\rfguess_sequence.txt",
+    "rows": 10000,
+    "sha256": "f2b74078505605aae0b7bb9ad0022e64616179277bed43eef4d8b84b99710cf5",
+    "unique_hashes": 10000
+  },
+  "parallelism": "single exact priority-queue coordinator; frozen RF predict_proba uses classifier.n_jobs=processes",
+  "note": "real physical RFGuess sequence; no Monte-Carlo substitution"
+}

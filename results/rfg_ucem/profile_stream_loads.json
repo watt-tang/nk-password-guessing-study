@@ -1,0 +1,29 @@
+{
+  "note": "isolated supplementary timing; not part of before/after wall clock",
+  "sources": {
+    "rockyou": {
+      "Open-Vocab Markov-PCFG": {
+        "seconds": 4.125379400000384,
+        "records": 1000000,
+        "missing": {}
+      },
+      "LearnedAffix": {
+        "seconds": 6.3411903999999595,
+        "records": 1000000,
+        "missing": {}
+      }
+    },
+    "000webhost": {
+      "Open-Vocab Markov-PCFG": {
+        "seconds": 6.238947800000005,
+        "records": 1000000,
+        "missing": {}
+      },
+      "LearnedAffix": {
+        "seconds": 6.801443899999867,
+        "records": 1000000,
+        "missing": {}
+      }
+    }
+  }
+}

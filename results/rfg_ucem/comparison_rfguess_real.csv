@@ -1,0 +1,10 @@
+﻿method,model,metric,budget,success_rate_pct
+real_enumeration,RFGuess,eight_scenario_mean,1000000,0.08612500000000001
+real_enumeration,RFGuess,same_site_mean,1000000,0.014
+real_enumeration,RFGuess,cross_site_mean,1000000,0.11016666666666668
+real_enumeration,RFGuess,eight_scenario_mean,10000000,0.08612500000000001
+real_enumeration,RFGuess,same_site_mean,10000000,0.014
+real_enumeration,RFGuess,cross_site_mean,10000000,0.11016666666666668
+real_enumeration,RFGuess,eight_scenario_mean,100000000,0.08612500000000001
+real_enumeration,RFGuess,same_site_mean,100000000,0.014
+real_enumeration,RFGuess,cross_site_mean,100000000,0.11016666666666668
