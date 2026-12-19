@@ -53,3 +53,67 @@ $python = Join-Path $venv 'Scripts\python.exe'
 ```
 
 改进版结果单独写入 `results/markov_pcfg/open_vocab_benchmark.json`、CSV 和 `reports/member_C/open_vocab_benchmark.md`，不会覆盖原始 `real_benchmark`。报告同时列出 24 个逐场景/逐预算指标相对课件最高基线的提升幅度，以及八场景平均值的 +20% 验收结果。
+
+## 第二阶段：RFG-UCEM
+
+`src/models/rfg_ucem/` 实现 RFG-UCEM（RFGuess-Dominant Unified Calibrated Expert Merge）。新增代码只负责候选流适配、排名分桶经验命中密度校准、RFGuess 主导融合、严格去重归并和报告生成；专家权重与既有生成器保持冻结。固定候选池且只按首次排名校准时不搜索温度，`q_m` 仅是经验命中密度排序分数。
+
+配置见 `configs/rfg_ucem/config.json`。默认通过 `git:origin/zhanglutong:src/models/rfguess` 读取既有 RFGuess 实现；两个 joblib 权重、四份测试数据及 Open-Vocab／LearnedAffix 候选流须自行放在配置指定的本地位置，均不纳入 Git。依赖见 `configs/rfg_ucem/requirements.txt`。
+
+```powershell
+$env:PYTHONPATH = 'src'
+py -3.12 -m unittest tests/test_rfg_ucem.py -v
+py -3.12 scripts/run_rfg_ucem.py --config configs/rfg_ucem/config.json
+# 可选：按同一配置额外生成 ablations.csv
+py -3.12 scripts/run_rfg_ucem.py --config configs/rfg_ucem/config.json --ablations
+```
+
+正式结果写入 `results/rfg_ucem/`：`metrics.csv`、`comparison.csv`、`overlap.csv`、`feature_profile.csv`、`runtime.json`、`analysis.md`。模型权重、原始口令和完整候选字典均不提交；`--smoke-budget` 只用于管线验证，不能作为最终 1M/10M/100M 成绩。
+
+先做资产盘点，不加载 RFGuess 权重：
+
+```powershell
+py -3.12 scripts/check_rfg_ucem_config.py --config configs/rfg_ucem/config.json
+```
+
+开发期 MC 融合估计（无需 10M 物理序列）：
+
+```powershell
+py -3.12 scripts/evaluate_rfg_ucem_mc_fusion.py --output-dir results/rfg_ucem --sample-size 10000 --seeds 20261106 20261107 20261108 --proxy-limit 100 --test-limit 1000
+```
+
+MC 输出为 `metrics_mc.csv`、`comparison_mc.csv`、`overlap_mc.csv`、`runtime_mc.json`、`analysis_mc.md`，均标记 `method=MC_estimate`。MC 不能替代最终真实去重物理序列的直接枚举。
+
+**重要：** `origin/zhanglutong` 的 `sample_batch` 返回候选与原始 logP 数组不对齐，且原始 logP 未计 END；`src/models/rfg_ucem/rfguess_proposal.py` 在不改冻结模型与采样分布的前提下按候选重新批量计算 proposal logQ，并处理 32 字符强制结束。旧版 `results/rfg_ucem/metrics_mc.csv` 等在修正前生成的文件不可作为有效结论。修正后的单 seed／10k／每测试集前 1000 条仅为 smoke；详见 `results/rfg_ucem/analysis_rfguess_proposal_fix.md`。全空间逆权重 ESS 仍可能接近 1；另报告逐测试阈值的排名贡献 ESS，不将其当成置信区间。
+
+RFG-UCEM 的 `ExpertLookup` 对所有专家保留统一查询接口。Open-Vocab Markov-PCFG 与 LearnedAffix 使用已加载候选流的 rank/score；PassLLM、Improved Markov、PCFG-Weir/Struct10/BPE、OMEN4 当前由 `missing_lookup` 适配器显式返回 `available=false,status=missing_expert`，不会把“候选流前缀未出现”或“缺少入口”伪装成零分。`query_all()` 与 `availability_report()` 可用于审计每个专家状态。
+
+## RFGuess 真实物理序列
+
+真实序列生成器位于 `scripts/generate_rfguess_sequences.py`，只调用 `origin/zhanglutong` 的冻结 RFGuess 特征与概率接口，新增部分是可恢复的优先队列遍历、去重、断点和校验。配置见 `configs/rfguess_sequence/config.json`。
+
+```powershell
+$env:PYTHONPATH = 'src'
+# 两个来源各生成 10k smoke；不会把 smoke 当作正式成绩
+py -3.12 scripts/generate_rfguess_sequences.py --source all --max-guesses 10000 --batch-size 16 --processes 4
+
+# 正式物理序列（耗时较长，可用 checkpoint 续跑）
+py -3.12 scripts/generate_rfguess_sequences.py --source all --max-guesses 100000000 --batch-size 16 --processes 4 --force
+
+# 生成完成后直接枚举四个测试集
+py -3.12 scripts/evaluate_rfguess_real.py
+```
+
+输出为 `results/rfg_ucem/{rockyou,000webhost}/rfguess_sequence.txt` 及对应 metadata。真实评测表使用 `method=real_enumeration`；不足 1M/10M/100M 时标记 `truncated_sequence`，不会补行，也不会用 Monte-Carlo 替代。
+
+RFGuess 历史 MC 报告中 10M 八场景平均 15.148% 使用了修正前采样 logP；它仅作为历史引用，不能直接与修正后 MC 估计做同口径显著性比较。`scripts/evaluate_rfg_ucem_mc_directional.py` 现为融合 MC 入口；不再依赖先生成完整物理序列。
+
+```powershell
+$env:PYTHONPATH = 'src'
+py -3.12 scripts/evaluate_rfg_ucem_mc_directional.py `
+  --sample-size 10000 `
+  --seeds 20261106 `
+  --proxy-limit 100 --test-limit 1000
+```
+
+输出标记为 `method=MC_estimate`；最终提交仍以真实物理序列直接枚举为准。不要把单 seed／测试子集 smoke 当正式成绩。

@@ -1,0 +1,6 @@
+# RFG-UCEM itself uses the standard library; RFGuess adapter needs the
+# dependencies already used by the frozen RFGuess implementation.
+joblib
+numpy
+scikit-learn
+psutil

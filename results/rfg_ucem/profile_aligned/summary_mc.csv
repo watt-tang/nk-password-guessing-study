@@ -1,0 +1,4 @@
+﻿method,configuration,budget,eight_scenario_mean_pct,seed,sample_size,test_limit
+MC_estimate,RFGuess+Open-Vocab+LearnedAffix,1000000,5.987500000000001,20261106,10000,1000
+MC_estimate,RFGuess+Open-Vocab+LearnedAffix,10000000,16.9,20261106,10000,1000
+MC_estimate,RFGuess+Open-Vocab+LearnedAffix,100000000,30.5375,20261106,10000,1000

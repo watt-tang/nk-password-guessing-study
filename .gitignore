@@ -14,3 +14,13 @@ __pycache__/
 *.bz2
 *.gz
 *.part
+/rfguess_*.joblib
+*.joblib
+/experiments/fusion_equal4/artifacts/
+/results/rfg_ucem/**/rfg_ucem_sequence.txt
+/results/rfg_ucem/**/rfg_ucem_*_sequence.txt
+/results/rfg_ucem/**/rfguess_sequence.txt
+/results/rfg_ucem/**/*.checkpoint.pkl
+/results/rfg_ucem/**/.*.tmp
+*.checkpoint.pkl.*.tmp
+/configs/rfg_ucem/*_local.json

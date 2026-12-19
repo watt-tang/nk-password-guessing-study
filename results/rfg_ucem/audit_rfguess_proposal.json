@@ -1,0 +1,29 @@
+{
+  "method": "MC_proposal_audit",
+  "n_per_source": 1000,
+  "seed": 20261106,
+  "sources": {
+    "rockyou": {
+      "load_seconds": 29.050409100000252,
+      "sample_seconds": 1.1478563000000577,
+      "rescore_seconds": 0.3192381999997451,
+      "raw_vs_character_path_mismatch_count": 1000,
+      "raw_vs_full_q_mismatch_count": 1000,
+      "forced_max_length_count": 0,
+      "empty_count": 2,
+      "raw_inverse_q_ess": 1.0000082328290723,
+      "aligned_inverse_q_ess": 1.0000001981787294
+    },
+    "000webhost": {
+      "load_seconds": 44.78036040000006,
+      "sample_seconds": 2.712242399999923,
+      "rescore_seconds": 0.8380647999993016,
+      "raw_vs_character_path_mismatch_count": 992,
+      "raw_vs_full_q_mismatch_count": 1000,
+      "forced_max_length_count": 8,
+      "empty_count": 2,
+      "raw_inverse_q_ess": 1.0589042417139904,
+      "aligned_inverse_q_ess": 1.128973318316497
+    }
+  }
+}

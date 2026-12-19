@@ -1,0 +1,30 @@
+{
+  "method": "RFGuess-real-physical-sequence",
+  "defaults": {
+    "code_dir": "git:origin/zhanglutong:src/models/rfguess",
+    "branch": 8,
+    "max_len": 32,
+    "delta": 0.001,
+    "batch_size": 16,
+    "processes": 4,
+    "max_guesses": 100000000,
+    "flush_every": 10000,
+    "checkpoint_interval_seconds": 60,
+    "log_interval_seconds": 30,
+    "seed": 20261106
+  },
+  "sources": {
+    "rockyou": {
+      "model_path": "D:/dasanshangbaogao/rengongzhinenganquan/rfguess_rockyou.joblib",
+      "output_path": "results/rfg_ucem/rockyou/rfguess_sequence.txt",
+      "checkpoint_path": "results/rfg_ucem/rockyou/rfguess_sequence.checkpoint.pkl",
+      "metadata_path": "results/rfg_ucem/rockyou/rfguess_sequence.metadata.json"
+    },
+    "000webhost": {
+      "model_path": "D:/dasanshangbaogao/rengongzhinenganquan/rfguess_000webhost.joblib",
+      "output_path": "results/rfg_ucem/000webhost/rfguess_sequence.txt",
+      "checkpoint_path": "results/rfg_ucem/000webhost/rfguess_sequence.checkpoint.pkl",
+      "metadata_path": "results/rfg_ucem/000webhost/rfguess_sequence.metadata.json"
+    }
+  }
+}

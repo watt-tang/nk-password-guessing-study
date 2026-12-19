@@ -1,0 +1,70 @@
+{
+  "method": "RFG-UCEM",
+  "budget": 100000000,
+  "merge_mode": "full_pool",
+  "deduplicate": true,
+  "data_dir": "data/processed",
+  "output_dir": "results/rfg_ucem",
+  "historical_rfguess_metrics": "git:origin/zhanglutong:reports/member_E/metrics.csv",
+  "mc": {
+    "rf_proposal_weight": 0.7,
+    "rf_predict_n_jobs": 4,
+    "rf_logp_candidate_chunk": 2048,
+    "rf_proposal_density": "aligned_rescore_with_forced_max_len",
+    "candidate_limit": 1000000,
+    "missing_policy": "explicit_rf_only_fallback",
+    "note": "MC estimate only; candidate-flow experts do not provide arbitrary-password scores."
+  },
+  "evaluator": {
+    "kind": "existing_processed_dataset_evaluator",
+    "implementation": "src/models/rfg_ucem/evaluation.py",
+    "test_sets": {
+      "rockyou": "data/processed/test/rockyou_test.txt",
+      "000webhost": "data/processed/test/000webhost_test.txt",
+      "taobao": "data/processed/test/taobao_test.txt",
+      "libero": "data/processed/test/libero_test.txt"
+    },
+    "note": "The public evaluator contract is not modified; MC is a development-only estimator over materialized sequences."
+  },
+  "calibration": {
+    "bins": 32,
+    "min_bucket_size": 25,
+    "note": "q_m is empirical hit-density ranking score; sparse buckets use a Zipf-Mandelbrot fallback and are not equivalent to empirical buckets."
+  },
+  "fusion": {
+    "w_rf": 0.8,
+    "lambda": 0.1,
+    "beta": 0.7,
+    "ema_alpha": 0.05
+  },
+  "sources": {
+    "rockyou": {
+      "proxy_validation": "data/processed/train/rockyou_train.txt",
+      "proxy_limit": 100000,
+      "grid_search": true,
+      "experts": [
+        {"name": "RFGuess", "kind": "rfguess", "model_path": "D:/dasanshangbaogao/rengongzhinenganquan/rfguess_rockyou.joblib", "code_dir": "git:origin/zhanglutong:src/models/rfguess", "branch": 8, "max_len": 32},
+        {"name": "PassLLM", "kind": "file", "enabled": false, "adapter": "missing_lookup", "path": null, "checkpoint_ref": "origin/passllm-two-sources-best-loss-20261218", "missing_reason": "checkpoint exists on branch, but no candidate stream or forward-scoring command is bound"},
+        {"name": "Open-Vocab Markov-PCFG", "kind": "file", "enabled": true, "path": "experiments/fusion_equal4/artifacts/open_a85_rockyou_100m.txt", "format": "lines", "missing_reason": "local FusionEqual4 open-vocab artifact; validate provenance before final submission"},
+        {"name": "Improved Markov", "kind": "file", "enabled": false, "adapter": "missing_lookup", "path": null, "missing_reason": "no source-specific candidate stream is present in the working tree"},
+        {"name": "PCFG-Weir-Struct10-BPE", "kind": "file", "enabled": false, "adapter": "missing_lookup", "path": null, "branch_ref": "origin/丁子昂", "missing_reason": "branch contains model/result code but no bound source-specific candidate stream"},
+        {"name": "OMEN4", "kind": "file", "enabled": false, "adapter": "missing_lookup", "path": null, "missing_reason": "available local OMEN-style artifact is a reimplementation, not byte-level OMEN4"},
+        {"name": "LearnedAffix", "kind": "file", "enabled": true, "path": "experiments/fusion_equal4/artifacts/affix/rockyou_30m.txt", "format": "lines", "missing_reason": "local FusionEqual4 LearnedAffix artifact; validate provenance before final submission"}
+      ]
+    },
+    "000webhost": {
+      "proxy_validation": "data/processed/train/000webhost_train.txt",
+      "proxy_limit": 100000,
+      "grid_search": true,
+      "experts": [
+        {"name": "RFGuess", "kind": "rfguess", "model_path": "D:/dasanshangbaogao/rengongzhinenganquan/rfguess_000webhost.joblib", "code_dir": "git:origin/zhanglutong:src/models/rfguess", "branch": 8, "max_len": 32},
+        {"name": "PassLLM", "kind": "file", "enabled": false, "adapter": "missing_lookup", "path": null, "checkpoint_ref": "origin/passllm-two-sources-best-loss-20261218", "missing_reason": "checkpoint exists on branch, but no candidate stream or forward-scoring command is bound"},
+        {"name": "Open-Vocab Markov-PCFG", "kind": "file", "enabled": true, "path": "experiments/fusion_equal4/artifacts/open_a85_000webhost_100m.txt", "format": "lines", "missing_reason": "local FusionEqual4 open-vocab artifact; validate provenance before final submission"},
+        {"name": "Improved Markov", "kind": "file", "enabled": false, "adapter": "missing_lookup", "path": null, "missing_reason": "no source-specific candidate stream is present in the working tree"},
+        {"name": "PCFG-Weir-Struct10-BPE", "kind": "file", "enabled": false, "adapter": "missing_lookup", "path": null, "branch_ref": "origin/丁子昂", "missing_reason": "branch contains model/result code but no bound source-specific candidate stream"},
+        {"name": "OMEN4", "kind": "file", "enabled": false, "adapter": "missing_lookup", "path": null, "missing_reason": "available local OMEN-style artifact is a reimplementation, not byte-level OMEN4"},
+        {"name": "LearnedAffix", "kind": "file", "enabled": true, "path": "experiments/fusion_equal4/artifacts/affix/000webhost_30m.txt", "format": "lines", "missing_reason": "local FusionEqual4 LearnedAffix artifact; validate provenance before final submission"}
+      ]
+    }
+  }
+}

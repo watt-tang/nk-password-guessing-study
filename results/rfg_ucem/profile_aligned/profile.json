@@ -1,0 +1,172 @@
+{
+  "method": "MC_estimate",
+  "configuration": "RFGuess+Open-Vocab+LearnedAffix",
+  "optimized": true,
+  "seed": 20261106,
+  "sample_size": 10000,
+  "test_limit": 1000,
+  "proxy_limit": 100,
+  "sources": {
+    "rockyou": {
+      "stages_seconds": {
+        "candidate_stream_load": 7.746593599999869,
+        "rf_model_load": 27.60449670000071,
+        "file_read": 0.1939155000000028,
+        "rf_proposal_sample": 6.214659100000063,
+        "calibration": 0.4873678000003565,
+        "test_rf_logp_and_rank": 1.2144586000003983,
+        "rf_proposal_score_weight": 0.18049900000005437,
+        "Open-Vocab Markov-PCFG_proposal_score_weight": 2.9427920999996786,
+        "LearnedAffix_proposal_score_weight": 3.1843058999993445,
+        "reweight_precompute": 0.0070224000000962405,
+        "test_fusion_and_reweight": 0.055237999999008025
+      },
+      "substage_seconds": {
+        "rf_logp_batch": 6.790823599999385,
+        "Open-Vocab Markov-PCFG_lookup": 0.17388729994672758,
+        "LearnedAffix_lookup": 0.17050979989926418,
+        "missing_adapter": 0.0
+      },
+      "ess_by_proposal": {
+        "RFGuess": 1.0000447333047642,
+        "Open-Vocab Markov-PCFG": 7640.018288097925,
+        "LearnedAffix": 7869.192248161756
+      },
+      "repeat_rate_pct_by_proposal": {
+        "RFGuess": 4.700000000000005,
+        "Open-Vocab Markov-PCFG": 0.49000000000000155,
+        "LearnedAffix": 0.42999999999999705
+      },
+      "rf_fallback_pct": 78.21,
+      "test_rank_contribution_ess": {
+        "rockyou": {
+          "median": 937.5319031039313,
+          "p10": 431.6611908203341,
+          "zero_contribution_queries": 0
+        },
+        "000webhost": {
+          "median": 570.5940435094825,
+          "p10": 431.6611908203341,
+          "zero_contribution_queries": 0
+        },
+        "taobao": {
+          "median": 646.7171757246027,
+          "p10": 431.6611908203341,
+          "zero_contribution_queries": 0
+        },
+        "libero": {
+          "median": 884.4704300568,
+          "p10": 431.6611908203341,
+          "zero_contribution_queries": 0
+        }
+      },
+      "missing_experts": {
+        "PassLLM": "checkpoint exists on branch, but no candidate stream or forward-scoring command is bound",
+        "Improved Markov": "no source-specific candidate stream is present in the working tree",
+        "PCFG-Weir-Struct10-BPE": "branch contains model/result code but no bound source-specific candidate stream",
+        "OMEN4": "available local OMEN-style artifact is a reimplementation, not byte-level OMEN4"
+      },
+      "available_experts": [
+        "Open-Vocab Markov-PCFG",
+        "LearnedAffix"
+      ],
+      "test_query_partial_pct": 98.475
+    },
+    "000webhost": {
+      "stages_seconds": {
+        "candidate_stream_load": 7.420392299999548,
+        "rf_model_load": 55.370199999999386,
+        "file_read": 0.6648904000003313,
+        "rf_proposal_sample": 13.640684599999986,
+        "calibration": 1.5851528000002872,
+        "test_rf_logp_and_rank": 2.108344899998883,
+        "rf_proposal_score_weight": 0.38702509999984613,
+        "Open-Vocab Markov-PCFG_proposal_score_weight": 4.08070940000016,
+        "LearnedAffix_proposal_score_weight": 4.757316899999751,
+        "reweight_precompute": 0.0068632000002253335,
+        "test_fusion_and_reweight": 0.09866200000033132
+      },
+      "substage_seconds": {
+        "rf_logp_batch": 10.236394100000325,
+        "Open-Vocab Markov-PCFG_lookup": 0.32230590004201076,
+        "LearnedAffix_lookup": 0.33512689992221567,
+        "missing_adapter": 0.0
+      },
+      "ess_by_proposal": {
+        "RFGuess": 1.0011365864446862,
+        "Open-Vocab Markov-PCFG": 8288.035485943792,
+        "LearnedAffix": 8588.361026443292
+      },
+      "repeat_rate_pct_by_proposal": {
+        "RFGuess": 0.5499999999999949,
+        "Open-Vocab Markov-PCFG": 0.49000000000000155,
+        "LearnedAffix": 0.42999999999999705
+      },
+      "rf_fallback_pct": 97.77,
+      "test_rank_contribution_ess": {
+        "rockyou": {
+          "median": 432.05146310627214,
+          "p10": 301.58575242321837,
+          "zero_contribution_queries": 0
+        },
+        "000webhost": {
+          "median": 474.07831103329306,
+          "p10": 301.58575242321837,
+          "zero_contribution_queries": 0
+        },
+        "taobao": {
+          "median": 500.39255762943253,
+          "p10": 310.5415485631007,
+          "zero_contribution_queries": 0
+        },
+        "libero": {
+          "median": 474.07831103329306,
+          "p10": 301.58575242321837,
+          "zero_contribution_queries": 0
+        }
+      },
+      "missing_experts": {
+        "PassLLM": "checkpoint exists on branch, but no candidate stream or forward-scoring command is bound",
+        "Improved Markov": "no source-specific candidate stream is present in the working tree",
+        "PCFG-Weir-Struct10-BPE": "branch contains model/result code but no bound source-specific candidate stream",
+        "OMEN4": "available local OMEN-style artifact is a reimplementation, not byte-level OMEN4"
+      },
+      "available_experts": [
+        "Open-Vocab Markov-PCFG",
+        "LearnedAffix"
+      ],
+      "test_query_partial_pct": 98.8
+    }
+  },
+  "summary": [
+    {
+      "method": "MC_estimate",
+      "configuration": "RFGuess+Open-Vocab+LearnedAffix",
+      "budget": 1000000,
+      "eight_scenario_mean_pct": 5.987500000000001,
+      "seed": 20261106,
+      "sample_size": 10000,
+      "test_limit": 1000
+    },
+    {
+      "method": "MC_estimate",
+      "configuration": "RFGuess+Open-Vocab+LearnedAffix",
+      "budget": 10000000,
+      "eight_scenario_mean_pct": 16.9,
+      "seed": 20261106,
+      "sample_size": 10000,
+      "test_limit": 1000
+    },
+    {
+      "method": "MC_estimate",
+      "configuration": "RFGuess+Open-Vocab+LearnedAffix",
+      "budget": 100000000,
+      "eight_scenario_mean_pct": 30.5375,
+      "seed": 20261106,
+      "sample_size": 10000,
+      "test_limit": 1000
+    }
+  ],
+  "file_write_seconds": 0.037390599999525875,
+  "total_seconds": 140.13243109999985
+}
