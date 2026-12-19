@@ -79,10 +79,12 @@ py -3.12 scripts/check_rfg_ucem_config.py --config configs/rfg_ucem/config.json
 开发期 MC 融合估计（无需 10M 物理序列）：
 
 ```powershell
-py -3.12 scripts/evaluate_rfg_ucem_mc_fusion.py --output-dir results/rfg_ucem --sample-size 10000 --seeds 20261106 20261107 20261108 --proxy-limit 100 --test-limit 1000
+py -3.12 scripts/evaluate_rfg_ucem_mc_fusion.py --output-dir results/rfg_ucem --sample-size 10000 --seeds 20261106 20261107 20261108 --proxy-limit 100 --test-limit 1000 --progress-interval 30
 ```
 
 MC 输出为 `metrics_mc.csv`、`comparison_mc.csv`、`overlap_mc.csv`、`runtime_mc.json`、`analysis_mc.md`，均标记 `method=MC_estimate`。MC 不能替代最终真实去重物理序列的直接枚举。
+
+MC 运行时会在终端 stderr 打印来源／seed、阶段开始与完成、耗时，并每 30 秒对仍在执行的阶段打印心跳；可用 `--progress-interval 10` 调整，或用 `--no-progress` 关闭。RFGuess `sample_batch` 是一次性接口，阶段内只显示**已耗时**，不伪报候选条数或百分比。物理序列生成器已有输出条数、检查数、速度和 ETA 日志。
 
 **重要：** `origin/zhanglutong` 的 `sample_batch` 返回候选与原始 logP 数组不对齐，且原始 logP 未计 END；`src/models/rfg_ucem/rfguess_proposal.py` 在不改冻结模型与采样分布的前提下按候选重新批量计算 proposal logQ，并处理 32 字符强制结束。旧版 `results/rfg_ucem/metrics_mc.csv` 等在修正前生成的文件不可作为有效结论。修正后的单 seed／10k／每测试集前 1000 条仅为 smoke；详见 `results/rfg_ucem/analysis_rfguess_proposal_fix.md`。全空间逆权重 ESS 仍可能接近 1；另报告逐测试阈值的排名贡献 ESS，不将其当成置信区间。
 

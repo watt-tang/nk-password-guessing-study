@@ -12,6 +12,7 @@ import numpy as np
 from .adapters import load_rfguess_backend
 from .calibration import calibrate_rank_density
 from .lookup import ExpertLookup, load_candidate_streams
+from .progress import NullProgressReporter, ProgressReporter
 from .rfguess_proposal import RFGuessProposalModule
 from .types import Candidate, ExpertStream, FusionParameters, stream_from_records
 
@@ -195,28 +196,37 @@ def _estimate_test_rates(test_candidates, test_rf_ranks, lookup, calibrations, e
     return rates, estimated_ranks, query_modes
 
 
-def run_source_seed(source: str, config: dict, source_cfg: dict, data_dir: Path, seed: int, sample_size: int, expert_names: list[str], streams: dict, missing: dict, proxy_limit: int, test_limit: int | None, backend=None) -> tuple[list[dict], dict]:
+def run_source_seed(source: str, config: dict, source_cfg: dict, data_dir: Path, seed: int, sample_size: int, expert_names: list[str], streams: dict, missing: dict, proxy_limit: int, test_limit: int | None, backend=None, progress=None) -> tuple[list[dict], dict]:
     started = time.perf_counter()
+    progress = progress or NullProgressReporter()
+    scope = f"{source} seed={seed}"
     rf_spec = next(spec for spec in source_cfg.get("experts", []) if spec.get("name") == "RFGuess")
     model_path = Path(rf_spec["model_path"])
-    raw_module, classifier, _meta = backend or load_rfguess_backend(model_path, rf_spec["code_dir"])
+    if backend is None:
+        with progress.stage(f"{scope} load RFGuess model"):
+            backend = load_rfguess_backend(model_path, rf_spec["code_dir"])
+    raw_module, classifier, _meta = backend
     module = RFGuessProposalModule(raw_module, max_len=int(rf_spec.get("max_len", 32)),
         chunk_size=int(config.get("mc", {}).get("rf_logp_candidate_chunk", 2048)))
     if hasattr(classifier, "n_jobs"):
         classifier.n_jobs = int(config.get("mc", {}).get("rf_predict_n_jobs", 4))
-    tests = load_tests(data_dir, test_limit)
-    proxy_path = data_dir / "train" / f"{source}_train.txt"
-    proxy = proxy_path.read_text(encoding="utf-8").splitlines()[:proxy_limit]
+    with progress.stage(f"{scope} load test/proxy records"):
+        tests = load_tests(data_dir, test_limit)
+        proxy_path = data_dir / "train" / f"{source}_train.txt"
+        proxy = proxy_path.read_text(encoding="utf-8").splitlines()[:proxy_limit]
     rng = np.random.RandomState(seed)
-    samples, sample_logps = module.sample_batch(classifier, sample_size, rng_seed=seed)
+    with progress.stage(f"{scope} RFGuess sample+aligned logQ n={sample_size}"):
+        samples, sample_logps = module.sample_batch(classifier, sample_size, rng_seed=seed)
     calibration_cfg = config.get("calibration", {})
-    calibrations = {"RFGuess": _calibration_for_rf(module, classifier, proxy, np.asarray(sample_logps), source=source, bins=int(calibration_cfg.get("bins", 32)), min_bucket_size=int(calibration_cfg.get("min_bucket_size", 25)))}
-    for name, stream in streams.items():
-        calibrations[name] = calibrate_rank_density(stream, proxy, bins=int(calibration_cfg.get("bins", 32)), min_bucket_size=int(calibration_cfg.get("min_bucket_size", 25)))
+    with progress.stage(f"{scope} proxy rank calibration"):
+        calibrations = {"RFGuess": _calibration_for_rf(module, classifier, proxy, np.asarray(sample_logps), source=source, bins=int(calibration_cfg.get("bins", 32)), min_bucket_size=int(calibration_cfg.get("min_bucket_size", 25)))}
+        for name, stream in streams.items():
+            calibrations[name] = calibrate_rank_density(stream, proxy, bins=int(calibration_cfg.get("bins", 32)), min_bucket_size=int(calibration_cfg.get("min_bucket_size", 25)))
     test_ranks = {}
     for test_name, candidates in tests.items():
-        test_logps = np.asarray(module.batch_password_logprobs(classifier, candidates), dtype=np.float64)
-        test_ranks[test_name] = rank_from_logprobs(np.asarray(sample_logps), test_logps)
+        with progress.stage(f"{scope} RFGuess test logQ/ranks test={test_name} n={len(candidates)}"):
+            test_logps = np.asarray(module.batch_password_logprobs(classifier, candidates), dtype=np.float64)
+            test_ranks[test_name] = rank_from_logprobs(np.asarray(sample_logps), test_logps)
     params_raw = config.get("fusion", {})
     params = FusionParameters(float(params_raw.get("w_rf", 0.8)), float(params_raw.get("lambda", 0.1)), float(params_raw.get("beta", 0.7)), {name: float(params_raw.get("complement_weights", {}).get(name, 1.0)) for name in streams}, float(params_raw.get("ema_alpha", 0.05)))
     params.validate()
@@ -234,13 +244,16 @@ def run_source_seed(source: str, config: dict, source_cfg: dict, data_dir: Path,
             proposal_weights[name] = (1.0 - rf_proposal_weight) / len(complement)
         params_config = FusionParameters(params.w_rf, params.lambda_, params.beta, params.complement_weights, params.ema_alpha, proposal_weights)
         lookup = ExpertLookup(source, rf_module=module, rf_classifier=classifier, streams=streams, missing=missing, calibrations=calibrations)
-        rf_proposal, rf_modes = _sample_rf_proposal(samples, sample_logps, streams, lookup, calibrations, available_names, params_config)
+        with progress.stage(f"{scope} {config_name} score RFGuess proposal n={len(samples)}"):
+            rf_proposal, rf_modes = _sample_rf_proposal(samples, sample_logps, streams, lookup, calibrations, available_names, params_config)
         proposals = [rf_proposal]
         for name in complement:
-            proposals.append(_sample_stream_proposal(streams[name], streams, lookup, calibrations, available_names, params_config, module, classifier, np.asarray(sample_logps), rng, sample_size, name))
+            with progress.stage(f"{scope} {config_name} sample+score {name} n={sample_size}"):
+                proposals.append(_sample_stream_proposal(streams[name], streams, lookup, calibrations, available_names, params_config, module, classifier, np.asarray(sample_logps), rng, sample_size, name))
         diagnostics["configs"][config_name] = {"missing": config_missing, "adapter_availability": lookup.availability_report(), "proposal_weights": proposal_weights, "rf_fallback_modes": rf_modes, "proposals": {p.name: {"repeat_rate_pct": p.repeat_rate_pct, "ess": p.ess} for p in proposals}}
         for test_name, candidates in tests.items():
-            rates, estimated_ranks, query_modes, ess_diag = _estimate_test_rates(candidates, test_ranks[test_name], lookup, calibrations, available_names, params_config, proposals, sample_size, seed, with_ess=True)
+            with progress.stage(f"{scope} {config_name} fused ranks test={test_name} n={len(candidates)}"):
+                rates, estimated_ranks, query_modes, ess_diag = _estimate_test_rates(candidates, test_ranks[test_name], lookup, calibrations, available_names, params_config, proposals, sample_size, seed, with_ess=True)
             diagnostics["configs"][config_name].setdefault("query_modes", {})[test_name] = query_modes
             diagnostics["configs"][config_name].setdefault("rank_contribution_ess", {})[test_name] = ess_diag
             for budget, rate in rates.items():
@@ -288,8 +301,10 @@ def write_csv(path: Path, rows: list[dict]) -> None:
         writer.writerows(rows)
 
 
-def evaluate(config_path: Path, *, data_dir: Path, output_dir: Path, sample_size: int, seeds: tuple[int, ...], proxy_limit: int = 5000, test_limit: int | None = None) -> dict:
+def evaluate(config_path: Path, *, data_dir: Path, output_dir: Path, sample_size: int, seeds: tuple[int, ...], proxy_limit: int = 5000, test_limit: int | None = None, progress_interval: float = 30.0, show_progress: bool = True) -> dict:
     started = time.perf_counter()
+    progress = ProgressReporter(progress_interval) if show_progress else NullProgressReporter()
+    progress.message(f"MC_estimate START sources={len(SOURCES)} seeds={len(seeds)} samples_per_proposal={sample_size} test_limit={test_limit}")
     config = json.loads(config_path.read_text(encoding="utf-8"))
     all_rows: list[dict] = []
     all_overlap_rows: list[dict] = []
@@ -297,22 +312,29 @@ def evaluate(config_path: Path, *, data_dir: Path, output_dir: Path, sample_size
                "rf_proposal_density": "candidate_aligned_rescore; END for lengths <32, forced prefix at length 32",
                "ess_note": "Global inverse-density ESS can remain near one; rank-contribution ESS is query-threshold-specific and does not change estimator variance by itself.",
                "configs": {}, "sources": {}}
-    for source in SOURCES:
+    completed_runs = 0
+    total_runs = len(SOURCES) * len(seeds)
+    for source_index, source in enumerate(SOURCES, 1):
         source_cfg = config["sources"][source]
         specs = source_cfg.get("experts", [])
-        streams, missing = load_candidate_streams(source, specs, config_path.parents[2], int(config.get("mc", {}).get("candidate_limit", 1_000_000)))
+        with progress.stage(f"source={source} [{source_index}/{len(SOURCES)}] load candidate streams/index"):
+            streams, missing = load_candidate_streams(source, specs, config_path.parents[2], int(config.get("mc", {}).get("candidate_limit", 1_000_000)))
         source_rows = []
         source_diag = {"missing_experts": missing, "stream_sizes": {name: len(stream) for name, stream in streams.items()}}
         # Keep one frozen backend for the three seeds of a source.  This is a
         # cache only: the model is never updated and each seed still calls the
         # original sample_batch independently.
         rf_spec = next(spec for spec in source_cfg.get("experts", []) if spec.get("name") == "RFGuess")
-        backend = load_rfguess_backend(Path(rf_spec["model_path"]), rf_spec["code_dir"])
-        for seed in seeds:
-            rows, diagnostics = run_source_seed(source, config, source_cfg, data_dir, seed, sample_size, ["RFGuess", *streams], streams, missing, proxy_limit, test_limit, backend=backend)
+        with progress.stage(f"source={source} [{source_index}/{len(SOURCES)}] load frozen RFGuess model"):
+            backend = load_rfguess_backend(Path(rf_spec["model_path"]), rf_spec["code_dir"])
+        for seed_index, seed in enumerate(seeds, 1):
+            progress.message(f"RUN source={source} [{source_index}/{len(SOURCES)}] seed={seed} [{seed_index}/{len(seeds)}] completed={completed_runs}/{total_runs}")
+            rows, diagnostics = run_source_seed(source, config, source_cfg, data_dir, seed, sample_size, ["RFGuess", *streams], streams, missing, proxy_limit, test_limit, backend=backend, progress=progress)
             source_rows.extend(rows)
             all_overlap_rows.extend(diagnostics.get("overlap_rows", []))
             source_diag.setdefault("seeds", {})[str(seed)] = diagnostics
+            completed_runs += 1
+            progress.message(f"DONE source={source} seed={seed} completed={completed_runs}/{total_runs} elapsed={diagnostics['elapsed_seconds']:.1f}s")
         all_rows.extend(source_rows)
         source_diag["elapsed_seconds"] = sum(float(item.get("elapsed_seconds", 0.0)) for item in source_diag.get("seeds", {}).values())
         runtime["sources"][source] = source_diag
@@ -328,7 +350,8 @@ def evaluate(config_path: Path, *, data_dir: Path, output_dir: Path, sample_size
         mean = float(np.mean(values)); sd = float(np.std(values, ddof=1)) if len(values) >= 2 else 0.0
         se = sd / math.sqrt(len(values)) if values.size else 0.0
         metric_aggregate_rows.append({"method": "MC_estimate", "row_type": "aggregate", "configuration": configuration, "model": selected[0].get("model", "RFG-UCEM"), "train_source": source, "test_source": test, "scenario": SCENARIOS[source, test], "budget": budget, "seed": "MEAN", "mc_sample_size": sample_size, "success_rate_pct": mean, "mean_success_rate_pct": mean, "sd_seed_pp": sd, "mc_se_pp": se, "ci95_low_pct": max(0.0, mean - 1.96 * se), "ci95_high_pct": min(100.0, mean + 1.96 * se), "proposal_weights": selected[0].get("proposal_weights", ""), "missing_experts": selected[0].get("missing_experts", "{}"), "query_mode": selected[0].get("query_mode", ""), "effective_sample_size": float(np.mean([float(row.get("effective_sample_size", 0.0)) for row in selected])), "rf_fallback_sample_pct": float(np.mean([float(row.get("rf_fallback_sample_pct", 0.0)) for row in selected])), "test_query_partial_pct": float(np.mean([float(row.get("test_query_partial_pct", 0.0)) for row in selected]))})
-    write_csv(output_dir / "metrics_mc.csv", all_rows + metric_aggregate_rows)
+    with progress.stage("write metrics_mc.csv"):
+        write_csv(output_dir / "metrics_mc.csv", all_rows + metric_aggregate_rows)
     comparison: list[dict] = []
     historical = config.get("historical_rfguess_metrics", "git:origin/zhanglutong:reports/member_E/metrics.csv")
     # Compare each configuration with the matched RFGuess MC baseline.  The
@@ -368,7 +391,8 @@ def evaluate(config_path: Path, *, data_dir: Path, output_dir: Path, sample_size
                 uc_mean = float(np.mean([row["rfg_ucem_mean_pct"] for row in selected]))
                 deltas = np.asarray([row["delta_pp"] for row in selected], dtype=np.float64)
                 comparison.append({"method": "MC_estimate", "row_type": "aggregate", "configuration": name, "train_source": "ALL", "test_source": "ALL", "scenario": metric, "budget": budget, "rfguess_reference_pct": rf_mean, "rfguess_historical_pct": "", "rfg_ucem_mean_pct": uc_mean, "delta_pp": uc_mean - rf_mean, "seed_sd_pp": float(np.mean([row["seed_sd_pp"] for row in selected])), "mc_se_pp": float(np.std(deltas, ddof=1) / math.sqrt(len(deltas))) if len(deltas) >= 2 else 0.0, "ci95_low_delta_pp": uc_mean - rf_mean - 1.96 * (float(np.std(deltas, ddof=1)) / math.sqrt(len(deltas)) if len(deltas) >= 2 else 0.0), "ci95_high_delta_pp": uc_mean - rf_mean + 1.96 * (float(np.std(deltas, ddof=1)) / math.sqrt(len(deltas)) if len(deltas) >= 2 else 0.0), "seed_count": len(seeds)})
-    write_csv(output_dir / "comparison_mc.csv", comparison)
+    with progress.stage("write comparison_mc.csv"):
+        write_csv(output_dir / "comparison_mc.csv", comparison)
 
     # Overlap is computed from the same MC-derived rank thresholds.  It is
     # not a physical-set intersection: every percentage is explicitly an
@@ -385,7 +409,8 @@ def evaluate(config_path: Path, *, data_dir: Path, output_dir: Path, sample_size
             aggregate[field] = mean
             aggregate[field + "_sd_seed_pp"] = sd
         overlap_aggregate_rows.append(aggregate)
-    write_csv(output_dir / "overlap_mc.csv", all_overlap_rows + overlap_aggregate_rows)
+    with progress.stage("write overlap_mc.csv"):
+        write_csv(output_dir / "overlap_mc.csv", all_overlap_rows + overlap_aggregate_rows)
     runtime["output_note"] = "MC importance reweighting with candidate-stream partial queries; not direct enumeration."
     runtime["elapsed_seconds"] = time.perf_counter() - started
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -404,4 +429,5 @@ def evaluate(config_path: Path, *, data_dir: Path, output_dir: Path, sample_size
     lines += ["", "## 有效样本量", "", "- 重要性权重使用按候选重新批量查分的对齐 logQ；长度 32 的强制结束样本采用前缀概率。", "- runtime_mc.json 同时记录全空间逆密度权重 ESS 和逐测试阈值的排名贡献 ESS。全空间 ESS 接近 1 时，不得以单次运行宣称稳定优势；重新标注 ESS 不等于提高它。"]
     lines += ["", "## 缺失与局限", "", "- PassLLM、Improved Markov、PCFG-Weir/Struct10/BPE、OMEN4 当前标记为 missing，不参与补充 proposal。", "- Open-Vocab 和 LearnedAffix 只能对候选流内口令查 rank；未出现在已加载前缀时使用显式 RF-only fallback，不把未查到当作 q=0。", "- 该估计依赖候选流 proposal 支持，不能宣称等价于完整融合物理序列。", "- 最终提交仍需真实去重物理序列直接枚举。"]
     (output_dir / "analysis_mc.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    progress.message(f"MC_estimate DONE completed={completed_runs}/{total_runs} elapsed={time.perf_counter() - started:.1f}s output={output_dir}")
     return {"method": "MC_estimate", "metrics_rows": len(all_rows), "comparison_rows": len(comparison), "configs": config_names}
