@@ -5,7 +5,7 @@
     "branch": 8,
     "max_len": 32,
     "delta": 0.001,
-    "batch_size": 16,
+    "batch_size": 1024,
     "processes": 4,
     "max_guesses": 100000000,
     "flush_every": 10000,

@@ -55,6 +55,8 @@ class RFGuessEnumerator:
         if hasattr(self.classifier, "n_jobs"):
             # Parallelizes only the frozen forest's prediction call. It does
             # not alter the priority queue order or the candidate distribution.
+            # predict_proba below runs on a threading backend so the large
+            # forest is shared instead of copied into worker processes.
             self.classifier.n_jobs = processes
         self.counter = 0
         self.heap: list[tuple[float, int, str, bool]] = []
@@ -78,7 +80,20 @@ class RFGuessEnumerator:
 
         prefixes = [item[2] for item in parents]
         features = np.asarray([self.module.prefix_features(prefix, len(prefix)) for prefix in prefixes], dtype=np.int8)
-        probabilities = self.module.smooth_proba(self.classifier, features, self.delta)
+        if self.processes > 1:
+            # sklearn's default joblib backend is loky (processes). For a
+            # 9-16GB forest every predict_proba call would then pay process
+            # dispatch / memmap overhead and may duplicate the model. Threads
+            # share one in-process forest and still parallelize over trees.
+            try:
+                from joblib import parallel_backend
+
+                with parallel_backend("threading"):
+                    probabilities = self.module.smooth_proba(self.classifier, features, self.delta)
+            except ImportError:  # test doubles without joblib
+                probabilities = self.module.smooth_proba(self.classifier, features, self.delta)
+        else:
+            probabilities = self.module.smooth_proba(self.classifier, features, self.delta)
         for (negative_log_probability, _tie, prefix, _is_end), probs in zip(parents, probabilities):
             log_probability = -negative_log_probability
             if 1 <= len(prefix) <= self.max_len:
@@ -278,6 +293,6 @@ def generate_sequence(
 
     validation = validate_sequence_file(output_path, expected_count=counters.output_count)
     checkpoint_path.unlink(missing_ok=True)
-    metadata = {"status": status, "source": config["source"], "output_path": str(output_path), "checkpoint_path": str(checkpoint_path), "model_path": config["model_path"], "model_sha256": model_sha256, "budget": int(config["max_guesses"]), "actual_output_count": counters.output_count, "checked_candidates": counters.checked_candidates, "duplicate_skips": counters.duplicate_skips, "invalid_skips": counters.invalid_skips, "duplicate_rate_pct": 100.0 * counters.duplicate_skips / max(1, counters.checked_candidates), "elapsed_seconds": time.perf_counter() - started, "peak_memory_mb": peak_memory, "random_seed": config.get("seed"), "truncated": truncated, "validation": validation, "parallelism": "single exact priority-queue coordinator; frozen RF predict_proba uses classifier.n_jobs=processes", "note": "real physical RFGuess sequence; no Monte-Carlo substitution"}
+    metadata = {"status": status, "source": config["source"], "output_path": str(output_path), "checkpoint_path": str(checkpoint_path), "model_path": config["model_path"], "model_sha256": model_sha256, "budget": int(config["max_guesses"]), "actual_output_count": counters.output_count, "checked_candidates": counters.checked_candidates, "duplicate_skips": counters.duplicate_skips, "invalid_skips": counters.invalid_skips, "duplicate_rate_pct": 100.0 * counters.duplicate_skips / max(1, counters.checked_candidates), "elapsed_seconds": time.perf_counter() - started, "peak_memory_mb": peak_memory, "random_seed": config.get("seed"), "truncated": truncated, "validation": validation, "parallelism": "single exact priority-queue coordinator; frozen RF predict_proba uses classifier.n_jobs=processes on a threading backend (one shared model)", "note": "real physical RFGuess sequence; no Monte-Carlo substitution"}
     _write_metadata(metadata_path, metadata)
     return metadata

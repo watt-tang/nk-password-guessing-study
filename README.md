@@ -97,16 +97,25 @@ RFG-UCEM 的 `ExpertLookup` 对所有专家保留统一查询接口。Open-Vocab
 ```powershell
 $env:PYTHONPATH = 'src'
 # 两个来源各生成 10k smoke；不会把 smoke 当作正式成绩
-py -3.12 scripts/generate_rfguess_sequences.py --source all --max-guesses 10000 --batch-size 16 --processes 4
+py -3.12 scripts/generate_rfguess_sequences.py --source all --max-guesses 10000 --batch-size 1024 --processes 4
 
 # 正式物理序列（耗时较长，可用 checkpoint 续跑）
-py -3.12 scripts/generate_rfguess_sequences.py --source all --max-guesses 100000000 --batch-size 16 --processes 4 --force
+py -3.12 scripts/generate_rfguess_sequences.py --source all --max-guesses 100000000 --batch-size 1024 --processes 4 --force
 
 # 生成完成后直接枚举四个测试集
 py -3.12 scripts/evaluate_rfguess_real.py
 ```
 
 输出为 `results/rfg_ucem/{rockyou,000webhost}/rfguess_sequence.txt` 及对应 metadata。真实评测表使用 `method=real_enumeration`；不足 1M/10M/100M 时标记 `truncated_sequence`，不会补行，也不会用 Monte-Carlo 替代。
+
+**速度与内存说明（2026-12-20 优化）：** 旧配置 `batch_size=16`、`processes=4` 时，sklearn `predict_proba` 在
+`n_jobs>1` 下走 joblib 多进程（loky），每 16 个前缀就做一次进程调度/森林数组搬运，10k 序列实测 303s
+（rockyou，峰值 8.99GB）/414s（000webhost，峰值 11.53GB）。现在默认 `batch_size=1024`，且
+`RFGuessEnumerator._expand_batch` 在 `processes>1` 时把 `predict_proba` 包在
+`joblib.parallel_backend("threading")` 中，只保留一份森林、按树并行。批量展开**不改变输出顺序**
+（`tests/test_generate_rfguess_sequences.py` 已有 batch 1 vs 4 的一致性测试）。请在服务器上用
+`--max-guesses 10000` 对比新旧参数的实际耗时与内存；1e8 时优先队列堆仍会随预算增长，
+若内存不够再考虑按概率阈值剪枝或改用已实现的 MC 估计（标注为估计值）。
 
 RFGuess 历史 MC 报告中 10M 八场景平均 15.148% 使用了修正前采样 logP；它仅作为历史引用，不能直接与修正后 MC 估计做同口径显著性比较。`scripts/evaluate_rfg_ucem_mc_directional.py` 现为融合 MC 入口；不再依赖先生成完整物理序列。
 
