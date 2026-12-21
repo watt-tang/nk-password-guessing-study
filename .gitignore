@@ -24,3 +24,27 @@ __pycache__/
 /runs/
 /results/final_m12/
 /fusion_m12/01_strict_M12/
+# Generated guesses, stale development MC estimates and checkpoints.
+/results/rfg_ucem/
+/results/markov_pcfg/*checkpoint.json
+# LaTeX build byproducts (the deliverable PDF is tracked explicitly).
+*.aux
+*.nav
+*.snm
+*.toc
+*.log
+*.out
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.tmp
+# Locally generated first-pass defense previews.
+/report/beamer/slides-v1.*
+/report/beamer/slides.pdf
+/report/beamer/preview.png
+/report/second.png
+/report/beamer/figures/budgets.pdf
+/report/beamer/figures/models.pdf
+/report/beamer/figures/traditional.pdf
+/report/beamer/pic/dtmf.pdf
+/report/beamer/slides.bib

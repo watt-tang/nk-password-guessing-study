@@ -1,0 +1,2348 @@
+{
+  "scope": "aggregate_only_taobao_distribution_audit",
+  "dataset_seed": 20261106,
+  "raw_passwords_written_or_printed": false,
+  "records": {
+    "train_rockyou": 1000000,
+    "train_000webhost": 1000000,
+    "test_rockyou": 100000,
+    "test_000webhost": 100000,
+    "test_taobao": 100000,
+    "test_libero": 100000
+  },
+  "datasets": {
+    "train_rockyou": {
+      "records": 1000000,
+      "unique_passwords": 707677,
+      "length": {
+        "min": 1,
+        "max": 32,
+        "mean": 7.908437,
+        "median": 8.0,
+        "p10": 6.0,
+        "p25": 6.0,
+        "p75": 9.0,
+        "p90": 10.0,
+        "entropy_bits": 2.8863949791015227,
+        "counts": {
+          "1": 3,
+          "2": 20,
+          "3": 216,
+          "4": 2252,
+          "5": 42308,
+          "6": 252287,
+          "7": 193327,
+          "8": 198736,
+          "9": 123631,
+          "10": 92833,
+          "11": 36498,
+          "12": 21746,
+          "13": 13666,
+          "14": 8956,
+          "15": 5710,
+          "16": 3958,
+          "17": 1206,
+          "18": 765,
+          "19": 522,
+          "20": 420,
+          "21": 221,
+          "22": 176,
+          "23": 143,
+          "24": 114,
+          "25": 87,
+          "26": 77,
+          "27": 30,
+          "28": 24,
+          "29": 21,
+          "30": 23,
+          "31": 14,
+          "32": 10
+        },
+        "bins_pct": {
+          "1-6": 29.7086,
+          "11-12": 5.8244,
+          "13-16": 3.229,
+          "17-20": 0.2913,
+          "21-32": 0.094,
+          "7-8": 39.2063,
+          "9-10": 21.6464
+        }
+      },
+      "character_composition": {
+        "character_share_pct": {
+          "L": 68.36364758295475,
+          "U": 3.2819506559892933,
+          "D": 27.708635726629673,
+          "S": 0.6457660344262716
+        },
+        "passwords_containing_class_pct": {
+          "L": 80.4982,
+          "U": 6.1595,
+          "D": 55.28,
+          "S": 3.5926
+        },
+        "composition_signature_pct": {
+          "L": 40.5663,
+          "L+D": 34.3018,
+          "D": 15.8925,
+          "U+D": 1.7118,
+          "U": 1.5541,
+          "L+U+D": 1.4939,
+          "L+S": 1.4611,
+          "L+D+S": 1.446,
+          "L+U": 0.887,
+          "L+U+D+S": 0.1839,
+          "L+U+S": 0.1582,
+          "D+S": 0.1576,
+          "U+D+S": 0.0925,
+          "U+S": 0.0781,
+          "S": 0.0152
+        }
+      },
+      "structure": {
+        "distinct_exact_structures": 15894,
+        "exact_structure_entropy_bits": 6.32969793208041,
+        "effective_exact_structures_2_pow_H": 80.43201355017369,
+        "distinct_class_patterns": 1672,
+        "class_pattern_entropy_bits": 2.60386109028525,
+        "mean_run_count": 1.548354,
+        "run_count_distribution_pct": {
+          "1": 58.0281,
+          "2": 34.3157,
+          "3": 5.0767,
+          "4": 1.3043,
+          "5": 0.6392,
+          "6": 0.3005,
+          "7": 0.1539,
+          "8": 0.0941,
+          "9": 0.0373,
+          "10": 0.025,
+          "11": 0.0097,
+          "12": 0.0075,
+          "13": 0.0021,
+          "14": 0.0029,
+          "15": 0.0008,
+          "16": 0.0012,
+          "17": 0.0003,
+          "18": 0.0005,
+          "19": 0.0001,
+          "20": 0.0001
+        },
+        "run_count_bins_pct": {
+          "1": 58.0281,
+          "2": 34.3157,
+          "3": 5.0767,
+          "4+": 2.5795
+        },
+        "top_exact_structures": [
+          {
+            "structure": "L6",
+            "count": 114346,
+            "share_pct": 11.4346
+          },
+          {
+            "structure": "L7",
+            "count": 81214,
+            "share_pct": 8.1214
+          },
+          {
+            "structure": "L8",
+            "count": 72499,
+            "share_pct": 7.2499
+          },
+          {
+            "structure": "D6",
+            "count": 68470,
+            "share_pct": 6.847
+          },
+          {
+            "structure": "L9",
+            "count": 42223,
+            "share_pct": 4.2223
+          },
+          {
+            "structure": "L5",
+            "count": 29900,
+            "share_pct": 2.99
+          },
+          {
+            "structure": "L6-D2",
+            "count": 29374,
+            "share_pct": 2.9374
+          },
+          {
+            "structure": "L10",
+            "count": 26932,
+            "share_pct": 2.6932
+          },
+          {
+            "structure": "D8",
+            "count": 24351,
+            "share_pct": 2.4351
+          },
+          {
+            "structure": "L5-D2",
+            "count": 24019,
+            "share_pct": 2.4019
+          },
+          {
+            "structure": "L6-D1",
+            "count": 22795,
+            "share_pct": 2.2795
+          },
+          {
+            "structure": "D7",
+            "count": 19789,
+            "share_pct": 1.9789
+          }
+        ],
+        "top_class_patterns": [
+          {
+            "pattern": "L",
+            "count": 405663,
+            "share_pct": 40.5663
+          },
+          {
+            "pattern": "L-D",
+            "count": 286305,
+            "share_pct": 28.6305
+          },
+          {
+            "pattern": "D",
+            "count": 158925,
+            "share_pct": 15.8925
+          },
+          {
+            "pattern": "D-L",
+            "count": 26037,
+            "share_pct": 2.6037
+          },
+          {
+            "pattern": "L-D-L",
+            "count": 16883,
+            "share_pct": 1.6883
+          },
+          {
+            "pattern": "U",
+            "count": 15541,
+            "share_pct": 1.5541
+          },
+          {
+            "pattern": "U-D",
+            "count": 14122,
+            "share_pct": 1.4122
+          },
+          {
+            "pattern": "U-L-D",
+            "count": 9906,
+            "share_pct": 0.9906
+          },
+          {
+            "pattern": "L-S",
+            "count": 6753,
+            "share_pct": 0.6753
+          },
+          {
+            "pattern": "U-L",
+            "count": 6598,
+            "share_pct": 0.6598
+          }
+        ]
+      },
+      "repeated_features_pct": {
+        "repeated_char": 72.5666,
+        "adjacent_repeat": 31.8025,
+        "repeated_bigram": 11.6475,
+        "repeated_trigram": 3.548
+      },
+      "frequency": {
+        "records": 1000000,
+        "unique_passwords": 707677,
+        "excess_duplicate_records": 292323,
+        "excess_duplicate_record_pct": 29.2323,
+        "records_belonging_to_repeated_passwords_pct": 36.0004,
+        "unique_password_frequency_1_pct": 90.43617356505864,
+        "unique_password_frequency_2plus_pct": 9.563826434941365,
+        "unique_password_frequency_5plus_pct": 1.9291286844139346,
+        "mean_frequency_per_unique": 1.413074043666814,
+        "frequency_p50": 1.0,
+        "frequency_p90": 1.0,
+        "frequency_p99": 7.0,
+        "max_frequency": 9525,
+        "top_1pct_unique_share_of_records_pct": 19.1395,
+        "frequency_entropy_bits": 18.51594010826069
+      }
+    },
+    "train_000webhost": {
+      "records": 1000000,
+      "unique_passwords": 896666,
+      "length": {
+        "min": 1,
+        "max": 32,
+        "mean": 10.054004,
+        "median": 9.0,
+        "p10": 7.0,
+        "p25": 8.0,
+        "p75": 11.0,
+        "p90": 14.0,
+        "entropy_bits": 3.308441854155632,
+        "counts": {
+          "1": 159,
+          "2": 70,
+          "3": 56,
+          "4": 65,
+          "5": 159,
+          "6": 54544,
+          "7": 79562,
+          "8": 217970,
+          "9": 154618,
+          "10": 145524,
+          "11": 105467,
+          "12": 76849,
+          "13": 41652,
+          "14": 31438,
+          "15": 21170,
+          "16": 50101,
+          "17": 6886,
+          "18": 4280,
+          "19": 2826,
+          "20": 2333,
+          "21": 1225,
+          "22": 846,
+          "23": 566,
+          "24": 491,
+          "25": 333,
+          "26": 220,
+          "27": 153,
+          "28": 102,
+          "29": 68,
+          "30": 259,
+          "31": 2,
+          "32": 6
+        },
+        "bins_pct": {
+          "1-6": 5.5053,
+          "11-12": 18.2316,
+          "13-16": 14.4361,
+          "17-20": 1.6325,
+          "21-32": 0.4271,
+          "7-8": 29.7532,
+          "9-10": 30.0142
+        }
+      },
+      "character_composition": {
+        "character_share_pct": {
+          "L": 58.126523522369794,
+          "U": 6.93514742982,
+          "D": 34.007585435613514,
+          "S": 0.930743612196693
+        },
+        "passwords_containing_class_pct": {
+          "L": 98.0294,
+          "U": 19.0156,
+          "D": 98.3983,
+          "S": 6.5785
+        },
+        "composition_signature_pct": {
+          "L+D": 76.1242,
+          "L+U+D": 15.4936,
+          "L+D+S": 3.2736,
+          "L+U+D+S": 1.5906,
+          "U+D": 1.3614,
+          "L+S": 0.9746,
+          "D+S": 0.3962,
+          "L+U": 0.2289,
+          "L+U+S": 0.175,
+          "L": 0.1689,
+          "U+D+S": 0.1246,
+          "D": 0.0341,
+          "U+S": 0.0311,
+          "S": 0.0128,
+          "U": 0.0104
+        }
+      },
+      "structure": {
+        "distinct_exact_structures": 116214,
+        "exact_structure_entropy_bits": 10.10502078208638,
+        "effective_exact_structures_2_pow_H": 1101.3221203083306,
+        "distinct_class_patterns": 13378,
+        "class_pattern_entropy_bits": 4.171538687715902,
+        "mean_run_count": 3.188757,
+        "run_count_distribution_pct": {
+          "1": 0.2262,
+          "2": 63.4168,
+          "3": 13.5183,
+          "4": 5.452,
+          "5": 4.5958,
+          "6": 3.2986,
+          "7": 2.4541,
+          "8": 2.0941,
+          "9": 1.3925,
+          "10": 1.2821,
+          "11": 0.935,
+          "12": 0.7089,
+          "13": 0.3769,
+          "14": 0.1623,
+          "15": 0.0414,
+          "16": 0.0165,
+          "17": 0.006,
+          "18": 0.0069,
+          "19": 0.0024,
+          "20": 0.0078,
+          "21": 0.0018,
+          "22": 0.0015,
+          "23": 0.001,
+          "24": 0.0006,
+          "25": 0.0003,
+          "26": 0.0002
+        },
+        "run_count_bins_pct": {
+          "1": 0.2262,
+          "2": 63.4168,
+          "3": 13.5183,
+          "4+": 22.8387
+        },
+        "top_exact_structures": [
+          {
+            "structure": "L6-D3",
+            "count": 34067,
+            "share_pct": 3.4067
+          },
+          {
+            "structure": "L6-D2",
+            "count": 33583,
+            "share_pct": 3.3583
+          },
+          {
+            "structure": "L5-D3",
+            "count": 30452,
+            "share_pct": 3.0452
+          },
+          {
+            "structure": "L7-D3",
+            "count": 28426,
+            "share_pct": 2.8426
+          },
+          {
+            "structure": "L7-D2",
+            "count": 22382,
+            "share_pct": 2.2382
+          },
+          {
+            "structure": "L8-D2",
+            "count": 20391,
+            "share_pct": 2.0391
+          },
+          {
+            "structure": "L4-D4",
+            "count": 20101,
+            "share_pct": 2.0101
+          },
+          {
+            "structure": "L7-D1",
+            "count": 19496,
+            "share_pct": 1.9496
+          },
+          {
+            "structure": "L8-D1",
+            "count": 17922,
+            "share_pct": 1.7922
+          },
+          {
+            "structure": "L6-D4",
+            "count": 17200,
+            "share_pct": 1.72
+          },
+          {
+            "structure": "L5-D4",
+            "count": 15783,
+            "share_pct": 1.5783
+          },
+          {
+            "structure": "L8-D3",
+            "count": 14114,
+            "share_pct": 1.4114
+          }
+        ],
+        "top_class_patterns": [
+          {
+            "pattern": "L-D",
+            "count": 544473,
+            "share_pct": 54.4473
+          },
+          {
+            "pattern": "D-L",
+            "count": 72504,
+            "share_pct": 7.2504
+          },
+          {
+            "pattern": "L-D-L",
+            "count": 43049,
+            "share_pct": 4.3049
+          },
+          {
+            "pattern": "U-L-D",
+            "count": 38220,
+            "share_pct": 3.822
+          },
+          {
+            "pattern": "L-D-L-D",
+            "count": 19506,
+            "share_pct": 1.9506
+          },
+          {
+            "pattern": "L-D-L-D-L",
+            "count": 19038,
+            "share_pct": 1.9038
+          },
+          {
+            "pattern": "D-L-D",
+            "count": 14558,
+            "share_pct": 1.4558
+          },
+          {
+            "pattern": "L-S-D",
+            "count": 12273,
+            "share_pct": 1.2273
+          },
+          {
+            "pattern": "L-D-L-D-L-D",
+            "count": 10381,
+            "share_pct": 1.0381
+          },
+          {
+            "pattern": "D-L-D-L",
+            "count": 9755,
+            "share_pct": 0.9755
+          }
+        ]
+      },
+      "repeated_features_pct": {
+        "repeated_char": 71.4922,
+        "adjacent_repeat": 30.7157,
+        "repeated_bigram": 13.1131,
+        "repeated_trigram": 3.6792
+      },
+      "frequency": {
+        "records": 1000000,
+        "unique_passwords": 896666,
+        "excess_duplicate_records": 103334,
+        "excess_duplicate_record_pct": 10.3334,
+        "records_belonging_to_repeated_passwords_pct": 14.5715,
+        "unique_password_frequency_1_pct": 95.27349090965866,
+        "unique_password_frequency_2plus_pct": 4.726509090341331,
+        "unique_password_frequency_5plus_pct": 0.4418590645792302,
+        "mean_frequency_per_unique": 1.1152424648642862,
+        "frequency_p50": 1.0,
+        "frequency_p90": 1.0,
+        "frequency_p99": 3.0,
+        "max_frequency": 1020,
+        "top_1pct_unique_share_of_records_pct": 7.5681,
+        "frequency_entropy_bits": 19.520135779168516
+      }
+    },
+    "test_rockyou": {
+      "records": 100000,
+      "unique_passwords": 100000,
+      "length": {
+        "min": 1,
+        "max": 32,
+        "mean": 8.73083,
+        "median": 8.0,
+        "p10": 6.0,
+        "p25": 7.0,
+        "p75": 10.0,
+        "p90": 12.0,
+        "entropy_bits": 3.111253763227501,
+        "counts": {
+          "1": 1,
+          "2": 6,
+          "3": 19,
+          "4": 137,
+          "5": 1838,
+          "6": 13684,
+          "7": 17522,
+          "8": 20521,
+          "9": 15419,
+          "10": 13960,
+          "11": 5980,
+          "12": 3848,
+          "13": 2475,
+          "14": 1750,
+          "15": 1136,
+          "16": 833,
+          "17": 272,
+          "18": 182,
+          "19": 112,
+          "20": 80,
+          "21": 60,
+          "22": 33,
+          "23": 34,
+          "24": 29,
+          "25": 19,
+          "26": 11,
+          "27": 11,
+          "28": 6,
+          "29": 6,
+          "30": 11,
+          "31": 3,
+          "32": 2
+        },
+        "bins_pct": {
+          "1-6": 15.685,
+          "11-12": 9.828,
+          "13-16": 6.194,
+          "17-20": 0.646,
+          "21-32": 0.225,
+          "7-8": 38.043,
+          "9-10": 29.379
+        }
+      },
+      "character_composition": {
+        "character_share_pct": {
+          "L": 61.00531106435471,
+          "U": 4.279890915296713,
+          "D": 33.624409134068586,
+          "S": 1.0903888862799986
+        },
+        "passwords_containing_class_pct": {
+          "L": 78.398,
+          "U": 9.195,
+          "D": 68.284,
+          "S": 6.529
+        },
+        "composition_signature_pct": {
+          "L+D": 42.518,
+          "L": 26.283,
+          "D": 16.509,
+          "L+D+S": 2.876,
+          "U+D": 2.77,
+          "L+U+D": 2.713,
+          "L+S": 2.279,
+          "U": 1.601,
+          "L+U": 1.077,
+          "L+U+D+S": 0.353,
+          "D+S": 0.328,
+          "L+U+S": 0.299,
+          "U+D+S": 0.217,
+          "U+S": 0.165,
+          "S": 0.012
+        }
+      },
+      "structure": {
+        "distinct_exact_structures": 5848,
+        "exact_structure_entropy_bits": 7.530044461515343,
+        "effective_exact_structures_2_pow_H": 184.82863305704788,
+        "distinct_class_patterns": 713,
+        "class_pattern_entropy_bits": 3.206736932978039,
+        "mean_run_count": 1.80314,
+        "run_count_distribution_pct": {
+          "1": 44.405,
+          "2": 41.362,
+          "3": 9.062,
+          "4": 2.635,
+          "5": 1.271,
+          "6": 0.591,
+          "7": 0.307,
+          "8": 0.172,
+          "9": 0.085,
+          "10": 0.047,
+          "11": 0.026,
+          "12": 0.013,
+          "13": 0.008,
+          "14": 0.008,
+          "15": 0.002,
+          "16": 0.003,
+          "17": 0.001,
+          "18": 0.001,
+          "27": 0.001
+        },
+        "run_count_bins_pct": {
+          "1": 44.405,
+          "2": 41.362,
+          "3": 9.062,
+          "4+": 5.171
+        },
+        "top_exact_structures": [
+          {
+            "structure": "L8",
+            "count": 4814,
+            "share_pct": 4.814
+          },
+          {
+            "structure": "L6",
+            "count": 4253,
+            "share_pct": 4.253
+          },
+          {
+            "structure": "L7",
+            "count": 4056,
+            "share_pct": 4.056
+          },
+          {
+            "structure": "L9",
+            "count": 3722,
+            "share_pct": 3.722
+          },
+          {
+            "structure": "D7",
+            "count": 3414,
+            "share_pct": 3.414
+          },
+          {
+            "structure": "D10",
+            "count": 3374,
+            "share_pct": 3.374
+          },
+          {
+            "structure": "D8",
+            "count": 3020,
+            "share_pct": 3.02
+          },
+          {
+            "structure": "L10",
+            "count": 2887,
+            "share_pct": 2.887
+          },
+          {
+            "structure": "L6-D2",
+            "count": 2878,
+            "share_pct": 2.878
+          },
+          {
+            "structure": "D6",
+            "count": 2795,
+            "share_pct": 2.795
+          },
+          {
+            "structure": "D9",
+            "count": 2105,
+            "share_pct": 2.105
+          },
+          {
+            "structure": "L5-D2",
+            "count": 2024,
+            "share_pct": 2.024
+          }
+        ],
+        "top_class_patterns": [
+          {
+            "pattern": "L-D",
+            "count": 32885,
+            "share_pct": 32.885
+          },
+          {
+            "pattern": "L",
+            "count": 26283,
+            "share_pct": 26.283
+          },
+          {
+            "pattern": "D",
+            "count": 16509,
+            "share_pct": 16.509
+          },
+          {
+            "pattern": "D-L",
+            "count": 4159,
+            "share_pct": 4.159
+          },
+          {
+            "pattern": "L-D-L",
+            "count": 2883,
+            "share_pct": 2.883
+          },
+          {
+            "pattern": "U-D",
+            "count": 2227,
+            "share_pct": 2.227
+          },
+          {
+            "pattern": "U-L-D",
+            "count": 1649,
+            "share_pct": 1.649
+          },
+          {
+            "pattern": "U",
+            "count": 1601,
+            "share_pct": 1.601
+          },
+          {
+            "pattern": "L-S-D",
+            "count": 995,
+            "share_pct": 0.995
+          },
+          {
+            "pattern": "L-S-L",
+            "count": 945,
+            "share_pct": 0.945
+          }
+        ]
+      },
+      "repeated_features_pct": {
+        "repeated_char": 78.789,
+        "adjacent_repeat": 36.459,
+        "repeated_bigram": 14.423,
+        "repeated_trigram": 3.038
+      },
+      "frequency": {
+        "records": 100000,
+        "unique_passwords": 100000,
+        "excess_duplicate_records": 0,
+        "excess_duplicate_record_pct": 0.0,
+        "records_belonging_to_repeated_passwords_pct": 0.0,
+        "unique_password_frequency_1_pct": 100.0,
+        "unique_password_frequency_2plus_pct": 0.0,
+        "unique_password_frequency_5plus_pct": 0.0,
+        "mean_frequency_per_unique": 1.0,
+        "frequency_p50": 1.0,
+        "frequency_p90": 1.0,
+        "frequency_p99": 1.0,
+        "max_frequency": 1,
+        "top_1pct_unique_share_of_records_pct": 1.0,
+        "frequency_entropy_bits": 16.609640474436812
+      }
+    },
+    "test_000webhost": {
+      "records": 100000,
+      "unique_passwords": 100000,
+      "length": {
+        "min": 1,
+        "max": 32,
+        "mean": 10.39492,
+        "median": 10.0,
+        "p10": 7.0,
+        "p25": 8.0,
+        "p75": 12.0,
+        "p90": 15.0,
+        "entropy_bits": 3.3428794553738137,
+        "counts": {
+          "1": 1,
+          "2": 3,
+          "3": 5,
+          "4": 4,
+          "5": 23,
+          "6": 3698,
+          "7": 6531,
+          "8": 20994,
+          "9": 14249,
+          "10": 14974,
+          "11": 11612,
+          "12": 8251,
+          "13": 4584,
+          "14": 3648,
+          "15": 2417,
+          "16": 6634,
+          "17": 739,
+          "18": 504,
+          "19": 347,
+          "20": 251,
+          "21": 161,
+          "22": 96,
+          "23": 80,
+          "24": 56,
+          "25": 29,
+          "26": 31,
+          "27": 22,
+          "28": 17,
+          "29": 7,
+          "30": 28,
+          "31": 3,
+          "32": 1
+        },
+        "bins_pct": {
+          "1-6": 3.734,
+          "11-12": 19.863,
+          "13-16": 17.283,
+          "17-20": 1.841,
+          "21-32": 0.531,
+          "7-8": 27.525,
+          "9-10": 29.223
+        }
+      },
+      "character_composition": {
+        "character_share_pct": {
+          "L": 57.65643218033424,
+          "U": 8.774285901190197,
+          "D": 32.609101368745506,
+          "S": 0.9601805497300605
+        },
+        "passwords_containing_class_pct": {
+          "L": 97.954,
+          "U": 23.206,
+          "D": 98.209,
+          "S": 6.916
+        },
+        "composition_signature_pct": {
+          "L+D": 71.874,
+          "L+U+D": 19.224,
+          "L+D+S": 3.308,
+          "L+U+D+S": 1.801,
+          "U+D": 1.484,
+          "L+S": 1.06,
+          "D+S": 0.356,
+          "L+U": 0.303,
+          "L+U+S": 0.215,
+          "L": 0.169,
+          "U+D+S": 0.139,
+          "U+S": 0.033,
+          "D": 0.023,
+          "U": 0.007,
+          "S": 0.004
+        }
+      },
+      "structure": {
+        "distinct_exact_structures": 21987,
+        "exact_structure_entropy_bits": 10.229596013224027,
+        "effective_exact_structures_2_pow_H": 1200.6467330828216,
+        "distinct_class_patterns": 4535,
+        "class_pattern_entropy_bits": 4.65796525903732,
+        "mean_run_count": 3.46501,
+        "run_count_distribution_pct": {
+          "1": 0.203,
+          "2": 58.118,
+          "3": 13.863,
+          "4": 6.007,
+          "5": 5.4,
+          "6": 4.011,
+          "7": 3.21,
+          "8": 2.572,
+          "9": 1.941,
+          "10": 1.632,
+          "11": 1.247,
+          "12": 0.997,
+          "13": 0.528,
+          "14": 0.174,
+          "15": 0.054,
+          "16": 0.023,
+          "17": 0.006,
+          "18": 0.004,
+          "19": 0.001,
+          "20": 0.004,
+          "21": 0.001,
+          "22": 0.002,
+          "23": 0.001,
+          "24": 0.001
+        },
+        "run_count_bins_pct": {
+          "1": 0.203,
+          "2": 58.118,
+          "3": 13.863,
+          "4+": 27.816
+        },
+        "top_exact_structures": [
+          {
+            "structure": "L7-D3",
+            "count": 3254,
+            "share_pct": 3.254
+          },
+          {
+            "structure": "L6-D3",
+            "count": 3072,
+            "share_pct": 3.072
+          },
+          {
+            "structure": "L5-D3",
+            "count": 2992,
+            "share_pct": 2.992
+          },
+          {
+            "structure": "L6-D2",
+            "count": 2652,
+            "share_pct": 2.652
+          },
+          {
+            "structure": "L7-D2",
+            "count": 2136,
+            "share_pct": 2.136
+          },
+          {
+            "structure": "L8-D2",
+            "count": 2107,
+            "share_pct": 2.107
+          },
+          {
+            "structure": "L7-D1",
+            "count": 1706,
+            "share_pct": 1.706
+          },
+          {
+            "structure": "L4-D4",
+            "count": 1660,
+            "share_pct": 1.66
+          },
+          {
+            "structure": "L6-D4",
+            "count": 1630,
+            "share_pct": 1.63
+          },
+          {
+            "structure": "L8-D1",
+            "count": 1517,
+            "share_pct": 1.517
+          },
+          {
+            "structure": "L9-D2",
+            "count": 1495,
+            "share_pct": 1.495
+          },
+          {
+            "structure": "L5-D4",
+            "count": 1445,
+            "share_pct": 1.445
+          }
+        ],
+        "top_class_patterns": [
+          {
+            "pattern": "L-D",
+            "count": 50305,
+            "share_pct": 50.305
+          },
+          {
+            "pattern": "D-L",
+            "count": 6012,
+            "share_pct": 6.012
+          },
+          {
+            "pattern": "L-D-L",
+            "count": 4484,
+            "share_pct": 4.484
+          },
+          {
+            "pattern": "U-L-D",
+            "count": 3831,
+            "share_pct": 3.831
+          },
+          {
+            "pattern": "L-D-L-D",
+            "count": 2223,
+            "share_pct": 2.223
+          },
+          {
+            "pattern": "L-D-L-D-L",
+            "count": 2194,
+            "share_pct": 2.194
+          },
+          {
+            "pattern": "D-L-D",
+            "count": 1491,
+            "share_pct": 1.491
+          },
+          {
+            "pattern": "L-D-L-D-L-D",
+            "count": 1179,
+            "share_pct": 1.179
+          },
+          {
+            "pattern": "L-S-D",
+            "count": 1145,
+            "share_pct": 1.145
+          },
+          {
+            "pattern": "D-L-D-L",
+            "count": 1029,
+            "share_pct": 1.029
+          }
+        ]
+      },
+      "repeated_features_pct": {
+        "repeated_char": 73.085,
+        "adjacent_repeat": 30.573,
+        "repeated_bigram": 12.541,
+        "repeated_trigram": 3.345
+      },
+      "frequency": {
+        "records": 100000,
+        "unique_passwords": 100000,
+        "excess_duplicate_records": 0,
+        "excess_duplicate_record_pct": 0.0,
+        "records_belonging_to_repeated_passwords_pct": 0.0,
+        "unique_password_frequency_1_pct": 100.0,
+        "unique_password_frequency_2plus_pct": 0.0,
+        "unique_password_frequency_5plus_pct": 0.0,
+        "mean_frequency_per_unique": 1.0,
+        "frequency_p50": 1.0,
+        "frequency_p90": 1.0,
+        "frequency_p99": 1.0,
+        "max_frequency": 1,
+        "top_1pct_unique_share_of_records_pct": 1.0,
+        "frequency_entropy_bits": 16.609640474436812
+      }
+    },
+    "test_taobao": {
+      "records": 100000,
+      "unique_passwords": 100000,
+      "length": {
+        "min": 1,
+        "max": 32,
+        "mean": 9.42001,
+        "median": 9.0,
+        "p10": 7.0,
+        "p25": 8.0,
+        "p75": 11.0,
+        "p90": 12.0,
+        "entropy_bits": 3.0668879446789203,
+        "counts": {
+          "1": 3,
+          "2": 3,
+          "3": 16,
+          "4": 66,
+          "5": 101,
+          "6": 7251,
+          "7": 12457,
+          "8": 15469,
+          "9": 17828,
+          "10": 18291,
+          "11": 12825,
+          "12": 8039,
+          "13": 3648,
+          "14": 2244,
+          "15": 1402,
+          "16": 255,
+          "17": 50,
+          "18": 14,
+          "19": 11,
+          "20": 26,
+          "21": 0,
+          "22": 0,
+          "23": 0,
+          "24": 0,
+          "25": 0,
+          "26": 0,
+          "27": 0,
+          "28": 0,
+          "29": 0,
+          "30": 0,
+          "31": 0,
+          "32": 1
+        },
+        "bins_pct": {
+          "1-6": 7.44,
+          "11-12": 20.864,
+          "13-16": 7.549,
+          "17-20": 0.101,
+          "21-32": 0.001,
+          "7-8": 27.926,
+          "9-10": 36.119
+        }
+      },
+      "character_composition": {
+        "character_share_pct": {
+          "L": 41.81333140835307,
+          "U": 0.9079608195745015,
+          "D": 57.215544357171595,
+          "S": 0.06316341490083344
+        },
+        "passwords_containing_class_pct": {
+          "L": 78.626,
+          "U": 2.386,
+          "D": 83.907,
+          "S": 0.473
+        },
+        "composition_signature_pct": {
+          "L+D": 62.06,
+          "D": 19.397,
+          "L": 15.7,
+          "U+D": 1.763,
+          "L+D+S": 0.321,
+          "L+U+D": 0.3,
+          "L+U": 0.157,
+          "U": 0.15,
+          "L+S": 0.077,
+          "D+S": 0.057,
+          "L+U+S": 0.007,
+          "U+D+S": 0.005,
+          "L+U+D+S": 0.004,
+          "S": 0.002
+        }
+      },
+      "structure": {
+        "distinct_exact_structures": 2549,
+        "exact_structure_entropy_bits": 6.704634858143675,
+        "effective_exact_structures_2_pow_H": 104.30285646144104,
+        "distinct_class_patterns": 127,
+        "class_pattern_entropy_bits": 2.0037345126629624,
+        "mean_run_count": 1.75295,
+        "run_count_distribution_pct": {
+          "1": 35.249,
+          "2": 58.554,
+          "3": 4.137,
+          "4": 0.977,
+          "5": 0.466,
+          "6": 0.3,
+          "7": 0.116,
+          "8": 0.168,
+          "9": 0.02,
+          "10": 0.005,
+          "11": 0.001,
+          "12": 0.004,
+          "14": 0.002,
+          "16": 0.001
+        },
+        "run_count_bins_pct": {
+          "1": 35.249,
+          "2": 58.554,
+          "3": 4.137,
+          "4+": 2.06
+        },
+        "top_exact_structures": [
+          {
+            "structure": "D7",
+            "count": 5541,
+            "share_pct": 5.541
+          },
+          {
+            "structure": "L1-D9",
+            "count": 5338,
+            "share_pct": 5.338
+          },
+          {
+            "structure": "D9",
+            "count": 5019,
+            "share_pct": 5.019
+          },
+          {
+            "structure": "D8",
+            "count": 3989,
+            "share_pct": 3.989
+          },
+          {
+            "structure": "L2-D9",
+            "count": 3581,
+            "share_pct": 3.581
+          },
+          {
+            "structure": "L8",
+            "count": 2717,
+            "share_pct": 2.717
+          },
+          {
+            "structure": "L9",
+            "count": 2594,
+            "share_pct": 2.594
+          },
+          {
+            "structure": "L10",
+            "count": 2417,
+            "share_pct": 2.417
+          },
+          {
+            "structure": "L6",
+            "count": 2309,
+            "share_pct": 2.309
+          },
+          {
+            "structure": "L7",
+            "count": 2193,
+            "share_pct": 2.193
+          },
+          {
+            "structure": "D6",
+            "count": 2044,
+            "share_pct": 2.044
+          },
+          {
+            "structure": "L1-D7",
+            "count": 1988,
+            "share_pct": 1.988
+          }
+        ],
+        "top_class_patterns": [
+          {
+            "pattern": "L-D",
+            "count": 55827,
+            "share_pct": 55.827
+          },
+          {
+            "pattern": "D",
+            "count": 19397,
+            "share_pct": 19.397
+          },
+          {
+            "pattern": "L",
+            "count": 15700,
+            "share_pct": 15.7
+          },
+          {
+            "pattern": "L-D-L",
+            "count": 2986,
+            "share_pct": 2.986
+          },
+          {
+            "pattern": "D-L",
+            "count": 1803,
+            "share_pct": 1.803
+          },
+          {
+            "pattern": "U-D",
+            "count": 733,
+            "share_pct": 0.733
+          },
+          {
+            "pattern": "L-D-L-D",
+            "count": 549,
+            "share_pct": 0.549
+          },
+          {
+            "pattern": "D-U-D",
+            "count": 304,
+            "share_pct": 0.304
+          },
+          {
+            "pattern": "L-D-L-D-L",
+            "count": 231,
+            "share_pct": 0.231
+          },
+          {
+            "pattern": "L-S-D",
+            "count": 217,
+            "share_pct": 0.217
+          }
+        ]
+      },
+      "repeated_features_pct": {
+        "repeated_char": 88.966,
+        "adjacent_repeat": 47.081,
+        "repeated_bigram": 24.218,
+        "repeated_trigram": 5.683
+      },
+      "frequency": {
+        "records": 100000,
+        "unique_passwords": 100000,
+        "excess_duplicate_records": 0,
+        "excess_duplicate_record_pct": 0.0,
+        "records_belonging_to_repeated_passwords_pct": 0.0,
+        "unique_password_frequency_1_pct": 100.0,
+        "unique_password_frequency_2plus_pct": 0.0,
+        "unique_password_frequency_5plus_pct": 0.0,
+        "mean_frequency_per_unique": 1.0,
+        "frequency_p50": 1.0,
+        "frequency_p90": 1.0,
+        "frequency_p99": 1.0,
+        "max_frequency": 1,
+        "top_1pct_unique_share_of_records_pct": 1.0,
+        "frequency_entropy_bits": 16.609640474436812
+      }
+    },
+    "test_libero": {
+      "records": 100000,
+      "unique_passwords": 100000,
+      "length": {
+        "min": 3,
+        "max": 32,
+        "mean": 8.95177,
+        "median": 8.0,
+        "p10": 6.0,
+        "p25": 8.0,
+        "p75": 10.0,
+        "p90": 12.0,
+        "entropy_bits": 2.9085540161279293,
+        "counts": {
+          "1": 0,
+          "2": 0,
+          "3": 4,
+          "4": 22,
+          "5": 42,
+          "6": 11256,
+          "7": 8737,
+          "8": 31168,
+          "9": 17777,
+          "10": 12369,
+          "11": 6958,
+          "12": 4949,
+          "13": 2739,
+          "14": 1667,
+          "15": 1031,
+          "16": 752,
+          "17": 182,
+          "18": 115,
+          "19": 57,
+          "20": 39,
+          "21": 18,
+          "22": 13,
+          "23": 12,
+          "24": 10,
+          "25": 5,
+          "26": 3,
+          "27": 3,
+          "28": 4,
+          "29": 0,
+          "30": 1,
+          "31": 0,
+          "32": 67
+        },
+        "bins_pct": {
+          "1-6": 11.324,
+          "11-12": 11.907,
+          "13-16": 6.189,
+          "17-20": 0.393,
+          "21-32": 0.136,
+          "7-8": 39.905,
+          "9-10": 30.146
+        }
+      },
+      "character_composition": {
+        "character_share_pct": {
+          "L": 62.655430155153674,
+          "U": 5.045594334975094,
+          "D": 31.786339461357922,
+          "S": 0.5126360485133108
+        },
+        "passwords_containing_class_pct": {
+          "L": 82.184,
+          "U": 13.569,
+          "D": 69.452,
+          "S": 3.458
+        },
+        "composition_signature_pct": {
+          "L+D": 44.71,
+          "L": 26.277,
+          "D": 12.938,
+          "L+U+D": 6.655,
+          "U+D": 2.593,
+          "U": 1.964,
+          "L+D+S": 1.621,
+          "L+U": 1.405,
+          "L+S": 0.745,
+          "L+U+D+S": 0.665,
+          "D+S": 0.137,
+          "U+D+S": 0.133,
+          "L+U+S": 0.106,
+          "U+S": 0.048,
+          "S": 0.003
+        }
+      },
+      "structure": {
+        "distinct_exact_structures": 5148,
+        "exact_structure_entropy_bits": 7.477002739431207,
+        "effective_exact_structures_2_pow_H": 178.15667644312663,
+        "distinct_class_patterns": 772,
+        "class_pattern_entropy_bits": 3.4531375926966645,
+        "mean_run_count": 2.03085,
+        "run_count_distribution_pct": {
+          "1": 41.182,
+          "2": 36.918,
+          "3": 11.462,
+          "4": 4.364,
+          "5": 3.14,
+          "6": 1.665,
+          "7": 0.693,
+          "8": 0.303,
+          "9": 0.069,
+          "10": 0.058,
+          "11": 0.025,
+          "12": 0.031,
+          "13": 0.019,
+          "14": 0.015,
+          "15": 0.014,
+          "16": 0.013,
+          "17": 0.012,
+          "18": 0.005,
+          "19": 0.003,
+          "20": 0.005,
+          "21": 0.002,
+          "22": 0.002
+        },
+        "run_count_bins_pct": {
+          "1": 41.182,
+          "2": 36.918,
+          "3": 11.462,
+          "4+": 10.438
+        },
+        "top_exact_structures": [
+          {
+            "structure": "L8",
+            "count": 5729,
+            "share_pct": 5.729
+          },
+          {
+            "structure": "D8",
+            "count": 4417,
+            "share_pct": 4.417
+          },
+          {
+            "structure": "D6",
+            "count": 4388,
+            "share_pct": 4.388
+          },
+          {
+            "structure": "L9",
+            "count": 4236,
+            "share_pct": 4.236
+          },
+          {
+            "structure": "L6-D2",
+            "count": 4184,
+            "share_pct": 4.184
+          },
+          {
+            "structure": "L6",
+            "count": 3790,
+            "share_pct": 3.79
+          },
+          {
+            "structure": "L7",
+            "count": 3665,
+            "share_pct": 3.665
+          },
+          {
+            "structure": "L10",
+            "count": 3437,
+            "share_pct": 3.437
+          },
+          {
+            "structure": "D9",
+            "count": 3199,
+            "share_pct": 3.199
+          },
+          {
+            "structure": "L7-D2",
+            "count": 3131,
+            "share_pct": 3.131
+          },
+          {
+            "structure": "L8-D2",
+            "count": 2243,
+            "share_pct": 2.243
+          },
+          {
+            "structure": "L5-D2",
+            "count": 1984,
+            "share_pct": 1.984
+          }
+        ],
+        "top_class_patterns": [
+          {
+            "pattern": "L-D",
+            "count": 30932,
+            "share_pct": 30.932
+          },
+          {
+            "pattern": "L",
+            "count": 26277,
+            "share_pct": 26.277
+          },
+          {
+            "pattern": "D",
+            "count": 12938,
+            "share_pct": 12.938
+          },
+          {
+            "pattern": "U-L-D",
+            "count": 4533,
+            "share_pct": 4.533
+          },
+          {
+            "pattern": "D-L",
+            "count": 2248,
+            "share_pct": 2.248
+          },
+          {
+            "pattern": "D-L-D",
+            "count": 2176,
+            "share_pct": 2.176
+          },
+          {
+            "pattern": "L-D-L",
+            "count": 2173,
+            "share_pct": 2.173
+          },
+          {
+            "pattern": "U-D",
+            "count": 2053,
+            "share_pct": 2.053
+          },
+          {
+            "pattern": "U",
+            "count": 1964,
+            "share_pct": 1.964
+          },
+          {
+            "pattern": "L-D-L-D",
+            "count": 1636,
+            "share_pct": 1.636
+          }
+        ]
+      },
+      "repeated_features_pct": {
+        "repeated_char": 84.873,
+        "adjacent_repeat": 39.689,
+        "repeated_bigram": 14.958,
+        "repeated_trigram": 3.716
+      },
+      "frequency": {
+        "records": 100000,
+        "unique_passwords": 100000,
+        "excess_duplicate_records": 0,
+        "excess_duplicate_record_pct": 0.0,
+        "records_belonging_to_repeated_passwords_pct": 0.0,
+        "unique_password_frequency_1_pct": 100.0,
+        "unique_password_frequency_2plus_pct": 0.0,
+        "unique_password_frequency_5plus_pct": 0.0,
+        "mean_frequency_per_unique": 1.0,
+        "frequency_p50": 1.0,
+        "frequency_p90": 1.0,
+        "frequency_p99": 1.0,
+        "max_frequency": 1,
+        "top_1pct_unique_share_of_records_pct": 1.0,
+        "frequency_entropy_bits": 16.609640474436812
+      }
+    }
+  },
+  "taobao_distribution_distances": {
+    "taobao_vs_train_rockyou": {
+      "length_exact": {
+        "total_variation": 0.339767,
+        "jensen_shannon_bits": 0.11909235546679463
+      },
+      "length_bins": {
+        "total_variation": 0.338322,
+        "jensen_shannon_bits": 0.11127595705871142
+      },
+      "composition": {
+        "total_variation": 0.313139,
+        "jensen_shannon_bits": 0.09221985952806953
+      },
+      "class_pattern": {
+        "total_variation": 0.33223400000000003,
+        "jensen_shannon_bits": 0.10440130906001127
+      },
+      "exact_structure": {
+        "total_variation": 0.566743,
+        "jensen_shannon_bits": 0.3477883809669158
+      },
+      "run_count": {
+        "total_variation": 0.242383,
+        "jensen_shannon_bits": 0.04390726689884375
+      }
+    },
+    "taobao_vs_train_000webhost": {
+      "length_exact": {
+        "total_variation": 0.1519,
+        "jensen_shannon_bits": 0.04015582652315873
+      },
+      "length_bins": {
+        "total_variation": 0.10671899999999998,
+        "jensen_shannon_bits": 0.019823787083489725
+      },
+      "composition": {
+        "total_variation": 0.35435199999999994,
+        "jensen_shannon_bits": 0.265746306595842
+      },
+      "class_pattern": {
+        "total_variation": 0.372305,
+        "jensen_shannon_bits": 0.3090882630760544
+      },
+      "exact_structure": {
+        "total_variation": 0.654119,
+        "jensen_shannon_bits": 0.4956931969472159
+      },
+      "run_count": {
+        "total_variation": 0.35022800000000004,
+        "jensen_shannon_bits": 0.26037268919010037
+      }
+    },
+    "taobao_vs_test_rockyou": {
+      "length_exact": {
+        "total_variation": 0.19710999999999998,
+        "jensen_shannon_bits": 0.042317862015720326
+      },
+      "length_bins": {
+        "total_variation": 0.19130999999999998,
+        "jensen_shannon_bits": 0.03676824099981345
+      },
+      "composition": {
+        "total_variation": 0.22430000000000003,
+        "jensen_shannon_bits": 0.06375596629098229
+      },
+      "class_pattern": {
+        "total_variation": 0.26780000000000004,
+        "jensen_shannon_bits": 0.08565939620670346
+      },
+      "exact_structure": {
+        "total_variation": 0.46632,
+        "jensen_shannon_bits": 0.28000047588478705
+      },
+      "run_count": {
+        "total_variation": 0.17191999999999996,
+        "jensen_shannon_bits": 0.026306570849267637
+      }
+    },
+    "taobao_vs_test_000webhost": {
+      "length_exact": {
+        "total_variation": 0.17740999999999998,
+        "jensen_shannon_bits": 0.056109816945470736
+      },
+      "length_bins": {
+        "total_variation": 0.12004000000000002,
+        "jensen_shannon_bits": 0.030839858315114377
+      },
+      "composition": {
+        "total_variation": 0.35327,
+        "jensen_shannon_bits": 0.28355737522195446
+      },
+      "class_pattern": {
+        "total_variation": 0.41358,
+        "jensen_shannon_bits": 0.33130992708037565
+      },
+      "exact_structure": {
+        "total_variation": 0.67295,
+        "jensen_shannon_bits": 0.5210639225268163
+      },
+      "run_count": {
+        "total_variation": 0.35482,
+        "jensen_shannon_bits": 0.2835554687035831
+      }
+    },
+    "taobao_vs_test_libero": {
+      "length_exact": {
+        "total_variation": 0.20628,
+        "jensen_shannon_bits": 0.04168565319673173
+      },
+      "length_bins": {
+        "total_variation": 0.16290000000000002,
+        "jensen_shannon_bits": 0.023272342767942468
+      },
+      "composition": {
+        "total_variation": 0.23809000000000002,
+        "jensen_shannon_bits": 0.07198222543750574
+      },
+      "class_pattern": {
+        "total_variation": 0.32909000000000005,
+        "jensen_shannon_bits": 0.12207014063974861
+      },
+      "exact_structure": {
+        "total_variation": 0.53433,
+        "jensen_shannon_bits": 0.3572974699648429
+      },
+      "run_count": {
+        "total_variation": 0.21635999999999997,
+        "jensen_shannon_bits": 0.05454774956026655
+      }
+    }
+  },
+  "taobao_full_support_model_analysis": {
+    "rockyou": {
+      "training_source": "rockyou",
+      "parameters": {
+        "order": 6,
+        "forward_weight": 0.5,
+        "terminal_markov_mass": 0.9,
+        "structure_grammar_mass": 0.08,
+        "validation_nll_unique": 23.223598158412926,
+        "validation_nll_frequency_weighted": 20.64462043409311
+      },
+      "scoring_scope": "full_support_normalized_probability; no candidate generation or ranking",
+      "overall": {
+        "records": 100000,
+        "mean_nll_nats_per_password": 31.104097452823535,
+        "mean_nll_nats_per_character": 3.314283207454956,
+        "exact_structure_unseen_pct": 1.367,
+        "passwords_with_any_unseen_terminal_fragment_pct": 90.383,
+        "terminal_fragments_unseen_pct": 54.99871644941385,
+        "full_support_finite_score_pct": 100.0
+      },
+      "groups": {
+        "adjacent_repeat::no": {
+          "count": 52919,
+          "share_pct": 52.919,
+          "mean_nll_nats_per_password": 30.85329592433315,
+          "median_nll_nats_per_password": 30.149568929569554,
+          "p90_nll_nats_per_password": 41.467762488730386,
+          "mean_nll_nats_per_character": 3.3436207875940096
+        },
+        "adjacent_repeat::yes": {
+          "count": 47081,
+          "share_pct": 47.081,
+          "mean_nll_nats_per_password": 31.385998136457296,
+          "median_nll_nats_per_password": 30.868035339440357,
+          "p90_nll_nats_per_password": 41.70893640035792,
+          "mean_nll_nats_per_character": 3.28130779479638
+        },
+        "any_unseen_terminal_fragment::no": {
+          "count": 9617,
+          "share_pct": 9.617,
+          "mean_nll_nats_per_password": 25.789373294323653,
+          "median_nll_nats_per_password": 23.934862435380033,
+          "p90_nll_nats_per_password": 34.814203624176315,
+          "mean_nll_nats_per_character": 3.2116010886451725
+        },
+        "any_unseen_terminal_fragment::yes": {
+          "count": 90383,
+          "share_pct": 90.383,
+          "mean_nll_nats_per_password": 31.669598733288574,
+          "median_nll_nats_per_password": 31.206213378756583,
+          "p90_nll_nats_per_password": 41.86130339645362,
+          "mean_nll_nats_per_character": 3.3252088675524725
+        },
+        "character_composition::D": {
+          "count": 19397,
+          "share_pct": 19.397,
+          "mean_nll_nats_per_password": 23.48227771111476,
+          "median_nll_nats_per_password": 23.116119543895675,
+          "p90_nll_nats_per_password": 28.879169216432295,
+          "mean_nll_nats_per_character": 2.90018958734308
+        },
+        "character_composition::D+S": {
+          "count": 57,
+          "share_pct": 0.057,
+          "mean_nll_nats_per_password": 26.39795071063461,
+          "median_nll_nats_per_password": 25.918200169313856,
+          "p90_nll_nats_per_password": 31.801165838198955,
+          "mean_nll_nats_per_character": 3.243923707291662
+        },
+        "character_composition::L": {
+          "count": 15700,
+          "share_pct": 15.7,
+          "mean_nll_nats_per_password": 30.660226095672837,
+          "median_nll_nats_per_password": 29.829363783718193,
+          "p90_nll_nats_per_password": 40.803228362141205,
+          "mean_nll_nats_per_character": 3.484667998083106
+        },
+        "character_composition::L+D": {
+          "count": 62060,
+          "share_pct": 62.06,
+          "mean_nll_nats_per_password": 33.177917342510995,
+          "median_nll_nats_per_password": 32.99948138904617,
+          "p90_nll_nats_per_password": 42.312288870535355,
+          "mean_nll_nats_per_character": 3.3525819715762304
+        },
+        "character_composition::L+D+S": {
+          "count": 321,
+          "share_pct": 0.321,
+          "mean_nll_nats_per_password": 36.530200507854545,
+          "median_nll_nats_per_password": 36.39560520966511,
+          "p90_nll_nats_per_password": 47.650024713750874,
+          "mean_nll_nats_per_character": 3.5509952100670605
+        },
+        "character_composition::L+S": {
+          "count": 77,
+          "share_pct": 0.077,
+          "mean_nll_nats_per_password": 32.001034015232094,
+          "median_nll_nats_per_password": 30.253875756153768,
+          "p90_nll_nats_per_password": 42.13080235668067,
+          "mean_nll_nats_per_character": 3.496951435009874
+        },
+        "character_composition::L+U": {
+          "count": 157,
+          "share_pct": 0.157,
+          "mean_nll_nats_per_password": 38.333800468297326,
+          "median_nll_nats_per_password": 38.35672596670241,
+          "p90_nll_nats_per_password": 51.1164687660523,
+          "mean_nll_nats_per_character": 4.636835894169799
+        },
+        "character_composition::L+U+D": {
+          "count": 300,
+          "share_pct": 0.3,
+          "mean_nll_nats_per_password": 38.271321671359594,
+          "median_nll_nats_per_password": 35.50342579041987,
+          "p90_nll_nats_per_password": 52.219304424429424,
+          "mean_nll_nats_per_character": 3.977776356082568
+        },
+        "character_composition::L+U+D+S": {
+          "count": 4,
+          "share_pct": 0.004,
+          "mean_nll_nats_per_password": 41.91595631901614,
+          "median_nll_nats_per_password": 44.9422396316227,
+          "p90_nll_nats_per_password": 47.46637192941079,
+          "mean_nll_nats_per_character": 4.2785945609067095
+        },
+        "character_composition::L+U+S": {
+          "count": 7,
+          "share_pct": 0.007,
+          "mean_nll_nats_per_password": 47.967119174811224,
+          "median_nll_nats_per_password": 45.92370168023673,
+          "p90_nll_nats_per_password": 61.21971518306188,
+          "mean_nll_nats_per_character": 4.431695302680341
+        },
+        "character_composition::S": {
+          "count": 2,
+          "share_pct": 0.002,
+          "mean_nll_nats_per_password": 18.288553600255863,
+          "median_nll_nats_per_password": 18.288553600255863,
+          "p90_nll_nats_per_password": 19.97130239197964,
+          "mean_nll_nats_per_character": 4.712367466040947
+        },
+        "character_composition::U": {
+          "count": 150,
+          "share_pct": 0.15,
+          "mean_nll_nats_per_password": 31.951354786755104,
+          "median_nll_nats_per_password": 31.713311981212996,
+          "p90_nll_nats_per_password": 44.25375721003138,
+          "mean_nll_nats_per_character": 4.020094528834777
+        },
+        "character_composition::U+D": {
+          "count": 1763,
+          "share_pct": 1.763,
+          "mean_nll_nats_per_password": 43.007029012411785,
+          "median_nll_nats_per_password": 42.36103354947706,
+          "p90_nll_nats_per_password": 62.01615847069623,
+          "mean_nll_nats_per_character": 4.655647278017168
+        },
+        "character_composition::U+D+S": {
+          "count": 5,
+          "share_pct": 0.005,
+          "mean_nll_nats_per_password": 37.60761206327637,
+          "median_nll_nats_per_password": 29.42503709678109,
+          "p90_nll_nats_per_password": 68.34345650268173,
+          "mean_nll_nats_per_character": 3.7965533320198275
+        },
+        "exact_structure_seen_in_training::no": {
+          "count": 1367,
+          "share_pct": 1.367,
+          "mean_nll_nats_per_password": 53.45700647651534,
+          "median_nll_nats_per_password": 51.50238834328853,
+          "p90_nll_nats_per_password": 68.80655812824642,
+          "mean_nll_nats_per_character": 5.020340068862035
+        },
+        "exact_structure_seen_in_training::yes": {
+          "count": 98633,
+          "share_pct": 98.633,
+          "mean_nll_nats_per_password": 30.79429823110861,
+          "median_nll_nats_per_password": 30.320661189479324,
+          "p90_nll_nats_per_password": 41.104139165100314,
+          "mean_nll_nats_per_character": 3.2906381826707225
+        },
+        "length_bin::1-6": {
+          "count": 7440,
+          "share_pct": 7.44,
+          "mean_nll_nats_per_password": 21.55640132364437,
+          "median_nll_nats_per_password": 21.285484026376302,
+          "p90_nll_nats_per_password": 27.27888209678932,
+          "mean_nll_nats_per_character": 3.626643242948801
+        },
+        "length_bin::11-12": {
+          "count": 20864,
+          "share_pct": 20.864,
+          "mean_nll_nats_per_password": 37.72950723593379,
+          "median_nll_nats_per_password": 38.10992730560797,
+          "p90_nll_nats_per_password": 43.32720515037657,
+          "mean_nll_nats_per_character": 3.3154544645756987
+        },
+        "length_bin::13-16": {
+          "count": 7549,
+          "share_pct": 7.549,
+          "mean_nll_nats_per_password": 44.03869809484342,
+          "median_nll_nats_per_password": 43.85768780867565,
+          "p90_nll_nats_per_password": 51.5494203724986,
+          "mean_nll_nats_per_character": 3.1997131236785368
+        },
+        "length_bin::17-20": {
+          "count": 101,
+          "share_pct": 0.101,
+          "mean_nll_nats_per_password": 68.58102456452872,
+          "median_nll_nats_per_password": 68.85882567349276,
+          "p90_nll_nats_per_password": 77.84962583460819,
+          "mean_nll_nats_per_character": 3.7913708730370486
+        },
+        "length_bin::21-32": {
+          "count": 1,
+          "share_pct": 0.001,
+          "mean_nll_nats_per_password": 112.81726997173779,
+          "median_nll_nats_per_password": 112.81726997173779,
+          "p90_nll_nats_per_password": 112.81726997173779,
+          "mean_nll_nats_per_character": 3.525539686616806
+        },
+        "length_bin::7-8": {
+          "count": 27926,
+          "share_pct": 27.926,
+          "mean_nll_nats_per_password": 24.969192531218873,
+          "median_nll_nats_per_password": 24.303802988608084,
+          "p90_nll_nats_per_password": 30.944579484202336,
+          "mean_nll_nats_per_character": 3.3058054195322675
+        },
+        "length_bin::9-10": {
+          "count": 36119,
+          "share_pct": 36.119,
+          "mean_nll_nats_per_password": 31.176510345472327,
+          "median_nll_nats_per_password": 31.139432595027905,
+          "p90_nll_nats_per_password": 36.35208964499658,
+          "mean_nll_nats_per_character": 3.2784252762999686
+        },
+        "repeated_bigram::no": {
+          "count": 75782,
+          "share_pct": 75.782,
+          "mean_nll_nats_per_password": 30.55465968995695,
+          "median_nll_nats_per_password": 29.835570010018614,
+          "p90_nll_nats_per_password": 40.92248876464281,
+          "mean_nll_nats_per_character": 3.3406459470893757
+        },
+        "repeated_bigram::yes": {
+          "count": 24218,
+          "share_pct": 24.218,
+          "mean_nll_nats_per_password": 32.823376193658206,
+          "median_nll_nats_per_password": 32.459198597924086,
+          "p90_nll_nats_per_password": 43.61265469290264,
+          "mean_nll_nats_per_character": 3.231789973704216
+        },
+        "repeated_character::no": {
+          "count": 11034,
+          "share_pct": 11.034,
+          "mean_nll_nats_per_password": 27.150360548920062,
+          "median_nll_nats_per_password": 26.400713257710578,
+          "p90_nll_nats_per_password": 35.5189660282425,
+          "mean_nll_nats_per_character": 3.465279428274524
+        },
+        "repeated_character::yes": {
+          "count": 88966,
+          "share_pct": 88.966,
+          "mean_nll_nats_per_password": 31.594459310135875,
+          "median_nll_nats_per_password": 31.1316468016507,
+          "p90_nll_nats_per_password": 42.00081849927864,
+          "mean_nll_nats_per_character": 3.2955559150002767
+        },
+        "run_count_bin::1": {
+          "count": 35249,
+          "share_pct": 35.249,
+          "mean_nll_nats_per_password": 26.715100308938418,
+          "median_nll_nats_per_password": 25.81959880128349,
+          "p90_nll_nats_per_password": 35.93117574372609,
+          "mean_nll_nats_per_character": 3.1653863630132992
+        },
+        "run_count_bin::2": {
+          "count": 58554,
+          "share_pct": 58.554,
+          "mean_nll_nats_per_password": 32.8139727789815,
+          "median_nll_nats_per_password": 32.78531415739063,
+          "p90_nll_nats_per_password": 41.84826209999768,
+          "mean_nll_nats_per_character": 3.3168378269919727
+        },
+        "run_count_bin::3": {
+          "count": 4137,
+          "share_pct": 4.137,
+          "mean_nll_nats_per_password": 37.399136451326534,
+          "median_nll_nats_per_password": 36.44975414460969,
+          "p90_nll_nats_per_password": 48.99243838626393,
+          "mean_nll_nats_per_character": 3.821317535291642
+        },
+        "run_count_bin::4+": {
+          "count": 2060,
+          "share_pct": 2.06,
+          "mean_nll_nats_per_password": 44.960963540262604,
+          "median_nll_nats_per_password": 41.8477077202368,
+          "p90_nll_nats_per_password": 65.57340867646059,
+          "mean_nll_nats_per_character": 4.77121556817984
+        }
+      }
+    },
+    "000webhost": {
+      "training_source": "000webhost",
+      "parameters": {
+        "order": 7,
+        "forward_weight": 0.5,
+        "terminal_markov_mass": 0.9,
+        "structure_grammar_mass": 0.2,
+        "validation_nll_unique": 32.99361210307269,
+        "validation_nll_frequency_weighted": 31.71199383566123
+      },
+      "scoring_scope": "full_support_normalized_probability; no candidate generation or ranking",
+      "overall": {
+        "records": 100000,
+        "mean_nll_nats_per_password": 30.140125350892227,
+        "mean_nll_nats_per_character": 3.247438572772943,
+        "exact_structure_unseen_pct": 0.81,
+        "passwords_with_any_unseen_terminal_fragment_pct": 85.982,
+        "terminal_fragments_unseen_pct": 50.31746484497561,
+        "full_support_finite_score_pct": 100.0
+      },
+      "groups": {
+        "adjacent_repeat::no": {
+          "count": 52919,
+          "share_pct": 52.919,
+          "mean_nll_nats_per_password": 30.045044304997777,
+          "median_nll_nats_per_password": 29.60814523349015,
+          "p90_nll_nats_per_password": 38.44967008913002,
+          "mean_nll_nats_per_character": 3.29034984316167
+        },
+        "adjacent_repeat::yes": {
+          "count": 47081,
+          "share_pct": 47.081,
+          "mean_nll_nats_per_password": 30.246996357618748,
+          "median_nll_nats_per_password": 29.903520217964918,
+          "p90_nll_nats_per_password": 38.151487720207314,
+          "mean_nll_nats_per_character": 3.19920634495935
+        },
+        "any_unseen_terminal_fragment::no": {
+          "count": 14018,
+          "share_pct": 14.018,
+          "mean_nll_nats_per_password": 24.616511395402902,
+          "median_nll_nats_per_password": 23.322799873492063,
+          "p90_nll_nats_per_password": 32.036347583405984,
+          "mean_nll_nats_per_character": 3.0524753772024016
+        },
+        "any_unseen_terminal_fragment::yes": {
+          "count": 85982,
+          "share_pct": 85.982,
+          "mean_nll_nats_per_password": 31.040662910242467,
+          "median_nll_nats_per_password": 30.530694248579564,
+          "p90_nll_nats_per_password": 38.753533589821,
+          "mean_nll_nats_per_character": 3.279224226462286
+        },
+        "character_composition::D": {
+          "count": 19397,
+          "share_pct": 19.397,
+          "mean_nll_nats_per_password": 26.418105743696813,
+          "median_nll_nats_per_password": 25.938764282218784,
+          "p90_nll_nats_per_password": 31.79462509603708,
+          "mean_nll_nats_per_character": 3.2750254454668712
+        },
+        "character_composition::D+S": {
+          "count": 57,
+          "share_pct": 0.057,
+          "mean_nll_nats_per_password": 25.026109133478396,
+          "median_nll_nats_per_password": 24.513327843770647,
+          "p90_nll_nats_per_password": 32.69812722648878,
+          "mean_nll_nats_per_character": 3.0834002366938633
+        },
+        "character_composition::L": {
+          "count": 15700,
+          "share_pct": 15.7,
+          "mean_nll_nats_per_password": 32.56514428795897,
+          "median_nll_nats_per_password": 31.730743043225708,
+          "p90_nll_nats_per_password": 41.33843042299249,
+          "mean_nll_nats_per_character": 3.726160247299015
+        },
+        "character_composition::L+D": {
+          "count": 62060,
+          "share_pct": 62.06,
+          "mean_nll_nats_per_password": 30.378907604426246,
+          "median_nll_nats_per_password": 30.271638992212573,
+          "p90_nll_nats_per_password": 38.21926616464477,
+          "mean_nll_nats_per_character": 3.0828691545032716
+        },
+        "character_composition::L+D+S": {
+          "count": 321,
+          "share_pct": 0.321,
+          "mean_nll_nats_per_password": 33.804658546443605,
+          "median_nll_nats_per_password": 33.832974491519934,
+          "p90_nll_nats_per_password": 42.626696037061755,
+          "mean_nll_nats_per_character": 3.2981337850102332
+        },
+        "character_composition::L+S": {
+          "count": 77,
+          "share_pct": 0.077,
+          "mean_nll_nats_per_password": 31.39939650243645,
+          "median_nll_nats_per_password": 30.241189484632727,
+          "p90_nll_nats_per_password": 40.232497891604005,
+          "mean_nll_nats_per_character": 3.4422769010442655
+        },
+        "character_composition::L+U": {
+          "count": 157,
+          "share_pct": 0.157,
+          "mean_nll_nats_per_password": 37.15235269433797,
+          "median_nll_nats_per_password": 38.57991519297138,
+          "p90_nll_nats_per_password": 43.94651862720302,
+          "mean_nll_nats_per_character": 4.492777735306427
+        },
+        "character_composition::L+U+D": {
+          "count": 300,
+          "share_pct": 0.3,
+          "mean_nll_nats_per_password": 34.80846834101472,
+          "median_nll_nats_per_password": 32.808558803882676,
+          "p90_nll_nats_per_password": 45.548491640175584,
+          "mean_nll_nats_per_character": 3.635290987485778
+        },
+        "character_composition::L+U+D+S": {
+          "count": 4,
+          "share_pct": 0.004,
+          "mean_nll_nats_per_password": 34.93526341862004,
+          "median_nll_nats_per_password": 38.70011653274203,
+          "p90_nll_nats_per_password": 41.75412970074899,
+          "mean_nll_nats_per_character": 3.570320286958515
+        },
+        "character_composition::L+U+S": {
+          "count": 7,
+          "share_pct": 0.007,
+          "mean_nll_nats_per_password": 45.62218189639679,
+          "median_nll_nats_per_password": 43.151965760468144,
+          "p90_nll_nats_per_password": 54.60911697614755,
+          "mean_nll_nats_per_character": 4.1571794041698755
+        },
+        "character_composition::S": {
+          "count": 2,
+          "share_pct": 0.002,
+          "mean_nll_nats_per_password": 21.468380060739463,
+          "median_nll_nats_per_password": 21.468380060739463,
+          "p90_nll_nats_per_password": 21.82329795204204,
+          "mean_nll_nats_per_character": 5.396671506126747
+        },
+        "character_composition::U": {
+          "count": 150,
+          "share_pct": 0.15,
+          "mean_nll_nats_per_password": 35.438082994290646,
+          "median_nll_nats_per_password": 35.113344689189184,
+          "p90_nll_nats_per_password": 46.02078210728632,
+          "mean_nll_nats_per_character": 4.4300526930690785
+        },
+        "character_composition::U+D": {
+          "count": 1763,
+          "share_pct": 1.763,
+          "mean_nll_nats_per_password": 38.58387003116223,
+          "median_nll_nats_per_password": 37.91966220842785,
+          "p90_nll_nats_per_password": 51.039441931991966,
+          "mean_nll_nats_per_character": 4.17579598688404
+        },
+        "character_composition::U+D+S": {
+          "count": 5,
+          "share_pct": 0.005,
+          "mean_nll_nats_per_password": 36.1322611833427,
+          "median_nll_nats_per_password": 32.78214637180068,
+          "p90_nll_nats_per_password": 62.08622706457601,
+          "mean_nll_nats_per_character": 3.7077022279631535
+        },
+        "exact_structure_seen_in_training::no": {
+          "count": 810,
+          "share_pct": 0.81,
+          "mean_nll_nats_per_password": 49.129972654272606,
+          "median_nll_nats_per_password": 48.936015666120404,
+          "p90_nll_nats_per_password": 63.02545852413925,
+          "mean_nll_nats_per_character": 4.599339617076517
+        },
+        "exact_structure_seen_in_training::yes": {
+          "count": 99190,
+          "share_pct": 99.19,
+          "mean_nll_nats_per_password": 29.985051489457252,
+          "median_nll_nats_per_password": 29.68776402509196,
+          "p90_nll_nats_per_password": 38.03034366548299,
+          "mean_nll_nats_per_character": 3.2363987517640047
+        },
+        "length_bin::1-6": {
+          "count": 7440,
+          "share_pct": 7.44,
+          "mean_nll_nats_per_password": 22.76364760745161,
+          "median_nll_nats_per_password": 22.030525093639106,
+          "p90_nll_nats_per_password": 28.31254910059464,
+          "mean_nll_nats_per_character": 3.826061064317082
+        },
+        "length_bin::11-12": {
+          "count": 20864,
+          "share_pct": 20.864,
+          "mean_nll_nats_per_password": 34.88790474642483,
+          "median_nll_nats_per_password": 35.103553183762784,
+          "p90_nll_nats_per_password": 40.338571526950275,
+          "mean_nll_nats_per_character": 3.0664474962269064
+        },
+        "length_bin::13-16": {
+          "count": 7549,
+          "share_pct": 7.549,
+          "mean_nll_nats_per_password": 39.888013144193614,
+          "median_nll_nats_per_password": 39.50246783546233,
+          "p90_nll_nats_per_password": 47.78883396116502,
+          "mean_nll_nats_per_character": 2.898310030413367
+        },
+        "length_bin::17-20": {
+          "count": 101,
+          "share_pct": 0.101,
+          "mean_nll_nats_per_password": 63.87315468347568,
+          "median_nll_nats_per_password": 65.14872809660125,
+          "p90_nll_nats_per_password": 69.77372197034822,
+          "mean_nll_nats_per_character": 3.5351233396727815
+        },
+        "length_bin::21-32": {
+          "count": 1,
+          "share_pct": 0.001,
+          "mean_nll_nats_per_password": 112.37336184206605,
+          "median_nll_nats_per_password": 112.37336184206605,
+          "p90_nll_nats_per_password": 112.37336184206605,
+          "mean_nll_nats_per_character": 3.511667557564564
+        },
+        "length_bin::7-8": {
+          "count": 27926,
+          "share_pct": 27.926,
+          "mean_nll_nats_per_password": 25.658792820725168,
+          "median_nll_nats_per_password": 25.212575595669193,
+          "p90_nll_nats_per_password": 30.536226985127755,
+          "mean_nll_nats_per_character": 3.4032843933075
+        },
+        "length_bin::9-10": {
+          "count": 36119,
+          "share_pct": 36.119,
+          "mean_nll_nats_per_password": 30.247906385514998,
+          "median_nll_nats_per_password": 30.344880020163792,
+          "p90_nll_nats_per_password": 34.52353030991923,
+          "mean_nll_nats_per_character": 3.1844619420677773
+        },
+        "repeated_bigram::no": {
+          "count": 75782,
+          "share_pct": 75.782,
+          "mean_nll_nats_per_password": 29.691427320686156,
+          "median_nll_nats_per_password": 29.31162645594208,
+          "p90_nll_nats_per_password": 37.63198601912623,
+          "mean_nll_nats_per_character": 3.282445132618385
+        },
+        "repeated_bigram::yes": {
+          "count": 24218,
+          "share_pct": 24.218,
+          "mean_nll_nats_per_password": 31.544173336897657,
+          "median_nll_nats_per_password": 31.156622547627855,
+          "p90_nll_nats_per_password": 40.279900430863165,
+          "mean_nll_nats_per_character": 3.137897441457474
+        },
+        "repeated_character::no": {
+          "count": 11034,
+          "share_pct": 11.034,
+          "mean_nll_nats_per_password": 26.237898167061736,
+          "median_nll_nats_per_password": 25.79579270849991,
+          "p90_nll_nats_per_password": 32.982415950667274,
+          "mean_nll_nats_per_character": 3.3818524229905877
+        },
+        "repeated_character::yes": {
+          "count": 88966,
+          "share_pct": 88.966,
+          "mean_nll_nats_per_password": 30.62409871989149,
+          "median_nll_nats_per_password": 30.247170582887108,
+          "p90_nll_nats_per_password": 38.74856735971625,
+          "mean_nll_nats_per_character": 3.230767907313192
+        },
+        "run_count_bin::1": {
+          "count": 35249,
+          "share_pct": 35.249,
+          "mean_nll_nats_per_password": 29.194116475381087,
+          "median_nll_nats_per_password": 28.69847548759452,
+          "p90_nll_nats_per_password": 37.05149761756868,
+          "mean_nll_nats_per_character": 3.480997636678716
+        },
+        "run_count_bin::2": {
+          "count": 58554,
+          "share_pct": 58.554,
+          "mean_nll_nats_per_password": 30.09986105278357,
+          "median_nll_nats_per_password": 30.101790515286027,
+          "p90_nll_nats_per_password": 37.81896403018207,
+          "mean_nll_nats_per_character": 3.0565215153589627
+        },
+        "run_count_bin::3": {
+          "count": 4137,
+          "share_pct": 4.137,
+          "mean_nll_nats_per_password": 34.28580122728377,
+          "median_nll_nats_per_password": 33.168177875529345,
+          "p90_nll_nats_per_password": 44.96728221814062,
+          "mean_nll_nats_per_character": 3.514010497321326
+        },
+        "run_count_bin::4+": {
+          "count": 2060,
+          "share_pct": 2.06,
+          "mean_nll_nats_per_password": 39.146359071143465,
+          "median_nll_nats_per_password": 36.81442751795776,
+          "p90_nll_nats_per_password": 55.24288606898723,
+          "mean_nll_nats_per_character": 4.142305506926454
+        }
+      }
+    }
+  },
+  "definitions": {
+    "character_classes": {
+      "L": "lowercase",
+      "U": "uppercase",
+      "D": "digits",
+      "S": "other printable ASCII"
+    },
+    "structure": "maximal consecutive runs, each represented by character class and run length",
+    "exact_structure_entropy": "Shannon entropy in bits over observed exact run structures",
+    "effective_structures": "2 raised to exact-structure entropy",
+    "repeated_character": "at least one character occurs more than once anywhere in the password",
+    "adjacent_repeat": "at least one pair of equal adjacent characters",
+    "repeated_bigram_or_trigram": "at least one repeated overlapping substring of length 2 or 3",
+    "distribution_distance": "Jensen-Shannon divergence in bits and total variation distance; no smoothing",
+    "model_nll": "negative log probability in nats, using the current normalized open-vocabulary Markov-PCFG full-support distribution",
+    "model_seen_support": "whether exact run structure / terminal fragment appeared in the corresponding training split; distinct from finite top-K candidate coverage"
+  }
+}

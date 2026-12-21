@@ -1,0 +1,339 @@
+{
+  "scope": "aggregate_only_taobao_terminal_fragment_support",
+  "test_records": 100000,
+  "raw_fragments_written": false,
+  "training_sources": {
+    "rockyou": {
+      "training_records": 1000000,
+      "training_unique_passwords": 707677,
+      "by_character_class": {
+        "L": {
+          "taobao_run_count": 83940,
+          "taobao_character_count": 393882,
+          "unseen_run_count": 41461,
+          "unseen_run_rate_pct": 49.393614486538006,
+          "distinct_taobao_fragments": 41541,
+          "distinct_fragments_unseen_in_training": 36390,
+          "distinct_fragment_unseen_rate_pct": 87.60020220986495,
+          "passwords_containing_class": 78626,
+          "passwords_with_unseen_fragment_of_class": 41244,
+          "conditional_password_unseen_rate_pct": 52.455930608195764,
+          "all_taobao_passwords_with_unseen_fragment_of_class_pct": 41.244,
+          "run_length_bins": {
+            "1": {
+              "runs": 15387,
+              "unseen_runs": 0,
+              "unseen_rate_pct": 0.0
+            },
+            "2-3": {
+              "runs": 25051,
+              "unseen_runs": 4376,
+              "unseen_rate_pct": 17.468364536345856
+            },
+            "4-6": {
+              "runs": 18774,
+              "unseen_runs": 13027,
+              "unseen_rate_pct": 69.38851603281134
+            },
+            "7-10": {
+              "runs": 20312,
+              "unseen_runs": 19649,
+              "unseen_rate_pct": 96.73591965340685
+            },
+            "11+": {
+              "runs": 4416,
+              "unseen_runs": 4409,
+              "unseen_rate_pct": 99.84148550724638
+            }
+          }
+        },
+        "U": {
+          "taobao_run_count": 3574,
+          "taobao_character_count": 8553,
+          "unseen_run_count": 1118,
+          "unseen_run_rate_pct": 31.281477336317852,
+          "distinct_taobao_fragments": 1214,
+          "distinct_fragments_unseen_in_training": 841,
+          "distinct_fragment_unseen_rate_pct": 69.27512355848435,
+          "passwords_containing_class": 2386,
+          "passwords_with_unseen_fragment_of_class": 1072,
+          "conditional_password_unseen_rate_pct": 44.92875104777871,
+          "all_taobao_passwords_with_unseen_fragment_of_class_pct": 1.072,
+          "run_length_bins": {
+            "1": {
+              "runs": 1589,
+              "unseen_runs": 0,
+              "unseen_rate_pct": 0.0
+            },
+            "2-3": {
+              "runs": 1352,
+              "unseen_runs": 545,
+              "unseen_rate_pct": 40.31065088757396
+            },
+            "4-6": {
+              "runs": 446,
+              "unseen_runs": 397,
+              "unseen_rate_pct": 89.01345291479821
+            },
+            "7-10": {
+              "runs": 152,
+              "unseen_runs": 141,
+              "unseen_rate_pct": 92.76315789473684
+            },
+            "11+": {
+              "runs": 35,
+              "unseen_runs": 35,
+              "unseen_rate_pct": 100.0
+            }
+          }
+        },
+        "D": {
+          "taobao_run_count": 87280,
+          "taobao_character_count": 538971,
+          "unseen_run_count": 53827,
+          "unseen_run_rate_pct": 61.671631530705774,
+          "distinct_taobao_fragments": 59220,
+          "distinct_fragments_unseen_in_training": 53032,
+          "distinct_fragment_unseen_rate_pct": 89.55082742316785,
+          "passwords_containing_class": 83907,
+          "passwords_with_unseen_fragment_of_class": 53819,
+          "conditional_password_unseen_rate_pct": 64.14125162382162,
+          "all_taobao_passwords_with_unseen_fragment_of_class_pct": 53.819,
+          "run_length_bins": {
+            "1": {
+              "runs": 5500,
+              "unseen_runs": 0,
+              "unseen_rate_pct": 0.0
+            },
+            "2-3": {
+              "runs": 14112,
+              "unseen_runs": 0,
+              "unseen_rate_pct": 0.0
+            },
+            "4-6": {
+              "runs": 21209,
+              "unseen_runs": 8271,
+              "unseen_rate_pct": 38.99759536046018
+            },
+            "7-10": {
+              "runs": 43707,
+              "unseen_runs": 42818,
+              "unseen_rate_pct": 97.96600086942595
+            },
+            "11+": {
+              "runs": 2752,
+              "unseen_runs": 2738,
+              "unseen_rate_pct": 99.49127906976744
+            }
+          }
+        },
+        "S": {
+          "taobao_run_count": 501,
+          "taobao_character_count": 595,
+          "unseen_run_count": 4,
+          "unseen_run_rate_pct": 0.7984031936127745,
+          "distinct_taobao_fragments": 32,
+          "distinct_fragments_unseen_in_training": 4,
+          "distinct_fragment_unseen_rate_pct": 12.5,
+          "passwords_containing_class": 473,
+          "passwords_with_unseen_fragment_of_class": 4,
+          "conditional_password_unseen_rate_pct": 0.8456659619450317,
+          "all_taobao_passwords_with_unseen_fragment_of_class_pct": 0.004,
+          "run_length_bins": {
+            "1": {
+              "runs": 449,
+              "unseen_runs": 0,
+              "unseen_rate_pct": 0.0
+            },
+            "2-3": {
+              "runs": 46,
+              "unseen_runs": 2,
+              "unseen_rate_pct": 4.3478260869565215
+            },
+            "4-6": {
+              "runs": 6,
+              "unseen_runs": 2,
+              "unseen_rate_pct": 33.333333333333336
+            },
+            "7-10": {
+              "runs": 0,
+              "unseen_runs": 0,
+              "unseen_rate_pct": 0.0
+            },
+            "11+": {
+              "runs": 0,
+              "unseen_runs": 0,
+              "unseen_rate_pct": 0.0
+            }
+          }
+        }
+      }
+    },
+    "000webhost": {
+      "training_records": 1000000,
+      "training_unique_passwords": 896666,
+      "by_character_class": {
+        "L": {
+          "taobao_run_count": 83940,
+          "taobao_character_count": 393882,
+          "unseen_run_count": 34641,
+          "unseen_run_rate_pct": 41.26876340243031,
+          "distinct_taobao_fragments": 41541,
+          "distinct_fragments_unseen_in_training": 33224,
+          "distinct_fragment_unseen_rate_pct": 79.9788161093859,
+          "passwords_containing_class": 78626,
+          "passwords_with_unseen_fragment_of_class": 34587,
+          "conditional_password_unseen_rate_pct": 43.98926563732099,
+          "all_taobao_passwords_with_unseen_fragment_of_class_pct": 34.587,
+          "run_length_bins": {
+            "1": {
+              "runs": 15387,
+              "unseen_runs": 0,
+              "unseen_rate_pct": 0.0
+            },
+            "2-3": {
+              "runs": 25051,
+              "unseen_runs": 130,
+              "unseen_rate_pct": 0.5189413596263622
+            },
+            "4-6": {
+              "runs": 18774,
+              "unseen_runs": 11114,
+              "unseen_rate_pct": 59.198892084798125
+            },
+            "7-10": {
+              "runs": 20312,
+              "unseen_runs": 18991,
+              "unseen_rate_pct": 93.49645529736117
+            },
+            "11+": {
+              "runs": 4416,
+              "unseen_runs": 4406,
+              "unseen_rate_pct": 99.77355072463769
+            }
+          }
+        },
+        "U": {
+          "taobao_run_count": 3574,
+          "taobao_character_count": 8553,
+          "unseen_run_count": 788,
+          "unseen_run_rate_pct": 22.048125349748183,
+          "distinct_taobao_fragments": 1214,
+          "distinct_fragments_unseen_in_training": 609,
+          "distinct_fragment_unseen_rate_pct": 50.16474464579901,
+          "passwords_containing_class": 2386,
+          "passwords_with_unseen_fragment_of_class": 779,
+          "conditional_password_unseen_rate_pct": 32.6487845766974,
+          "all_taobao_passwords_with_unseen_fragment_of_class_pct": 0.779,
+          "run_length_bins": {
+            "1": {
+              "runs": 1589,
+              "unseen_runs": 0,
+              "unseen_rate_pct": 0.0
+            },
+            "2-3": {
+              "runs": 1352,
+              "unseen_runs": 213,
+              "unseen_rate_pct": 15.754437869822485
+            },
+            "4-6": {
+              "runs": 446,
+              "unseen_runs": 393,
+              "unseen_rate_pct": 88.11659192825113
+            },
+            "7-10": {
+              "runs": 152,
+              "unseen_runs": 147,
+              "unseen_rate_pct": 96.71052631578948
+            },
+            "11+": {
+              "runs": 35,
+              "unseen_runs": 35,
+              "unseen_rate_pct": 100.0
+            }
+          }
+        },
+        "D": {
+          "taobao_run_count": 87280,
+          "taobao_character_count": 538971,
+          "unseen_run_count": 52771,
+          "unseen_run_rate_pct": 60.46173235563703,
+          "distinct_taobao_fragments": 59220,
+          "distinct_fragments_unseen_in_training": 52225,
+          "distinct_fragment_unseen_rate_pct": 88.18811212428234,
+          "passwords_containing_class": 83907,
+          "passwords_with_unseen_fragment_of_class": 52770,
+          "conditional_password_unseen_rate_pct": 62.89105795702385,
+          "all_taobao_passwords_with_unseen_fragment_of_class_pct": 52.77,
+          "run_length_bins": {
+            "1": {
+              "runs": 5500,
+              "unseen_runs": 0,
+              "unseen_rate_pct": 0.0
+            },
+            "2-3": {
+              "runs": 14112,
+              "unseen_runs": 0,
+              "unseen_rate_pct": 0.0
+            },
+            "4-6": {
+              "runs": 21209,
+              "unseen_runs": 7571,
+              "unseen_rate_pct": 35.69710971757273
+            },
+            "7-10": {
+              "runs": 43707,
+              "unseen_runs": 42469,
+              "unseen_rate_pct": 97.16750177317135
+            },
+            "11+": {
+              "runs": 2752,
+              "unseen_runs": 2731,
+              "unseen_rate_pct": 99.23691860465117
+            }
+          }
+        },
+        "S": {
+          "taobao_run_count": 501,
+          "taobao_character_count": 595,
+          "unseen_run_count": 4,
+          "unseen_run_rate_pct": 0.7984031936127745,
+          "distinct_taobao_fragments": 32,
+          "distinct_fragments_unseen_in_training": 4,
+          "distinct_fragment_unseen_rate_pct": 12.5,
+          "passwords_containing_class": 473,
+          "passwords_with_unseen_fragment_of_class": 4,
+          "conditional_password_unseen_rate_pct": 0.8456659619450317,
+          "all_taobao_passwords_with_unseen_fragment_of_class_pct": 0.004,
+          "run_length_bins": {
+            "1": {
+              "runs": 449,
+              "unseen_runs": 0,
+              "unseen_rate_pct": 0.0
+            },
+            "2-3": {
+              "runs": 46,
+              "unseen_runs": 2,
+              "unseen_rate_pct": 4.3478260869565215
+            },
+            "4-6": {
+              "runs": 6,
+              "unseen_runs": 2,
+              "unseen_rate_pct": 33.333333333333336
+            },
+            "7-10": {
+              "runs": 0,
+              "unseen_runs": 0,
+              "unseen_rate_pct": 0.0
+            },
+            "11+": {
+              "runs": 0,
+              "unseen_runs": 0,
+              "unseen_rate_pct": 0.0
+            }
+          }
+        }
+      }
+    }
+  }
+}
