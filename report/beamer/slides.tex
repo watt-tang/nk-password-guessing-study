@@ -1,0 +1,158 @@
+% XeLaTeX twice; rebuild charts with python figures.py and python curves.py
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{booktabs,graphicx,NankaiBeamer}
+\definecolor{course}{HTML}{1059A8}
+\definecolor{ink}{HTML}{202938}
+\definecolor{muted}{HTML}{546680}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=course}
+\setbeamercolor{frametitle}{fg=course,bg=white}
+\setbeamercolor{notearea}{fg=ink,bg=course!8}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\AtBeginSection[]{}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{frametitle}{\vspace{2mm}\par
+{\small\heiti\color{course}\insertsectionhead}\par\vskip2pt
+{\Large\heiti\color{course}\insertframetitle}\par\vskip-3pt
+{\color{course}\rule{\linewidth}{.65pt}}}
+\setbeamertemplate{footline}{\hspace{8mm}\begin{minipage}{14.4cm}
+\color{course!35}\rule{\linewidth}{.4pt}\par
+\color{muted}\scriptsize 南开大学\quad 人工智能数据与模型安全\hfill 口令猜测方法的设计与评估\quad \insertframenumber\par\vspace{2mm}\end{minipage}}
+\newcommand{\key}[1]{{\color{course}\heiti #1}}
+\newcommand{\take}[1]{\par\medskip\begin{beamercolorbox}[wd=\linewidth,sep=2.6mm]{notearea}\small #1\end{beamercolorbox}}
+\newcommand{\plotfile}[1]{\par\smallskip{\centering\includegraphics[width=.95\linewidth,height=4.25cm,keepaspectratio]{figures/#1.pdf}\par}}
+\newcommand{\rowtext}[3]{\noindent\begin{minipage}[t]{.08\linewidth}\strut\key{#1}\end{minipage}\begin{minipage}[t]{.24\linewidth}\strut\heiti #2\end{minipage}\begin{minipage}[t]{.67\linewidth}\strut#3\end{minipage}\par\medskip}
+\title{口令猜测方法的设计与评估}
+\author{南开大学课程项目组}
+\begin{document}
+\begin{frame}[plain]
+\includegraphics[height=1.35cm]{pic/Nankai_Logo.pdf}\hspace{4mm}
+\raisebox{.5cm}{\color{nankai}\heiti 南开大学\quad 人工智能数据与模型安全}
+\vskip 10mm
+{\huge\key{口令猜测方法的设计与评估}}\par
+\color{course}\rule{\linewidth}{1pt}\par\medskip
+{\Large\color{ink}从单模型到 M12 双专家融合}\par
+\vskip 12mm
+{\color{muted}课程项目答辩\quad /\quad 两个训练来源，八个评测场景}
+\end{frame}
+\section{研究问题}
+\begin{frame}{换一个网站，模型还能识别多少常见口令？}
+\rowtext{01}{训练来源}{RockYou 与 000webhost 各提供 100 万条训练记录。}
+\rowtext{02}{测试来源}{RockYou、000webhost、Taobao、Libero 各提供 10 万种测试口令。}
+\rowtext{03}{比较方式}{每个训练来源分别对应四个测试集，共两个同站场景和六个跨站场景。}
+\take{\key{主指标}\quad 在 1000 万次预算下，先计算各场景的成功率，再对八项结果取算术平均。}
+\end{frame}
+\newcommand{\methodpage}[7]{
+\begin{frame}{#2}
+\begin{columns}[c,onlytextwidth]
+\column{.345\linewidth}
+{\small\color{muted}1000 万次 · 八场景平均}\par\vskip 1.5mm
+{\fontsize{25}{30}\selectfont\bfseries\color[HTML]{#3}#4\%}\par\vskip 4mm
+{\small #5\par}
+\column{.615\linewidth}
+\centering\includegraphics[width=\linewidth,height=4.12cm,keepaspectratio]{figures/method#1.pdf}\par
+{\scriptsize\color{muted}#6}
+\end{columns}
+\vskip 2mm
+\take{#7}
+\end{frame}}
+\section{传统方法 01 / 04}
+\methodpage{0}{Improved Markov：相邻字符能告诉我们什么？}{008679}{6.900}
+{字符序列中存在局部规律。Markov 模型关注相邻字符之间的统计联系，对较远的上下文感知有限。}
+{1000 万次成功率（\%）\quad 颜色深浅区分训练来源}
+{\key{观察}\quad 两个训练来源在 Libero 上都超过 12\%，在 Taobao 上都低于 4\%。}
+\section{传统方法 02 / 04}
+\methodpage{1}{PCFG Structure10：从字符转向结构}{D47400}{7.282}
+{PCFG 区分整体结构和具体片段。相同的结构可以对应不同内容，训练中未见的结构则较难覆盖。}
+{两种方法在三档预算下的八场景均值}
+{\key{名次变化}\quad 前两档预算下 Structure10 领先，到 1 亿次时，Improved Markov 反超。}
+\section{传统方法 03 / 04}
+\methodpage{2}{Open-Vocab Markov-PCFG：超出已见片段}{8462BD}{7.556}
+{开放词表模型结合结构与字符规律，能够描述训练词表之外的片段。开放词表能否缩小不同来源间的差距？}
+{1000 万次成功率（\%）\quad 图例为训练来源}
+{\key{观察}\quad 两组实验中，Libero 的成功率都高于 10\%，Taobao 则都不足 3\%。}
+\section{传统方法 04 / 04}
+\methodpage{3}{FusionEqual3：三种传统方法放在一起}{626F82}{8.246}
+{PCFG、OMEN4 和 LearnedAffix 分别侧重结构、字符规律和词缀。三者按固定比例组合。}
+{FusionEqual3 与 Open-Vocab 的八场景均值}
+{\key{预算影响}\quad 100 万次时 Open-Vocab 领先；到 1000 万次和 1 亿次，FusionEqual3 领先。}
+\section{单模型 01 / 02}
+\methodpage{4}{PassLLM：语言模型带来多大变化？}{D54450}{10.450}
+{语言模型能够联系相距较远的片段。本组使用两个训练来源分别适配，比较其在四个测试来源上的表现。}
+{PassLLM 为蒙特卡洛估计，FusionEqual3 为枚举结果}
+{\key{主指标}\quad 本组复现值为 10.450\%，课程材料中的 PassLLM 参考值为 10.95\%，相差约 0.50 个百分点。}
+\section{单模型 02 / 02}
+\methodpage{5}{RFGuess：局部规律也有很强的解释力}{0964B4}{15.148}
+{随机森林关注局部字符属性之间的组合关系。在本组两个单模型中，RFGuess 的平均估计值更高。}
+{1000 万次成功率估计（\%）\quad 图例为训练来源}
+{\key{对照}\quad RFGuess 比 PassLLM 高约 4.70 个百分点。两者关注的规律不同，结合后表现如何？}
+\section{双专家融合}
+\methodpage{6}{M12：融合后的提升集中在哪些场景？}{81045F}{17.205}
+{M12 以动态门控综合语言模型和随机森林的判断。两个模型的相对权重随上下文变化。}
+{M12 相对 RFGuess 的估计差值（百分点）\quad 图例为训练来源}
+{\key{八项差值均为正}\quad 最大为 RockYou 同站的 3.248 个百分点，最小为 RockYou 到 Taobao 的 0.686 个百分点。}
+\section{七种方法对比}
+\begin{frame}{M12 在三档预算下都排在首位}
+\centering
+\includegraphics[width=.98\linewidth,height=5.02cm,keepaspectratio]{figures/overview.pdf}\par
+{\small\color{muted}虚线为传统方法的枚举结果，实线为蒙特卡洛估计。横轴每档预算扩大十倍。}
+\end{frame}
+\section{八场景对比}
+\begin{frame}{八个场景放在同一尺度下看}
+\centering
+\includegraphics[width=\linewidth,height=5.65cm,keepaspectratio]{figures/eight.pdf}\par
+{\scriptsize\color{muted}每行对应一个训练来源，每列对应一个测试来源。纵轴为成功率，统一从 0 到 50\%。}
+\end{frame}
+\section{分场景观察 01 / 02}
+\begin{frame}{RockYou 训练：同站与 Libero 的主指标相近}
+\begin{columns}[c,onlytextwidth]
+\column{.63\linewidth}\centering\includegraphics[width=\linewidth,height=5.35cm,keepaspectratio]{figures/train0.pdf}
+\column{.33\linewidth}\small
+\key{1000 万次时}\par\medskip
+M12 在 RockYou 同站为 26.839\%，在 Libero 为 25.278\%，相差 1.561 个百分点。\par\bigskip
+{\footnotesize\color{muted}子图按测试来源分组，纵轴量程不同。}
+\end{columns}
+\end{frame}
+\section{分场景观察 02 / 02}
+\begin{frame}{000webhost 训练：跨站结果也能高于同站}
+\begin{columns}[c,onlytextwidth]
+\column{.63\linewidth}\centering\includegraphics[width=\linewidth,height=5.35cm,keepaspectratio]{figures/train1.pdf}
+\column{.33\linewidth}\small
+\key{1000 万次时}\par\medskip
+M12 在 Libero 为 24.335\%，在同站为 16.515\%。两者相差 7.820 个百分点。\par\bigskip
+{\footnotesize\color{muted}子图按测试来源分组，纵轴量程不同。}
+\end{columns}
+\end{frame}
+
+\section{八场景结果}
+\begin{frame}{相同预算下，测试来源之间的差异有多大？}
+{\small M12 成功率估计（1000 万次）\quad 行：训练来源\qquad 列：测试来源}
+\plotfile{sites}
+\take{两个训练来源在 Taobao 上的估计值均低于 9\%，在 Libero 上均超过 24\%。同为跨站测试，结果相差超过 15 个百分点。}
+\end{frame}
+\section{跨站表现}
+\begin{frame}{同站和跨站的平均值都提高了}
+{\small 1000 万次预算下，按训练来源与测试来源是否相同分组。}
+\par\vskip 6mm
+{\centering\renewcommand{\arraystretch}{1.55}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+场景 & RFGuess & M12 & 差值（百分点）\\\midrule
+同站（2 项） & 19.002\% & 21.677\% & \key{+2.675}\\
+跨站（6 项） & 13.863\% & 15.714\% & \key{+1.851}\\
+\bottomrule
+\end{tabular*}\par}
+\vskip 4mm
+\take{虽然跨站平均值较低，但并非所有跨站结果都低于同站。以 000webhost 为训练来源，Libero 的估计值比同站高 7.820 个百分点。}
+\end{frame}
+\section{结论}
+\begin{frame}{融合提高了平均值，跨站差异依然明显}
+\rowtext{01}{平均表现}{1000 万次预算下，M12 的八场景平均估计值为 \key{17.205\%}，比 RFGuess 高 2.057 个百分点。}
+\rowtext{02}{跨站差异}{六个跨站场景平均为 15.714\%。仅看这个平均值，会忽略 Taobao 与 Libero 之间的差异。}
+\rowtext{03}{估计精度}{本次报告的是点估计。要判断差值是否稳定，还需要独立重复评测并报告区间。}
+\vskip 5mm
+{\large\key{谢谢各位老师，欢迎提问。}}
+\end{frame}
+\end{document}
