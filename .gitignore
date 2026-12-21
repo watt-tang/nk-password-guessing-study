@@ -14,3 +14,13 @@ __pycache__/
 *.bz2
 *.gz
 *.part
+*.joblib
+*.safetensors
+*.pt
+*.ckpt
+*.bin
+*.npz
+/external_assets/
+/runs/
+/results/final_m12/
+/fusion_m12/01_strict_M12/

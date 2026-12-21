@@ -1,0 +1,12 @@
+# PassLLM training metadata records Python 3.12, torch 2.10.0+cu128,
+# transformers 4.55.4 and peft 0.17.1. Install CUDA torch separately for GPU.
+numpy
+scikit-learn
+joblib
+torch
+transformers==4.55.4
+peft==0.17.1
+bitsandbytes
+accelerate
+datasets
+safetensors

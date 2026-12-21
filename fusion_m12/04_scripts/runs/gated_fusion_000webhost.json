@@ -1,0 +1,25 @@
+{
+  "source": "000webhost",
+  "method": "strict M12 MLP gate only; zero linear placeholders are ignored when --gate-model is set",
+  "gate_features": [
+    "position/32",
+    "segment_offset/32",
+    "log_max_llm_probability",
+    "log_max_rf_probability",
+    "llm_entropy_normalized",
+    "rf_entropy_normalized",
+    "total_variation_distance",
+    "top1_agreement"
+  ],
+  "weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "bias": 0.0
+}

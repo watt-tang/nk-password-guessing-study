@@ -1,0 +1,29 @@
+{
+  "method": "M12_strict_direct_sample_MC_rank_estimate",
+  "official_data": {
+    "train": {
+      "rockyou": "data/processed/train/rockyou_train.txt",
+      "000webhost": "data/processed/train/000webhost_train.txt"
+    },
+    "test": {
+      "rockyou": "data/processed/test/rockyou_test.txt",
+      "000webhost": "data/processed/test/000webhost_test.txt",
+      "taobao": "data/processed/test/taobao_test.txt",
+      "libero": "data/processed/test/libero_test.txt"
+    }
+  },
+  "external_assets_not_in_git": {
+    "mistral_base": "external_assets/mistral-7b-v0.1",
+    "passllm_upstream": "external_assets/passllm_upstream",
+    "passllm_rockyou_best_loss_1900_archive": "external_assets/passllm/rockyou_best_loss_1900",
+    "passllm_rockyou_final_2930_for_M12": "external_assets/passllm/rockyou",
+    "passllm_000webhost_best_loss_2175_for_M12": "external_assets/passllm/000webhost",
+    "rfguess_rockyou": "rfguess_rockyou.joblib",
+    "rfguess_000webhost": "rfguess_000webhost.joblib",
+    "m12_gate_rockyou": "external_assets/m12/gates/official_gate_rockyou_mlp16x8_tanh.pt",
+    "m12_gate_000webhost": "external_assets/m12/gates/official_gate_000webhost_mlp16x8_tanh.pt"
+  },
+  "m12_sample_size": 100000,
+  "m12_sample_seeds": {"rockyou": 50001, "000webhost": 50001},
+  "output_dir": "results/final_m12"
+}
