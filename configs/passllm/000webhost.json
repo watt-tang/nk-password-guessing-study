@@ -24,5 +24,8 @@
   "save_steps": 25,
   "save_total_limit": 2,
   "seed": 42,
-  "data_seed": 42
+  "data_seed": 42,
+  "upstream_dir": "../../../external_assets/passllm_upstream",
+  "m12_inference_adapter": "../../../external_assets/passllm/000webhost",
+  "m12_inference_adapter_sha256": "e5a61b0cc435b9576a095374d504b34ae81502809930e67b614f1664c52c5450"
 }

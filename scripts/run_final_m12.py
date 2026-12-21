@@ -59,6 +59,9 @@ def check(config):
         adapter = resolve(config, key)
         if not (adapter / "adapter_config.json").is_file():
             problems.append(f"adapter config missing: {key}")
+        weights = adapter / "adapter_model.safetensors"
+        if weights.is_file() and sha256(weights) != config["expected_adapter_sha256"][key]:
+            problems.append(f"adapter SHA-256 mismatch: {key}")
     scripts = ROOT / "fusion_m12/04_scripts"
     for name in ("generate_gated_fusion_actual100k.py", "evaluate_gated_fusion_direct_mc.py",
                  "e_value_guard.py", "fusion_paths.py", "gate_model.py"):

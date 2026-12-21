@@ -24,5 +24,8 @@
   "save_steps": 25,
   "save_total_limit": 2,
   "seed": 42,
-  "data_seed": 42
+  "data_seed": 42,
+  "upstream_dir": "../../../external_assets/passllm_upstream",
+  "m12_inference_adapter": "../../../external_assets/passllm/rockyou",
+  "m12_inference_adapter_sha256": "1a8ef2ff1207a92633f6cce6546e653d2c637b8dd9886d55e8ffe4acdbf58367"
 }

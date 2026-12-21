@@ -46,6 +46,7 @@ def main(args):
     config_path=Path(args.config).resolve()
     os.chdir(ROOT)
     cfg=json.loads(config_path.read_text(encoding='utf-8-sig'))
+    os.environ['PASSLLM_UPSTREAM']=str((ROOT/cfg['upstream_dir']).resolve())
     if cfg['micro_batch']*cfg['gradient_accumulation'] != 1024:
         raise ValueError('Keep effective single-GPU batch=1024 for this recipe')
     from prepare_data import verify
