@@ -1,0 +1,6 @@
+method,status,avg_1m_pct,avg_10m_pct,avg_100m_pct,same_site_10m_pct,cross_site_10m_pct,evaluation
+PassLLM,baseline,4.080750,10.449500,19.708250,14.764000,9.011333,Monte Carlo Rank Estimation
+RFGuess,baseline,6.935625,15.148000,25.999125,19.002000,13.863333,reported baseline results
+M11_linear,exploratory_noncompliant,7.939750,17.138875,29.057125,22.283500,15.424000,Monte Carlo Rank Estimation from direct samples
+M12_strict,strict_compliant_candidate,8.444875,17.204875,28.508750,21.677000,15.714167,Monte Carlo Rank Estimation from direct samples
+M11_mlp,exploratory_noncompliant,8.689000,17.981500,30.169000,23.218000,16.236000,Monte Carlo Rank Estimation from direct samples
