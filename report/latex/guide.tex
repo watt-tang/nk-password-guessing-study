@@ -1,0 +1,177 @@
+\documentclass[a4paper,UTF8,fontset=fandol,zihao=-4]{ctexart}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{seqsplit}
+\usepackage{hyperref}
+\usepackage{setspace}
+
+\definecolor{nkpurple}{RGB}{110,42,132}
+\definecolor{nkgray}{RGB}{80,80,80}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=nkpurple,
+  urlcolor=nkpurple
+}
+
+\titleformat{\section}{\large\bfseries\color{nkpurple}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{nkpurple}}{\thesubsection}{0.7em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{nkgray} 人工智能数据与模型安全课程大作业}
+\fancyhead[R]{\small\color{nkgray} 运行说明}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.35em}
+\onehalfspacing
+
+\captionsetup{font=small,labelfont=bf,labelsep=quad}
+
+\newcommand{\hashval}[1]{{\scriptsize\ttfamily\seqsplit{#1}}}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{2.2cm}
+  {\large\color{nkgray} 南开大学 \quad 人工智能数据与模型安全课程大作业\par}
+  \vspace{1.6cm}
+  {\Huge\bfseries\color{nkpurple} 口令猜测方法的设计与评估\par}
+  \vspace{0.6cm}
+  {\LARGE\bfseries\color{nkpurple} M12 运行说明\par}
+  \vspace{2.2cm}
+  \begin{tabular}{rl}
+    \textbf{组\quad 长：} & 唐\quad 健 \\[0.4em]
+    \textbf{组\quad 员：} & 张露桐、杨思远、邹瑛琦、丁子昂 \\
+  \end{tabular}
+  \vfill
+  {\large 课程：人工智能数据与模型安全\par}
+  \vspace{0.5cm}
+  {\large \today\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{运行环境与硬件配置}
+
+本文所有命令从仓库根目录执行。数据准备与入口检查使用 Python 3.12；融合采样和评测使用支持 CUDA 的 PyTorch 环境，依赖清单见 \texttt{requirements-final.txt}。
+
+PassLLM 使用 \texttt{mistralai/Mistral-7B-v0.1} 底模，采用 NF4 双量化、BF16 计算与 LoRA（rank 16、alpha 32、dropout 0.3，作用于 \texttt{q\_proj}、\texttt{k\_proj}、\texttt{v\_proj}）。训练使用 NVIDIA GeForce RTX 5080（16 GB 显存）；RockYou 完整训练耗时约 22.05 小时，000webhost 训练至第 2592 步，M12 使用其第 2175 步 adapter。
+
+RFGuess 在 AutoDL 算力云平台（16 台实例、总计 192 核 CPU 与 1 TB 内存环境）完成训练。融合运行直接加载以下冻结权重，无需重新训练：
+
+\begin{table}[htbp]
+\centering
+\caption{RFGuess 训练资源记录}
+\begin{tabular}{lrrr}
+\toprule
+来源 & 训练耗时 & 峰值内存 & 模型大小 \\
+\midrule
+RockYou & 606 秒（10 分 06 秒） & 25.2 GB & 9.2 GB \\
+000webhost & 779 秒（12 分 59 秒） & 38.9 GB & 16.5 GB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{外部资产与目录配置}
+
+\texttt{configs/final\_m12.json} 是严格 M12 的路径与样本配置。模型与口令数据不随 Git 代码仓库分发，课程提交时单独提供并放入对应位置。两个 RFGuess 文件位于仓库根目录，其余资产位于 \texttt{external\_assets/}。
+
+\begin{longtable}{p{3.6cm}p{9.8cm}}
+\caption{外部资产路径}\\
+\toprule
+资产 & 配置路径 \\
+\midrule
+\endfirsthead
+\toprule
+资产 & 配置路径 \\
+\midrule
+\endhead
+Mistral-7B-v0.1 底模 & \texttt{external\_assets/mistral-7b-v0.1/} \\
+PassLLM 原始代码 & \texttt{external\_assets/passllm\_upstream/} \\
+RockYou PassLLM adapter & \texttt{external\_assets/passllm/rockyou/} \\
+000webhost PassLLM adapter & \texttt{external\_assets/passllm/000webhost/} \\
+RockYou RFGuess & \texttt{rfguess\_rockyou.joblib} \\
+000webhost RFGuess & \texttt{rfguess\_000webhost.joblib} \\
+RockYou M12 门控 & \texttt{external\_assets/m12/gates/official\_gate\_rockyou\_mlp16x8\_tanh.pt} \\
+000webhost M12 门控 & \texttt{external\_assets/m12/gates/official\_gate\_000webhost\_mlp16x8\_tanh.pt} \\
+\bottomrule
+\end{longtable}
+
+\textbf{各资产用途说明：}
+\begin{itemize}[leftmargin=2em,itemsep=0.25em]
+  \item \textbf{Mistral-7B-v0.1 底模}：从 Hugging Face 获取 \texttt{mistralai/Mistral-7B-v0.1}，目录包含 \texttt{config.json}、\texttt{model.safetensors.index.json} 与分片权重。
+  \item \textbf{PassLLM 原始代码}：官方 PassLLM 源码快照，包含 \texttt{src/search/search.py} 与 \texttt{src/utils/tokenize.py}。
+  \item \textbf{RockYou PassLLM adapter}：严格 M12 使用第 2930 步 final，
+  \item \textbf{000webhost PassLLM adapter}：严格 M12 使用第 2175 步选定权重
+  \item \textbf{RockYou RFGuess}：RockYou 随机森林模型。
+  \item \textbf{000webhost RFGuess}：000webhost 随机森林模型。
+  \item \textbf{RockYou M12 门控}：严格 MLP 门控权重。
+  \item \textbf{000webhost M12 门控}：严格 MLP 门控权重。
+\end{itemize}
+
+PassLLM adapter 的 SHA-256 校验值：
+\begin{itemize}[leftmargin=2em]
+  \item RockYou 第 2930 步 final：\hashval{1a8ef2ff1207a92633f6cce6546e653d2c637b8dd9886d55e8ffe4acdbf58367}
+  \item 000webhost 第 2175 步选定：\hashval{e5a61b0cc435b9576a095374d504b34ae81502809930e67b614f1664c52c5450}
+\end{itemize}
+RockYou 第 1900 步 best-loss adapter 单列于 \texttt{external\_assets/passllm/rockyou\_best\_loss\_1900/}，用于独立对照；严格 M12 入口固定使用第 2930 步 final。所有目录绑定以 \texttt{configs/final\_m12.json} 为准。
+
+\section{官方数据准备与哈希校验}
+
+课程数据由 \texttt{scripts/prepare\_dataset.py} 按课程第 4 页规则生成：清除行尾 CR/LF，仅保留长度 1--32、字符位于可打印 ASCII 范围的口令；四份测试集各取 10 万种且相互不重叠；两份训练集各取 100 万条，保留来源内重复频次并排除四份测试口令。选择时先按 ASCII 排序，再以 \texttt{random.Random(20261106)} 打乱。正式流程不设置独立验证集，也不引入额外补充数据。
+
+将六份官方成品放在 \texttt{data/processed/} 后，运行第 4 节配置检查即可完成 SHA-256 核对。需要从本地官方原始 pickle 重新生成时执行：
+\begin{verbatim}
+py -3.12 scripts/prepare_dataset.py
+py -3.12 scripts/prepare_dataset.py --verify
+\end{verbatim}
+
+\section{复现步骤与输出说明}
+
+在配置好的 Python 3.12 与 CUDA 环境中安装依赖并执行配置检查：
+\begin{verbatim}
+py -3.12 -m pip install -r requirements-final.txt
+py -3.12 scripts/run_final_m12.py --check
+\end{verbatim}
+入口读取 \texttt{configs/final\_m12.json}，核对六份官方数据哈希、模型与门控路径，以及两份 PassLLM adapter 的 SHA-256。检查通过后，对两个训练来源分别运行：
+\begin{verbatim}
+py -3.12 scripts/run_final_m12.py --source rockyou
+py -3.12 scripts/run_final_m12.py --source 000webhost
+\end{verbatim}
+两次运行均使用严格 MLP 门控；每来源直接采样 100,000 条，采样种子均为 \texttt{50001}。每条来源样本流对四份官方测试集评分，一次生成 100 万、1000 万、1 亿三个预算点的 Monte Carlo 排名估计。输出目录为配置中的 \texttt{results/final\_m12}：
+
+\begin{table}[htbp]
+\centering
+\caption{M12 采样与评估输出文件}
+\begin{tabular}{lll}
+\toprule
+来源 & 采样记录 & 四场景 MC 结果 \\
+\midrule
+RockYou & \texttt{strict\_m12\_rockyou.json} & \texttt{strict\_m12\_rockyou\_direct\_mc8.json} \\
+000webhost & \texttt{strict\_m12\_000webhost.json} & \texttt{strict\_m12\_000webhost\_direct\_mc8.json} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+八场景平均等于两个结果文件中八项 \texttt{budgets[预算].hits} 之和除以 \(8\times 100000\)。历史严格 M12 记录对应的总命中数依次为 67,559、137,639、228,070，对应三档八场景平均为 \textbf{8.444875\%}、\textbf{17.204875\%}、\textbf{28.508750\%}，主指标为 1000 万次的 \textbf{17.204875\%}。
+
+\section{评测口径与交付清单}
+
+最终模型为 PassLLM + RFGuess + MLP 前缀门控的严格 M12。RockYou 与 000webhost 分别使用各自官方 100 万训练来源；四份各 10 万种的官方测试口令共享相同的来源专属模型顺序，不按测试集切换权重。M12 门控训练子样本仅从对应官方训练文件中抽取。三档成绩在 100 万、1000 万与 1 亿次预算点下统计成功率。代码、配置与依赖随仓库提交；底模、LoRA、RFGuess、门控权重及官方口令数据单独交付。
+
+\end{document}

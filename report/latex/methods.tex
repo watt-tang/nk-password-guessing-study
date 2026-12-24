@@ -1,0 +1,262 @@
+\documentclass[a4paper,UTF8,fontset=fandol,zihao=-4]{ctexart}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{seqsplit}
+
+\definecolor{nkpurple}{RGB}{110,42,132}
+\definecolor{nkgray}{RGB}{80,80,80}
+\definecolor{lightpurple}{RGB}{246,241,249}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=nkpurple,
+  urlcolor=nkpurple,
+  citecolor=nkpurple
+}
+
+\titleformat{\section}{\large\bfseries\color{nkpurple}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{nkpurple}}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{nkgray}}{\thesubsubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{nkgray} 人工智能数据与模型安全课程大作业}
+\fancyhead[R]{\small\color{nkgray} 方法介绍}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.35em}
+\onehalfspacing
+
+\captionsetup{font=small,labelfont=bf,labelsep=quad}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{2.2cm}
+  {\large\color{nkgray} 南开大学 \quad 人工智能数据与模型安全课程大作业\par}
+  \vspace{1.6cm}
+  {\Huge\bfseries\color{nkpurple} 口令猜测方法的设计与评估\par}
+  \vspace{0.6cm}
+  {\LARGE\bfseries\color{nkpurple} 严格 M12 融合模型\par}
+  \vspace{1.2cm}
+  {\large 方法介绍\par}
+  \vspace{2.2cm}
+  \begin{tabular}{rl}
+    \textbf{组\quad 长：} & 唐\quad 健 \\[0.4em]
+    \textbf{组\quad 员：} & 张露桐、杨思远、邹瑛琦、丁子昂 \\
+  \end{tabular}
+  \vfill
+  {\large 课程：人工智能数据与模型安全\par}
+  \vspace{0.5cm}
+  {\large \today\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{研究目标与课程协议}
+
+本项目研究不同口令猜测模型的建模能力与跨站泛化。训练来源为 RockYou 与 000webhost，各使用课程官方 100 万条训练记录；测试来源为 RockYou、000webhost、Taobao 与 Libero，各含 10 万种不同口令，构成两个训练来源乘四个测试来源的八场景协议。按 100 万、1000 万与 1 亿次猜测三个预算点报告成功率，主排名指标为 \textbf{1000 万次八场景平均成功率}。
+
+官方数据严格遵循课程规定的清洗与固定划分规则。训练集保留口令重复频次，测试集去重且四份互不重叠；全部模型使用同一套官方文件。最终 M12 不设置独立验证集，门控训练样本仅取自对应来源的官方训练文件。
+
+\section{非 LLM 方法探索}
+
+\subsection{Improved Markov：从固定阶字符统计到插值回退}
+
+字符级 Markov 模型将口令视为字符序列，用有限长度的历史估计下一字符的条件概率，整串得分由各位置条件概率相乘得到。基础实现采用三阶模型与 add-1 平滑；改进版扩展为四阶模型，以更长上下文刻画字符组合，并将均匀分布及一至四阶条件分布按
+\([0.01,\,0.03,\,0.08,\,0.22,\,0.66]\) 线性插值，字符计数采用 \(k=0.08\) 的 add-\(k\) 平滑。高阶上下文稀疏时，低阶分量与均匀分量继续提供非零概率支撑。
+
+训练时以不属于可打印字符集的起始符补齐历史，分别累积各阶“上下文 \(\rightarrow\) 字符”频数。结束位置以 1--32 长度上的平滑先验 \(P(L)\) 建模，因此
+\[
+P(x)=P(|x|)\prod_{i=1}^{|x|} P(x_i\mid x_{<i}).
+\]
+生成器对每个上下文保留概率最高的 40 个下一字符，在长度先验和字符概率构成的对数得分上按概率带搜索；每条概率带用最小堆保存预算内得分最高的候选，再按全局概率顺序输出。该过程属于有限分支候选空间中的确定性有序生成。
+
+四阶插值与较轻平滑将低频字符组合带入可生成区域；在 RockYou\(\rightarrow\)Taobao 与 000webhost\(\rightarrow\)Taobao 的 1000 万次预算下，改进版分别取得 3.898\% 与 3.579\%，高于基础版的 2.237\% 与 1.835\%。该方法对跨站常见短串与共享数字片段具有迁移能力，但上下文长度仍受四阶限制，有限分支也会舍弃部分长尾字符路径。
+
+\subsection{PCFG Structure10：结构先验的受限平滑}
+
+概率上下文无关语法（PCFG）先将口令解析为结构模板，再以片段表填充模板。连续字母、数字与特殊字符被识别为带类型和长度的片段；训练得到模板概率以及每类终结符表中的片段概率。一次推导的得分为结构概率与各片段条件概率的乘积，优先级队列依据推导概率驱动候选枚举。
+
+Structure10 在已有插值 PCFG 结构支持上调整概率分配，其父语法由原始 PCFG 与 Leet 变体的参数按 50:50 插值得到。对含 \(k\) 个展开项的模板，先按位置统计结构标签的边缘分布，将各位置边缘相乘，并在同一 \(k\) 的已见模板集合内归一化，得到回退结构先验 \(Q\)。最终结构权重固定为
+\[
+P_{\mathrm{Structure10}}=0.90P_{\mathrm{interp}}+0.10Q.
+\]
+该做法保留原有结构支持、按模板长度分组的概率质量以及全部终结符表，仅对稀疏结构间的先验质量作平滑。
+
+结构与片段统计只来自对应来源的官方训练文件；模型对冻结父语法执行确定性参数变换。枚举器按推导概率取出结构，再由语法展开片段并输出候选，重复推导输出仍占用猜测预算。1000 万次八场景平均成功率为 7.282\%，改进集中在结构先验，未见整模板与未见终结片段仍受原语法支持范围约束。
+
+\subsection{Open-Vocab Markov-PCFG：结构与片段的开放支持}
+
+封闭词表 PCFG 只能在观察过的终结片段和结构上分配质量。Open-Vocab Markov-PCFG 将口令拆分为小写、大写、数字及其他可打印字符的最大连续片段，先估计片段类型与长度序列的结构先验，再估计每个结构位置的片段概率，从而在完整可打印字符空间中为训练未见片段保留模型支持。
+
+在片段层，对每个“字符类别、片段长度”建立位置条件的正向与反向字符 n-gram，两方向的归一化序列分布按权重混合；键专属转移分布与字符类别级分布插值，后者再向较短上下文回退。终结片段概率将经验频率与双向 Markov 概率按质量参数 \(\rho\) 混合。在结构层，以带起始、转移、结束事件的长度受限 run-token Markov grammar 为未见结构赋值，再与经验结构频率按 \(\eta\) 混合；结构概率在长度不超过 32 的空间归一化。
+
+正反向字符模型分别经 beam 扩展生成片段候选，并与已见片段组成有限候选表；结构语法通过最佳完成上界搜索取出高分结构，与已见结构取并集。候选表按结构先验和各片段对数概率之和排序，交由候选枚举器输出。RockYou 与 000webhost 的已选模型分别采用六阶、七阶字符模型，双向权重均为 0.50，终结符 Markov 质量均为 0.90；000webhost 结构语法质量为 0.20。1000 万次八场景平均成功率为 7.556\%。
+
+\subsection{FusionEqual3：三路固定预算归并}
+
+三种传统专家侧重点不同：纯 Weir PCFG 提供按结构/终结符推导概率排序的组合，OMEN4 提供字符顺序模型的高频序列，LearnedAffix 从训练来源学习字母词根、前缀、大小写模式与后缀组合。FusionEqual3 不重新训练联合评分器，而让三个已排序专家流共享一个物理猜测预算。
+
+实现固定按“PCFG \(\rightarrow\) OMEN4 \(\rightarrow\) LearnedAffix”轮流读取，比例为 1:1:1。例如 1000 万次预算分别从三路取 3,333,334、3,333,333、3,333,333 行；该实现不做全局去重，跨专家重复行照样消耗物理预算。固定轮转保留了三类模型的不同覆盖区域，1000 万次八场景平均达到 8.246\%，高于各单项；它未利用候选边际收益动态调整比例，重复行与传统模型的表达边界限制了预算效率。
+
+\begin{table}[htbp]
+\centering
+\caption{非 LLM 方法 1000 万次八场景平均成功率}
+\begin{tabular}{lr}
+\toprule
+方法 & 1000 万次八场景平均成功率 \\
+\midrule
+Improved Markov & 6.900\% \\
+PCFG Structure10 & 7.282\% \\
+Open-Vocab Markov-PCFG & 7.556\% \\
+FusionEqual3 & 8.246\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+课程参考值为 Markov 4.18\% 与 PCFG 7.21\%；改进 Markov 高于 Markov 参考值，PCFG Structure10 与 Open-Vocab Markov-PCFG 高于 PCFG 参考值。上述方法从字符条件概率、语法模板、开放片段及多路覆盖四个方向扩展候选空间，但共同依赖有限阶统计或人工定义的结构单元，难以完整表达长距离语义关联与复杂非线性前缀交互。这推动了后续 PassLLM 语义建模、RFGuess 前缀分类以及字符分布层的动态融合。
+
+\section{PassLLM 复现与改进}
+
+PassLLM 将批量口令猜测表述为条件语言生成：给定固定的 trawling 任务提示和已生成的口令前缀，预测下一字符或结束符。语言模型擅长建模长程上下文，转换为逐字符口令序列后，既能对完整口令给出连乘概率，也能从同一条件分布采样候选。来源专属模型只由训练来源决定，同一模型在四个测试来源上共享相同提示与参数。
+
+沿袭官方 PassLLM 的 trawling 提示格式，以 \texttt{Password:} 作为提示结尾；编码时按需在提示开头加入起始符（BOS）。字符词表将 95 个可打印 ASCII 字符映射到模型 token，并加入结束符（EOS）。训练样本拼接“提示 token + 口令字符 token + EOS”，损失标签屏蔽提示部分，仅学习字符和结束事件。
+
+本组以 \texttt{mistralai/Mistral-7B-v0.1} 作为共享底模，在 RockYou 与 000webhost 各 100 万条训练记录上分别进行 NF4 双量化 QLoRA 微调。4-bit 基模降低显存占用，计算使用 BF16；LoRA 仅向注意力的 \texttt{q\_proj}、\texttt{k\_proj}、\texttt{v\_proj} 注入低秩更新，rank 为 16、alpha 为 32、dropout 为 0.3。有效 batch 均为 1024，两来源通过不同 micro-batch 与梯度累积配置达到该值。训练过程记录配置与分步检查点，并保留训练日志。
+
+推理时，固定提示启动自回归采样，每一步在 95 字符加 EOS 的候选空间选择下一 token；评测脚本以最多 30 个新 token 生成 100,000 个分布样本，并计算样本口令及四份测试口令的模型概率。模型概率来自每一字符位置的受限字符词表 softmax，整串对数概率为逐位置对数概率之和。将采样概率排序后，对高于测试口令概率的样本按其逆概率累计贡献，估计测试口令的猜测排名，并在三个预算点统计命中。
+
+PassLLM 单模型在 1000 万次预算下的八场景平均成功率为 \textbf{10.449500\%}。严格 M12 的 RockYou 侧绑定训练完成的第 \textbf{2930} 步 final adapter；000webhost 侧绑定第 \textbf{2175} 步选定 adapter。PassLLM 构成了强于传统模型的语义基线，能够覆盖字符频数与固定模板难以表达的组合；其计算需求和按固定提示进行的字符采样，使前段候选仍存在与结构/键盘模式模型互补的空间。
+
+\section{RFGuess 实现}
+
+RFGuess 承接 Wang 等人在 \textit{Password Guessing Using Random Forest} 中的核心思想：沿用“从前缀逐字符生成口令”的框架，但将下一字符分布估计转化为监督多分类。每条训练口令在每个字符位置形成一个输入/标签样本，末尾再形成一次结束符样本。与显式 n-gram 条件表相比，随机森林可在前缀的不同字符属性、键盘位置与当前位置之间学习非线性分裂规则，无需对每种组合维护单独频数表。
+
+模型将每个前缀字符编码为四个离散量：字符类型、类型内序号、美式键盘行和键盘列。取最近六个字符（不足时以起始特征补齐）并追加口令当前位置、当前字母/数字/特殊字符片段内偏移，得到 26 维特征。字符类型与类内序号区分大小写、数字和特殊符号；键盘坐标可表示连续按键与邻近按键模式；两个位置特征提供整串进度和局部片段位置。分类空间为 96 类：95 个 U+0020--U+007E 可打印 ASCII 字符及一个结束符。
+
+每来源用对应官方训练文件构造 \(\text{len(password)}+1\) 个监督样本。预测时先把森林输出扩展到固定 96 类，再对每一类加 \(\delta=0.001\) 并归一化：
+\[
+p_\delta(c\mid h)=\frac{p_{\mathrm{RF}}(c\mid h)+\delta}{1+96\delta}.
+\]
+这样即使某字符在当前森林投票中缺席，也能形成可比较的非零候选概率；完整口令概率包括全部字符转移及最终结束符转移。
+
+评估过程批量构造存活前缀并按平滑分布逐步采样，再批量计算测试口令对数概率；将样本按对数概率降序排列后，对高概率样本累加 \(1/P(x)\) 权重，以 Monte Carlo 估计猜测次数并与预算阈值比较。模型亦支持有限分支的 best-first 候选生成，历史 1000 万次结果采用 MC 排名估计。
+
+两个 RFGuess 模型均以各自完整的官方 100 万条训练文件训练；随机森林包含 30 棵树，使用 Gini 不纯度，叶节点最小样本数为 10，最大特征比例为 0.8，随机种子固定为 20261106。RFGuess 单模型的 1000 万次八场景平均为 \textbf{15.148\%}，同站平均 19.002\%，跨站平均 13.863\%。
+
+相对 PassLLM 单模型，RFGuess 在历史主指标上更高，说明可解释的局部前缀和键盘特征在批量猜测中具有较高边际价值。模型仍以最近六字符和固定编码为主要视野，跨站语义、词片段及更长距离依赖由 PassLLM 提供补充。
+
+\section{严格 M12：PassLLM × RFGuess 的前缀门控融合}
+
+\subsection{模型动机与逐字符融合}
+
+PassLLM 从上下文语言规律出发，对语义片段、自然语言式组合及长尾串给出连续的字符生成分布；RFGuess 将字符类别、键盘位置和局部前缀交互映射为随机森林分类概率。前者提供长距离语义表示，后者对短前缀与键盘模式作细粒度判断。M12 不在生成完整候选后做固定比例轮转，也不对两模型的整串得分取平均，而是在每一个字符位置融合两个专家的 96 类下一字符分布：
+\[
+p_{\mathrm{M12}}(c\mid h)
+=
+g(h)\,p_{\mathrm{PassLLM}}(c\mid h)
++
+\bigl[1-g(h)\bigr]\,p_{\mathrm{RFGuess}}(c\mid h),
+\]
+使专家权重随已经生成的前缀动态变化。
+
+\subsection{八维路由特征与 MLP 门控}
+
+对两个专家的条件分布计算八维前缀特征：
+\begin{enumerate}[leftmargin=2em,itemsep=0.2em]
+  \item 当前位置除以 32，表示整串生成进度；
+  \item 当前片段内偏移除以 32，表示结构局部位置；
+  \item 第 3--4 维：两个专家最大字符概率的对数，刻画各自最强预测的置信度；
+  \item 第 5--6 维：两个专家以 \(\log 96\) 归一化的分布熵，刻画预测集中程度；
+  \item 分布总变差距离 \(\frac{1}{2}\sum_c |p_{\mathrm{LLM}}(c)-p_{\mathrm{RF}}(c)|\)，刻画专家分歧；
+  \item 两个专家 Top-1 字符是否一致，刻画直接共识。
+\end{enumerate}
+位置特征使路由随生成阶段变化，分布统计使路由随专家当下的可靠性与分歧变化。
+
+严格门控由两层隐藏层宽度分别为 16 与 8 的 MLP 定义，每层使用 Tanh 激活；最终线性输出经 Sigmoid 得到 \(g(h)\in(0,1)\)。输入先按该来源训练特征的均值与标准差标准化。每个来源拥有独立 MLP，输出控制 PassLLM 系数，\(1-g(h)\) 控制 RFGuess；两个归一化 96 类分布的凸组合仍是合法下一字符分布。
+
+\subsection{门控训练与评估流程}
+
+门控训练先从每个来源的官方 100 万条训练记录中以固定随机种子无放回抽取 10 万条，并按原文件索引排序。在这 10 万条上读取冻结的 PassLLM 与 RFGuess 每一位置的条件分布，连同实际下一字符及 EOS 形成门控样本。训练以混合后真实下一字符的负对数概率为目标，仅更新小型门控网络，不更新 PassLLM 或随机森林。
+
+最终融合推理固定加载第 2930 步 RockYou adapter、第 2175 步 000webhost adapter、两个 RFGuess 模型与两份严格 MLP 门控权重。生成阶段从任务提示出发，逐步计算两个专家分布和门控系数，在融合分布上抽取下一字符；遇到 EOS 后完成候选，最长生成 32 个字符，并累加所选字符的融合对数概率。每个训练来源取得 100,000 条样本，采样种子均为 50001；同一批样本用于三个预算点。
+
+评测阶段对四份测试集逐口令计算完整融合对数概率，并将采样流按概率降序排序。设直接样本为 \(x_i\)，测试口令为 \(y\)，预算排名估计量为
+\[
+\widehat G(y)=\frac{1}{M}\sum_{i=1}^{M}
+\frac{\mathbf{1}\{P(x_i)>P(y)\}}{P(x_i)}.
+\]
+对每个预算 \(B\in\{10^6,10^7,10^8\}\) 统计 \(\widehat G(y)\le B\) 的测试口令占比，两训练来源共形成八场景。
+
+\begin{table}[htbp]
+\centering
+\caption{严格 M12 八场景成功率（\%）}
+\begin{tabular}{llrrr}
+\toprule
+训练来源 & 测试来源 & 100 万 & \textbf{1000 万} & 1 亿 \\
+\midrule
+RockYou & RockYou & 11.045 & 26.839 & 45.132 \\
+RockYou & 000webhost & 4.731 & 10.283 & 17.771 \\
+RockYou & Taobao & 2.332 & 6.626 & 15.293 \\
+RockYou & Libero & 13.984 & 25.278 & 38.009 \\
+000webhost & RockYou & 8.891 & 19.370 & 33.490 \\
+000webhost & 000webhost & 9.575 & 16.515 & 24.617 \\
+000webhost & Taobao & 3.678 & 8.393 & 17.018 \\
+000webhost & Libero & 13.323 & 24.335 & 36.740 \\
+\midrule
+\multicolumn{2}{l}{\textbf{八场景平均}} & \textbf{8.444875} & \textbf{17.204875} & \textbf{28.508750} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+1000 万次主指标比 RFGuess 单模型的 15.148\% 高 \textbf{2.056875} 个百分点，比课程材料中的 2025 PassLLM 参考值 10.95\% 高 \textbf{6.254875} 个百分点；八个场景的 1000 万次结果均高于 RFGuess。结果来自严格 M12 的两份四场景直接采样评估，八项相加后除以八。
+
+\subsection{双专家学习行为与分布互补机制}
+
+为了解释 M12 的增益来源，本组进一步审计了 PassLLM 与 RFGuess 的生成分布、结构覆盖和命中集合重叠。两者的归纳偏置存在系统性差异，并非两个同质模型做重复扫描。
+
+\textbf{PassLLM：全局隐式记忆与集中概率质量。} PassLLM 读取完整前缀，更容易学到长一点的组合、常见词形、姓名或单词加数字、已知模板的重新拼接以及整体节奏。其输出概率高度集中：RockYou 训练流重复率约 13.5\%，大量概率集中在 \texttt{123456} 等高频口令；000webhost 训练流中 93.3\% 为字母数字组合。结构归因显示，在 1000 万次预算下，PassLLM 命中中“已知模板 + 已知片段的新组合”覆盖约 28.38\%，而全新模板覆盖仅约 0.093\%。PassLLM 擅长重组已有模式，但不是任意新结构的强推理器。
+
+\textbf{RFGuess：局部字符特征与分散概率覆盖。} RFGuess 直接观察最近 6 个字符的类型、美式键盘行列和当前位置/片段偏移，只维护局部前缀的非线性分类边界。生成结果包含更多大小写切换、特殊符号和较长结构。它在最前面的 10 万条短流中命中率较低，但在 1000 万次预算下的八场景平均达到 15.148\%，高于 PassLLM 的 10.450\%。RFGuess 像键盘痕迹检验员，关注局部按键轨迹、相邻键、字符类别切换和片段位置；PassLLM 则是读过海量语料的模式读者，关注更长的整体语义与组合节奏。
+
+\textbf{命中集合高度互补。} 在统一审计中，两专家前 10 万次命中的并集为 2053 个“场景\(\times\)口令”，仅 159 个同时被两者命中，Jaccard 仅 7.7\%。严格 MLP 的 794 个短流命中中，有 502 个没有出现在任一专家同一批 10 万命中里；同时它也替换掉了部分 PassLLM 原有头部命中。互补的本质是：一个模型的盲区恰好落在另一个模型看得清的区域。
+
+\subsection{逐前缀门控路由机制与融合归因}
+
+严格 M12 的 MLP 学到的是逐前缀可靠度路由：当两专家一致、分布差异较小或 PassLLM 更自信时，\(g(h)\) 显著升高；当两者分歧、RFGuess 在该前缀更自信时，\(g(h)\) 降到接近零。它并非固定 50/50，而是在每一步重新决定更信任哪台仪器。
+
+融合在长预算上效果成立。严格 MLP 把整口令负对数概率降至 23.6692 与 30.3627，均优于最佳单专家；1000 万次 Monte Carlo 八场景平均达到 17.204875\%，高于 RFGuess 的 15.148\% 与 PassLLM 的 10.4495\%。同时，探索性 MLP 在两个训练来源上均明显优于事后最优固定混合；严格 MLP 在 000webhost 上也超过固定混合，但在 RockYou 上未超过该诊断上界。这说明 RockYou 上的严格增益主要来自合理的概率平滑与专家集成，复杂条件路由的额外价值仍有优化空间。
+
+短预算头部则呈现不同权衡。实际有序生成 10 万条时，PassLLM 平均 0.209\%，严格 MLP 0.099\%，RFGuess 0.068\%。融合为了照顾 RFGuess 的分散尾部，会重新分配一部分概率质量，因此提升了联合概率与长预算覆盖，但牺牲了部分 PassLLM 最集中的高频首选。若部署预算只有 10 万次，需要针对 top-K 头部继续优化。
+
+\section{同站与跨站表现}
+
+RockYou\(\rightarrow\)RockYou、000webhost\(\rightarrow\)000webhost 为两个同站场景，其余六项为跨站场景。严格 M12 在 1000 万次预算下同站平均 \textbf{21.677\%}、跨站平均 \textbf{15.714167\%}。与 RFGuess 同站 19.002\%、跨站 13.863333\% 对照，分别提高 \textbf{2.675} 与 \textbf{1.850834} 个百分点。000webhost、Taobao、Libero 等跨站目标共同体现了融合模型在异域口令分布上的覆盖能力。
+
+\section{后续研究方向}
+
+现有 M12 由两个冻结专家和来源专属动态门控组成。下一阶段可扩展为异构混合专家模型：接入 Markov、PCFG、OMEN 与 Affix 等候选专家，结合长度、字符组成、结构模板及训练来源学习动态路由，并在统一预算与跨站协议下比较新增专家的边际贡献。
+
+\section{本组主要工作}
+
+本组完成课程官方数据清洗与固定划分；建立 Markov、PCFG、Open-Vocab Markov-PCFG 和 FusionEqual3 等非 LLM 对照；复现 PassLLM 双来源 QLoRA 训练与 MC 评估；实现并评测 RFGuess 随机森林口令猜测；最终整合严格 M12 双专家 MLP 门控模型与八场景三预算评估。
+
+\end{document}
