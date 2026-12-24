@@ -1,0 +1,490 @@
+\documentclass[a4paper,UTF8,fontset=fandol,zihao=-4]{ctexart}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{setspace}
+
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{positioning}
+
+\definecolor{nkpurple}{RGB}{110,42,132}
+\definecolor{nkgray}{RGB}{80,80,80}
+\definecolor{lightpurple}{RGB}{246,241,249}
+\definecolor{m12}{RGB}{110,42,132}
+\definecolor{rfcolor}{RGB}{31,119,180}
+\definecolor{passcolor}{RGB}{214,39,40}
+\definecolor{fusioncolor}{RGB}{127,127,127}
+\definecolor{opencolor}{RGB}{148,103,189}
+\definecolor{pcfgcolor}{RGB}{255,127,14}
+\definecolor{markovcolor}{RGB}{44,160,44}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=nkpurple,
+  urlcolor=nkpurple
+}
+
+\titleformat{\section}{\large\bfseries\color{nkpurple}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{nkpurple}}{\thesubsection}{0.7em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{nkgray} 人工智能数据与模型安全课程大作业}
+\fancyhead[R]{\small\color{nkgray} 实验结果与分析}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.35em}
+\onehalfspacing
+
+\captionsetup{font=small,labelfont=bf,labelsep=quad}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{2.2cm}
+  {\large\color{nkgray} 南开大学 \quad 人工智能数据与模型安全课程大作业\par}
+  \vspace{1.6cm}
+  {\Huge\bfseries\color{nkpurple} 口令猜测方法的设计与评估\par}
+  \vspace{0.6cm}
+  {\LARGE\bfseries\color{nkpurple} 实验结果与分析\par}
+  \vspace{2.2cm}
+  \begin{tabular}{rl}
+    \textbf{组\quad 长：} & 唐\quad 健 \\[0.4em]
+    \textbf{组\quad 员：} & 张露桐、杨思远、邹瑛琦、丁子昂 \\
+  \end{tabular}
+  \vfill
+  {\large 课程：人工智能数据与模型安全\par}
+  \vspace{0.5cm}
+  {\large \today\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{核心结论与七种方法均值}
+
+在 1000 万次预算下，最终模型 M12 的八场景平均成功率估计为 \textbf{17.204875\%}，比 RFGuess 的 15.148000\% 高 \textbf{2.056875} 个百分点，比 PassLLM 的 10.449500\% 高 \textbf{6.755375} 个百分点；在八个场景、三档预算共 24 个报告点上，M12 均高于 PassLLM 与 RFGuess。
+
+\begin{table}[htbp]
+\centering
+\caption{七种方法的八场景平均成功率}
+\begin{tabular}{lrrr}
+\toprule
+方法 & 100 万次 & \textbf{1000 万次（主指标）} & 1 亿次 \\
+\midrule
+\rowcolor{lightpurple}\textbf{M12} & \textbf{8.444875\%} & \textbf{17.204875\%} & \textbf{28.508750\%} \\
+RFGuess & 6.935625\% & 15.148000\% & 25.999125\% \\
+PassLLM & 4.080750\% & 10.449500\% & 19.708250\% \\
+\midrule
+FusionEqual3 & 2.305500\% & 8.246375\% & 17.309500\% \\
+Open-Vocab Markov-PCFG & 2.968875\% & 7.555625\% & 12.470125\% \\
+PCFG Structure10 & 2.730875\% & 7.282375\% & 12.986750\% \\
+Improved Markov & 2.244125\% & 6.900125\% & 14.863000\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+四种传统方法在不同预算下的相对次序发生变化：100 万次时 Open-Vocab Markov-PCFG 的均值最高；到 1000 万次和 1 亿次，FusionEqual3 领先。M12 在三档预算下的均值均高于两个单模型专家。
+
+\section{三档预算平均成功率曲线}
+
+图~\ref{fig:overall} 给出七种方法在 100 万、1000 万、1 亿次猜测预算下的八场景平均成功率曲线。横轴为猜测预算，纵轴为八场景平均成功率（\%）。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\linewidth,
+  height=7.2cm,
+  xlabel={猜测预算},
+  ylabel={八场景平均成功率 (\%)},
+  symbolic x coords={1M,10M,100M},
+  xtick=data,
+  xmin=1M, xmax=100M,
+  ymin=0, ymax=32,
+  grid=major,
+  grid style={dashed,gray!25},
+  legend style={at={(0.02,0.98)}, anchor=north west, font=\small, draw=none, fill=none},
+  tick label style={font=\small},
+  label style={font=\small},
+]
+\addplot[color=m12, line width=1.8pt, mark=*, mark size=2.6pt]
+  coordinates {(1M,8.444875) (10M,17.204875) (100M,28.508750)};
+\addlegendentry{M12}
+\addplot[color=rfcolor, line width=1.3pt, mark=square, mark size=2.2pt]
+  coordinates {(1M,6.935625) (10M,15.148000) (100M,25.999125)};
+\addlegendentry{RFGuess}
+\addplot[color=passcolor, line width=1.3pt, mark=triangle, mark size=2.4pt]
+  coordinates {(1M,4.080750) (10M,10.449500) (100M,19.708250)};
+\addlegendentry{PassLLM}
+\addplot[color=fusioncolor, dashed, line width=1.1pt, mark=o, mark size=1.8pt]
+  coordinates {(1M,2.305500) (10M,8.246375) (100M,17.309500)};
+\addlegendentry{FusionEqual3}
+\addplot[color=opencolor, dashed, line width=1.1pt, mark=diamond, mark size=1.9pt]
+  coordinates {(1M,2.968875) (10M,7.555625) (100M,12.470125)};
+\addlegendentry{Open-Vocab Markov-PCFG}
+\addplot[color=pcfgcolor, dashed, line width=1.1pt, mark=pentagon, mark size=1.9pt]
+  coordinates {(1M,2.730875) (10M,7.282375) (100M,12.986750)};
+\addlegendentry{PCFG Structure10}
+\addplot[color=markovcolor, dashed, line width=1.1pt, mark=star, mark size=2.2pt]
+  coordinates {(1M,2.244125) (10M,6.900125) (100M,14.863000)};
+\addlegendentry{Improved Markov}
+\end{axis}
+\end{tikzpicture}
+\caption{七种方法的三档预算平均成功率曲线}
+\label{fig:overall}
+\end{figure}
+
+\section{M12 八场景与逐场景曲线}
+
+\begin{table}[htbp]
+\centering
+\caption{M12 在八个场景、三档预算下的成功率}
+\begin{tabular}{clrrr}
+\toprule
+场景 & 训练集 \(\rightarrow\) 测试集 & 100 万次 & 1000 万次 & 1 亿次 \\
+\midrule
+1 & RockYou \(\rightarrow\) RockYou & 11.045\% & 26.839\% & 45.132\% \\
+2 & RockYou \(\rightarrow\) 000webhost & 4.731\% & 10.283\% & 17.771\% \\
+3 & RockYou \(\rightarrow\) Taobao & 2.332\% & 6.626\% & 15.293\% \\
+4 & RockYou \(\rightarrow\) Libero & 13.984\% & 25.278\% & 38.009\% \\
+5 & 000webhost \(\rightarrow\) RockYou & 8.891\% & 19.370\% & 33.490\% \\
+6 & 000webhost \(\rightarrow\) 000webhost & 9.575\% & 16.515\% & 24.617\% \\
+7 & 000webhost \(\rightarrow\) Taobao & 3.678\% & 8.393\% & 17.018\% \\
+8 & 000webhost \(\rightarrow\) Libero & 13.323\% & 24.335\% & 36.740\% \\
+\midrule
+\rowcolor{lightpurple}\multicolumn{2}{l}{\textbf{八场景平均}} & \textbf{8.444875\%} & \textbf{17.204875\%} & \textbf{28.508750\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\linewidth,
+  height=7.4cm,
+  xlabel={猜测预算},
+  ylabel={场景成功率 (\%)},
+  symbolic x coords={1M,10M,100M},
+  xtick=data,
+  xmin=1M, xmax=100M,
+  ymin=0, ymax=48,
+  grid=major,
+  grid style={dashed,gray!25},
+  legend columns=2,
+  legend style={at={(0.02,0.98)}, anchor=north west, font=\scriptsize, draw=none, fill=none},
+  tick label style={font=\small},
+  label style={font=\small},
+]
+\addplot[color=m12, line width=1.6pt, mark=*, mark size=2.4pt]
+  coordinates {(1M,11.045) (10M,26.839) (100M,45.132)};
+\addlegendentry{RY\(\rightarrow\)RY}
+\addplot[color=rfcolor, line width=1.2pt, mark=square, mark size=2pt]
+  coordinates {(1M,4.731) (10M,10.283) (100M,17.771)};
+\addlegendentry{RY\(\rightarrow\)000}
+\addplot[color=passcolor, line width=1.2pt, mark=triangle, mark size=2pt]
+  coordinates {(1M,2.332) (10M,6.626) (100M,15.293)};
+\addlegendentry{RY\(\rightarrow\)TB}
+\addplot[color=opencolor, line width=1.2pt, mark=diamond, mark size=2pt]
+  coordinates {(1M,13.984) (10M,25.278) (100M,38.009)};
+\addlegendentry{RY\(\rightarrow\)LB}
+\addplot[color=markovcolor, line width=1.2pt, mark=pentagon, mark size=2pt]
+  coordinates {(1M,8.891) (10M,19.370) (100M,33.490)};
+\addlegendentry{000\(\rightarrow\)RY}
+\addplot[color=fusioncolor, line width=1.2pt, mark=o, mark size=2pt]
+  coordinates {(1M,9.575) (10M,16.515) (100M,24.617)};
+\addlegendentry{000\(\rightarrow\)000}
+\addplot[color=pcfgcolor, line width=1.2pt, mark=star, mark size=2pt]
+  coordinates {(1M,3.678) (10M,8.393) (100M,17.018)};
+\addlegendentry{000\(\rightarrow\)TB}
+\addplot[color=black!65, line width=1.2pt, mark=x, mark size=2pt]
+  coordinates {(1M,13.323) (10M,24.335) (100M,36.740)};
+\addlegendentry{000\(\rightarrow\)LB}
+\end{axis}
+\end{tikzpicture}
+\caption{M12 八场景三档预算成功率曲线}
+\end{figure}
+
+\section{同站与跨站分析}
+
+\begin{table}[htbp]
+\centering
+\caption{1000 万次预算下同站与跨站平均对比}
+\begin{tabular}{lrrr}
+\toprule
+指标 & M12 & RFGuess & M12 相对 RFGuess \\
+\midrule
+同站平均（场景 1、6） & 21.677000\% & 19.002000\% & +2.675000 个百分点 \\
+跨站平均（其余 6 项） & 15.714167\% & 13.863333\% & +1.850834 个百分点 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{同站高于跨站的原因。} 同站训练和测试来自相同来源，用户群、口令构造习惯和站点规则更接近；即使排除了完全相同的测试口令，来源内部的统计规律仍会延续。因此 RockYou\(\rightarrow\)RockYou 与 000webhost\(\rightarrow\)000webhost 两个同站场景在 1000 万次下分别达到 26.839\% 和 16.515\%，同站平均为 21.677\%，比跨站平均高约 5.96 个百分点。
+
+\textbf{跨站并不必然低于同站。} 固定 000webhost 训练来源，Libero 的 1000 万次结果为 24.335\%，比同站 000webhost 的 16.515\% 高 7.820 个百分点。两组同站实验不包含 Taobao 或 Libero，而六组跨站实验中有四组来自这两个测试集，分组均值同时反映了来源迁移和目标测试集本身的组成差异。
+
+\textbf{目标测试集影响显著。} 无论用 RockYou 还是 000webhost 训练，M12 在 Libero 上的 1000 万次结果均超过 24\%（25.278\% 与 24.335\%），而在 Taobao 上均低于 9\%（6.626\% 与 8.393\%）。训练来源相同的情况下，Libero 与 Taobao 的差距达到 18.652 个百分点（RockYou 训练）和 15.942 个百分点（000webhost 训练），说明目标域的口令分布与训练来源的接近程度对成功率有直接影响。
+
+\textbf{不同预算下场景相对次序会变化。} 在 RockYou 训练下，100 万次时 Libero 的 M12 结果为 13.984\%，高于同站 RockYou 的 11.045\%；到 1000 万次，同站反超 1.561 个百分点；到 1 亿次，差距扩大到 7.123 个百分点。因此只看主指标会遗漏不同预算下场景排序的变化。
+
+\textbf{融合收益覆盖同站与跨站。} M12 相对 RFGuess 在八个场景的 1000 万次差值为 +0.686 到 +3.248 个百分点不等；跨站平均提高 1.850834 个百分点，同站平均提高 2.675 个百分点，说明平均提升并非只由两个同站场景贡献。
+
+\section{各训练来源下的四测试集对比}
+
+\subsection{RockYou 训练来源}
+
+\begin{table}[htbp]
+\centering
+\caption{RockYou 训练来源下 M12 的四个场景结果}
+\begin{tabular}{lrrr}
+\toprule
+测试集 & 100 万次 & 1000 万次 & 1 亿次 \\
+\midrule
+RockYou & 11.045\% & 26.839\% & 45.132\% \\
+000webhost & 4.731\% & 10.283\% & 17.771\% \\
+Taobao & 2.332\% & 6.626\% & 15.293\% \\
+Libero & 13.984\% & 25.278\% & 38.009\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\linewidth,
+  height=6.4cm,
+  xlabel={猜测预算},
+  ylabel={场景成功率 (\%)},
+  symbolic x coords={1M,10M,100M},
+  xtick=data,
+  xmin=1M, xmax=100M,
+  ymin=0, ymax=50,
+  grid=major,
+  grid style={dashed,gray!25},
+  legend style={at={(0.02,0.98)}, anchor=north west, font=\scriptsize, draw=none, fill=none},
+]
+\addplot[color=m12, line width=1.4pt, mark=*]
+  coordinates {(1M,11.045) (10M,26.839) (100M,45.132)};
+\addlegendentry{RockYou}
+\addplot[color=rfcolor, line width=1.2pt, mark=square]
+  coordinates {(1M,4.731) (10M,10.283) (100M,17.771)};
+\addlegendentry{000webhost}
+\addplot[color=passcolor, line width=1.2pt, mark=triangle]
+  coordinates {(1M,2.332) (10M,6.626) (100M,15.293)};
+\addlegendentry{Taobao}
+\addplot[color=opencolor, line width=1.2pt, mark=diamond]
+  coordinates {(1M,13.984) (10M,25.278) (100M,38.009)};
+\addlegendentry{Libero}
+\end{axis}
+\end{tikzpicture}
+\caption{RockYou 训练来源下四测试集曲线}
+\end{figure}
+
+\subsection{000webhost 训练来源}
+
+\begin{table}[htbp]
+\centering
+\caption{000webhost 训练来源下 M12 的四个场景结果}
+\begin{tabular}{lrrr}
+\toprule
+测试集 & 100 万次 & 1000 万次 & 1 亿次 \\
+\midrule
+RockYou & 8.891\% & 19.370\% & 33.490\% \\
+000webhost & 9.575\% & 16.515\% & 24.617\% \\
+Taobao & 3.678\% & 8.393\% & 17.018\% \\
+Libero & 13.323\% & 24.335\% & 36.740\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\linewidth,
+  height=6.4cm,
+  xlabel={猜测预算},
+  ylabel={场景成功率 (\%)},
+  symbolic x coords={1M,10M,100M},
+  xtick=data,
+  xmin=1M, xmax=100M,
+  ymin=0, ymax=40,
+  grid=major,
+  grid style={dashed,gray!25},
+  legend style={at={(0.02,0.98)}, anchor=north west, font=\scriptsize, draw=none, fill=none},
+]
+\addplot[color=m12, line width=1.4pt, mark=*]
+  coordinates {(1M,8.891) (10M,19.370) (100M,33.490)};
+\addlegendentry{RockYou}
+\addplot[color=rfcolor, line width=1.2pt, mark=square]
+  coordinates {(1M,9.575) (10M,16.515) (100M,24.617)};
+\addlegendentry{000webhost}
+\addplot[color=passcolor, line width=1.2pt, mark=triangle]
+  coordinates {(1M,3.678) (10M,8.393) (100M,17.018)};
+\addlegendentry{Taobao}
+\addplot[color=opencolor, line width=1.2pt, mark=diamond]
+  coordinates {(1M,13.323) (10M,24.335) (100M,36.740)};
+\addlegendentry{Libero}
+\end{axis}
+\end{tikzpicture}
+\caption{000webhost 训练来源下四测试集曲线}
+\end{figure}
+
+\section{其他方法八场景详细结果}
+
+\subsection{RFGuess}
+
+\begin{table}[htbp]
+\centering
+\caption{RFGuess 八场景成功率}
+\begin{tabular}{clrrr}
+\toprule
+场景 & 训练集 \(\rightarrow\) 测试集 & 100 万次 & 1000 万次 & 1 亿次 \\
+\midrule
+1 & RockYou \(\rightarrow\) RockYou & 9.062\% & 23.591\% & 41.122\% \\
+2 & RockYou \(\rightarrow\) 000webhost & 3.839\% & 8.955\% & 15.909\% \\
+3 & RockYou \(\rightarrow\) Taobao & 1.943\% & 5.940\% & 13.772\% \\
+4 & RockYou \(\rightarrow\) Libero & 11.678\% & 22.430\% & 34.477\% \\
+5 & 000webhost \(\rightarrow\) RockYou & 7.118\% & 16.881\% & 30.758\% \\
+6 & 000webhost \(\rightarrow\) 000webhost & 7.840\% & 14.413\% & 22.419\% \\
+7 & 000webhost \(\rightarrow\) Taobao & 3.017\% & 7.387\% & 15.525\% \\
+8 & 000webhost \(\rightarrow\) Libero & 10.988\% & 21.587\% & 34.011\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{PassLLM}
+
+\begin{table}[htbp]
+\centering
+\caption{PassLLM 八场景成功率}
+\begin{tabular}{clrrr}
+\toprule
+场景 & 训练集 \(\rightarrow\) 测试集 & 100 万次 & 1000 万次 & 1 亿次 \\
+\midrule
+1 & RockYou \(\rightarrow\) RockYou & 5.524\% & 19.952\% & 39.097\% \\
+2 & RockYou \(\rightarrow\) 000webhost & 1.549\% & 4.996\% & 10.934\% \\
+3 & RockYou \(\rightarrow\) Taobao & 1.511\% & 4.875\% & 13.604\% \\
+4 & RockYou \(\rightarrow\) Libero & 11.887\% & 22.097\% & 33.584\% \\
+5 & 000webhost \(\rightarrow\) RockYou & 2.537\% & 8.204\% & 17.099\% \\
+6 & 000webhost \(\rightarrow\) 000webhost & 3.854\% & 9.576\% & 16.688\% \\
+7 & 000webhost \(\rightarrow\) Taobao & 0.853\% & 2.610\% & 6.614\% \\
+8 & 000webhost \(\rightarrow\) Libero & 4.931\% & 11.286\% & 20.046\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{FusionEqual3}
+
+\begin{table}[htbp]
+\centering
+\caption{FusionEqual3 八场景成功率}
+\begin{tabular}{clrrr}
+\toprule
+场景 & 训练集 \(\rightarrow\) 测试集 & 100 万次 & 1000 万次 & 1 亿次 \\
+\midrule
+1 & RockYou \(\rightarrow\) RockYou & 1.974\% & 12.987\% & 29.063\% \\
+2 & RockYou \(\rightarrow\) 000webhost & 0.417\% & 4.521\% & 9.815\% \\
+3 & RockYou \(\rightarrow\) Taobao & 0.670\% & 2.764\% & 8.074\% \\
+4 & RockYou \(\rightarrow\) Libero & 5.433\% & 14.968\% & 26.905\% \\
+5 & 000webhost \(\rightarrow\) RockYou & 2.022\% & 7.516\% & 18.516\% \\
+6 & 000webhost \(\rightarrow\) 000webhost & 2.207\% & 6.560\% & 12.457\% \\
+7 & 000webhost \(\rightarrow\) Taobao & 0.818\% & 2.547\% & 7.173\% \\
+8 & 000webhost \(\rightarrow\) Libero & 4.903\% & 14.108\% & 26.473\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Open-Vocab Markov-PCFG}
+
+\begin{table}[htbp]
+\centering
+\caption{Open-Vocab Markov-PCFG 八场景成功率}
+\begin{tabular}{clrrr}
+\toprule
+场景 & 训练集 \(\rightarrow\) 测试集 & 100 万次 & 1000 万次 & 1 亿次 \\
+\midrule
+1 & RockYou \(\rightarrow\) RockYou & 3.421\% & 11.716\% & 19.014\% \\
+2 & RockYou \(\rightarrow\) 000webhost & 1.589\% & 5.757\% & 10.510\% \\
+3 & RockYou \(\rightarrow\) Taobao & 0.657\% & 1.872\% & 4.006\% \\
+4 & RockYou \(\rightarrow\) Libero & 5.700\% & 10.823\% & 15.703\% \\
+5 & 000webhost \(\rightarrow\) RockYou & 2.315\% & 7.450\% & 13.961\% \\
+6 & 000webhost \(\rightarrow\) 000webhost & 2.978\% & 7.628\% & 12.875\% \\
+7 & 000webhost \(\rightarrow\) Taobao & 1.074\% & 2.807\% & 5.619\% \\
+8 & 000webhost \(\rightarrow\) Libero & 6.017\% & 12.392\% & 18.073\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{PCFG Structure10}
+
+\begin{table}[htbp]
+\centering
+\caption{PCFG Structure10 八场景成功率}
+\begin{tabular}{clrrr}
+\toprule
+场景 & 训练集 \(\rightarrow\) 测试集 & 100 万次 & 1000 万次 & 1 亿次 \\
+\midrule
+1 & RockYou \(\rightarrow\) RockYou & 3.713\% & 12.702\% & 21.750\% \\
+2 & RockYou \(\rightarrow\) 000webhost & 1.785\% & 5.896\% & 10.990\% \\
+3 & RockYou \(\rightarrow\) Taobao & 0.574\% & 1.667\% & 3.835\% \\
+4 & RockYou \(\rightarrow\) Libero & 5.423\% & 11.116\% & 17.784\% \\
+5 & 000webhost \(\rightarrow\) RockYou & 2.036\% & 6.628\% & 13.215\% \\
+6 & 000webhost \(\rightarrow\) 000webhost & 2.948\% & 7.654\% & 12.930\% \\
+7 & 000webhost \(\rightarrow\) Taobao & 0.697\% & 1.914\% & 4.493\% \\
+8 & 000webhost \(\rightarrow\) Libero & 4.671\% & 10.682\% & 18.897\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Improved Markov}
+
+\begin{table}[htbp]
+\centering
+\caption{Improved Markov 八场景成功率}
+\begin{tabular}{clrrr}
+\toprule
+场景 & 训练集 \(\rightarrow\) 测试集 & 100 万次 & 1000 万次 & 1 亿次 \\
+\midrule
+1 & RockYou \(\rightarrow\) RockYou & 2.969\% & 10.858\% & 24.189\% \\
+2 & RockYou \(\rightarrow\) 000webhost & 0.413\% & 1.786\% & 4.943\% \\
+3 & RockYou \(\rightarrow\) Taobao & 1.081\% & 3.898\% & 10.617\% \\
+4 & RockYou \(\rightarrow\) Libero & 5.876\% & 12.245\% & 22.308\% \\
+5 & 000webhost \(\rightarrow\) RockYou & 1.666\% & 6.907\% & 17.830\% \\
+6 & 000webhost \(\rightarrow\) 000webhost & 1.080\% & 3.240\% & 7.193\% \\
+7 & 000webhost \(\rightarrow\) Taobao & 1.002\% & 3.579\% & 9.286\% \\
+8 & 000webhost \(\rightarrow\) Libero & 3.866\% & 12.688\% & 22.538\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{结果摘要}
+
+\begin{itemize}[leftmargin=2em,itemsep=0.35em]
+  \item 最终模型 M12 在 1000 万次主指标上达到 \textbf{17.204875\%}，为七种方法最高。
+  \item M12 相对 RFGuess 提升 \textbf{2.056875} 个百分点，相对 PassLLM 提升 \textbf{6.755375} 个百分点。
+  \item M12 在八个场景、三档预算的 24 个报告点上均高于 PassLLM 与 RFGuess。
+  \item M12 同站平均 \textbf{21.677000\%}，跨站平均 \textbf{15.714167\%}；跨站平均比 RFGuess 高 \textbf{1.850834} 个百分点。
+  \item 000webhost 训练 \(\rightarrow\) Libero 测试的 M12 结果为 \textbf{24.335\%}，高于同站 000webhost \(\rightarrow\) 000webhost 的 \textbf{16.515\%}。
+\end{itemize}
+
+\end{document}
