@@ -41,7 +41,7 @@ def feature_rows(p_llm: np.ndarray, p_rf: np.ndarray, position: int, length: int
     return np.asarray(
         [
             position / 32.0,
-            R.seg_offset(password, position) / 32.0,
+            R.prefix_seg_offset(password, position) / 32.0,
             float(np.log(pl.max())),
             float(np.log(pr.max())),
             entropy_l,

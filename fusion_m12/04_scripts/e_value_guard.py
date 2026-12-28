@@ -12,6 +12,8 @@ import rfguess as R
 
 
 def gate_feature_tensor(p_llm, p_rf, prefixes, device):
+    """Build the 8 gate features. `prefixes` must be the already-generated prefixes
+    (pw[:i]); never pass a complete password when predicting an earlier position."""
     p_llm = p_llm.to(device=device, dtype=torch.float32).clamp_min(1e-12)
     p_rf = p_rf.to(device=device, dtype=torch.float32).clamp_min(1e-12)
     position = torch.tensor(
@@ -20,7 +22,7 @@ def gate_feature_tensor(p_llm, p_rf, prefixes, device):
         device=device,
     )
     segment_offset = torch.tensor(
-        [R.seg_offset(prefix, len(prefix)) / 32.0 for prefix in prefixes],
+        [R.prefix_seg_offset(prefix, len(prefix)) / 32.0 for prefix in prefixes],
         dtype=torch.float32,
         device=device,
     )

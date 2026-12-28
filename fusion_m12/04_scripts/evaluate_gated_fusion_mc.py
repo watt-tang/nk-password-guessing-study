@@ -136,7 +136,7 @@ def score_fused_logps(
             pos_feature = (positions / 32.0).reshape(1, -1).expand(b, -1)
             segment_offsets = torch.tensor(
                 [
-                    [R.seg_offset(pw, position) / 32.0 for position in range(length + 1)]
+                    [R.prefix_seg_offset(pw, position) / 32.0 for position in range(length + 1)]
                     for pw in chunk
                 ],
                 dtype=torch.float32,
