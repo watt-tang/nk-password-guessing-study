@@ -92,7 +92,11 @@ def _seg_starts(pw: str) -> list[int]:
 
 
 def seg_offset(pw: str, i: int) -> int:
-    """位置 i（0-based，i 可为 len(pw) 表示结束符位置）在所在 L/D/S 片段内的 0-based 偏移。"""
+    """位置 i（0-based，i 可为 len(pw) 表示结束符位置）在所在 L/D/S 片段内的 0-based 偏移。
+
+    注意：位置 i 的分段边界取决于 pw[i] 的类型。若用来构造“预测位置 i”的特征，
+    只能传入已生成的前缀 pw[:i]；否则会提前看到下一位字符。请使用 prefix_seg_offset()。
+    """
     s = 0
     for st in _seg_starts(pw):
         if st <= i:
@@ -102,8 +106,16 @@ def seg_offset(pw: str, i: int) -> int:
     return i - s
 
 
+def prefix_seg_offset(pw: str, i: int) -> int:
+    """预测位置 i 时可见的片段内偏移：只使用已生成的前缀 pw[:i]。"""
+    return seg_offset(pw[:i], i)
+
+
 def prefix_features(pw: str, i: int) -> list[int]:
-    """预测位置 i（0-based，i==len(pw) 表示预测结束符）处的 26 维特征。"""
+    """预测位置 i（0-based，i==len(pw) 表示预测结束符）处的 26 维特征。
+
+    所有特征只依赖已生成的前缀 pw[:i]；i == len(pw) 时整串口令就是前缀（预测结束符）。
+    """
     pre = pw[max(0, i - N_ORDER): i]
     feat: list[int] = []
     for _ in range(N_ORDER - len(pre)):
@@ -111,7 +123,7 @@ def prefix_features(pw: str, i: int) -> list[int]:
     for ch in pre:
         feat.extend(_char_feat(ch))
     feat.append(i)                          # offsetInPassword（目标字符的 0-based 下标）
-    feat.append(seg_offset(pw, i))          # offsetInSegment
+    feat.append(prefix_seg_offset(pw, i))   # offsetInSegment（只看已生成前缀）
     return feat
 
 
