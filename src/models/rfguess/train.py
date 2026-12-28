@@ -9,7 +9,10 @@
 """
 import argparse
 import json
-import resource
+try:
+    import resource
+except ImportError:  # Windows has no resource module; training logic is unchanged.
+    resource = None
 import sys
 import time
 from pathlib import Path
@@ -19,7 +22,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rfguess as R
 
-DATA = Path(__file__).resolve().parent / "data"
+REPO = Path(__file__).resolve().parents[3]
+DATA = REPO / "data/processed/train"
 
 # 论文参数：n_estimators=30, criterion=gini, min_samples_leaf=10, max_features=0.8。
 # 因沙箱内存约束（3.9GB）做两处适配并如实记录：
@@ -32,7 +36,7 @@ PARAMS = dict(n_estimators=30, criterion="gini", min_samples_leaf=50,
 
 def load_sample(source, max_passwords, seed=20261106):
     """读训练文件并按频次加权抽样 max_passwords 条（保留重复频次）。"""
-    path = DATA / f"train_{source}.txt"
+    path = DATA / f"{source}_train.txt"
     lines = []
     with open(path, encoding="utf-8") as stream:
         for line in stream:
@@ -75,7 +79,7 @@ def main():
 
     t0 = time.time()
     clf, t_train = R.train_model(X, y, **PARAMS)
-    peak_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
+    peak_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024 if resource else None
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -88,7 +92,7 @@ def main():
     result = dict(
         source=args.source, n_passwords=len(pws), n_samples=int(X.shape[0]),
         load_seconds=round(t_load, 1), build_seconds=round(t_build, 1),
-        train_seconds=round(t_train, 1), peak_rss_mb=round(peak_mb, 0),
+                train_seconds=round(t_train, 1), peak_rss_mb=round(peak_mb, 0) if peak_mb is not None else None,
         model_bytes=model_bytes, model_mb=round(model_bytes / 1e6, 1),
         model_path=str(model_path), params=PARAMS,
         max_features_note="论文 max_features=0.8，因内存约束改用 sklearn 默认 sqrt",

@@ -19,9 +19,10 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rfguess as R
 
-DATA = Path(__file__).resolve().parent / "data"
-MODELS = Path(__file__).resolve().parent / "models"
-RES = Path(__file__).resolve().parent / "results"
+REPO = Path(__file__).resolve().parents[3]
+DATA = REPO / "data/processed/test"
+MODELS = REPO
+RES = REPO / "results/rfguess"
 
 MAIN_BUDGETS = [1_000_000, 10_000_000, 100_000_000]
 CURVE_BUDGETS = [100, 1_000, 10_000, 100_000, 1_000_000, 10_000_000, 100_000_000]
@@ -144,7 +145,7 @@ DIMENSIONS = [
 
 
 def load_tests(name):
-    with open(DATA / f"test_{name}.txt", encoding="utf-8") as f:
+    with open(DATA / f"{name}_test.txt", encoding="utf-8") as f:
         return [line.rstrip("\n") for line in f]
 
 
@@ -163,7 +164,7 @@ def main():
     ap.add_argument("--seed", type=int, default=20261106)
     args = ap.parse_args()
 
-    RES.mkdir(exist_ok=True)
+    RES.mkdir(parents=True, exist_ok=True)
     clf, meta = R.load_model(MODELS / f"rfguess_{args.source}.joblib")
     print(f"模型 {args.source} 已加载（训练口令 {meta['n_passwords']} 条）", flush=True)
 

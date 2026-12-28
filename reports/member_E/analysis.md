@@ -2,6 +2,8 @@
 
 **方法**：RFGuess（trawling 批量猜测）——对 Wang et al., *Password Guessing Using Random Forest*（USENIX Security 2023）的忠实复现与适配。
 
+> **结果状态**：本报告中的模型和成功率是在修复 `offsetInSegment` 的未来信息泄漏之前生成的。修复后必须重新训练两个来源模型并重新运行蒙特卡洛评测，以下数字暂不能作为最终结果。
+
 **结论摘要**：RFGuess 在 1000 万次猜测的八场景平均成功率为 **15.15%**，超过三个课程基线（PassLLM 10.95%、PCFG 7.21%、Markov 4.18%）。同站场景平均 19.00%，跨站 13.86%。
 
 ---
