@@ -1,0 +1,31 @@
+{
+  "method": "organic prefix-gated joint sampling from PassLLM and RFGuess",
+  "evaluation_scope": "not_run; official test is scored only by direct_mc",
+  "source": "000webhost",
+  "gate": "fusion_m12/04_scripts/runs/gated_fusion_000webhost.json",
+  "sample_size": 100000,
+  "sample_seed": 50001,
+  "stream_path": "results/final_m12/strict_m12_000webhost.jsonl.gz",
+  "stream_sha256": "2ac166b1addb69c3e96ab69d2ad8eb313cfb62fcf1830a94344abe048959f26b",
+  "evaluation_records": 0,
+  "checkpoints": {},
+  "unique_strings": 97334,
+  "duplicate_rate": 0.026660000000000017,
+  "generation_seconds": 1419.9832231998444,
+  "candidates_per_second": 70.42336723856229,
+  "rf_meta": {
+    "source": "000webhost",
+    "n_passwords": 1000000,
+    "n_samples": 11054004,
+    "params": {
+      "n_estimators": 30,
+      "criterion": "gini",
+      "min_samples_leaf": 10,
+      "max_features": 0.8,
+      "n_jobs": 16,
+      "random_state": 20261106
+    },
+    "seed": 20261106
+  },
+  "gate_model": "external_assets/m12/gates/official_gate_000webhost_mlp16x8_tanh.pt"
+}

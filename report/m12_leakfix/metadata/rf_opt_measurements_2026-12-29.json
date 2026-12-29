@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-29",
+  "scope": "lightweight held-out training-data validation; no full 10M resampling; no test-set tuning",
+  "split": {
+    "seed": 20261229,
+    "train": 900000,
+    "val": 100000
+  },
+  "validation": {
+    "rockyou": {
+      "tokens": 890574,
+      "baseline": {
+        "nll": 2.2645851214117716,
+        "top1": 0.381240638060397,
+        "train_s": 129.3
+      },
+      "trees60": {
+        "nll": 2.2568191488094804,
+        "top1": 0.38176052748002975,
+        "train_s": 250.6
+      },
+      "leaf5": {
+        "nll": 2.28585442043409,
+        "top1": 0.3837176921850402,
+        "train_s": 134.5
+      },
+      "order8": {
+        "nll": 2.2617490447526336,
+        "top1": 0.3816336430212425,
+        "train_s": 157.3
+      }
+    },
+    "000webhost": {
+      "tokens": 1105602,
+      "baseline": {
+        "nll": 2.8106282786809267,
+        "top1": 0.2921087335225515,
+        "train_s": 209.8
+      },
+      "trees60": {
+        "nll": 2.7926782865125004,
+        "top1": 0.29314075046897525,
+        "train_s": 444.7
+      },
+      "leaf5": {
+        "nll": 2.862817331802307,
+        "top1": 0.29539382164648764,
+        "train_s": 225
+      },
+      "order8": {
+        "nll": 2.808693223884518,
+        "top1": 0.29229505735336947,
+        "train_s": 261.6
+      }
+    },
+    "weighted": {
+      "baseline_nll": 2.567017,
+      "trees60_nll": 2.55361,
+      "relative_nll_change_pct": -0.522,
+      "weighted_top1_baseline": 0.33187,
+      "weighted_top1_trees60": 0.33268
+    }
+  },
+  "final_models": {
+    "rockyou": {
+      "path": "/root/autodl-tmp/rf_opt/rfguess_opt60_rockyou.joblib",
+      "bytes": 17976554143,
+      "train_seconds": 288.7
+    },
+    "webhost": {
+      "path": "/root/autodl-tmp/rf_opt/rfguess_opt60_000webhost.joblib",
+      "bytes": 32514217642,
+      "train_seconds": 462.1
+    },
+    "params": {
+      "n_estimators": 60,
+      "min_samples_leaf": 10,
+      "max_features": 0.8,
+      "criterion": "gini",
+      "n_order": 6,
+      "n_jobs": 16,
+      "random_state": 20261106
+    }
+  },
+  "is_baseline": {
+    "method": "1/q-weighted RF count estimate using frozen M12 sample stream",
+    "overall_pct": {
+      "1000000": 3.053375,
+      "10000000": 7.93675,
+      "100000000": 15.42475
+    },
+    "ess": {
+      "rockyou": 1.0002053,
+      "webhost": 2.2135123
+    },
+    "by_source_10m_pct": {
+      "rockyou": 9.4425,
+      "webhost": 6.431
+    }
+  },
+  "is_opt60_partial": {
+    "rockyou_source_complete_pct": {
+      "1000000": 3.70025,
+      "10000000": 9.49075,
+      "100000000": 18.1995
+    },
+    "note": "000webhost opt60 IS not completed because server SSH became unresponsive after loading the 32.5GB model"
+  },
+  "prediction_opt60": {
+    "overall_pct": {
+      "1000000": 3.0773,
+      "10000000": 7.9814,
+      "100000000": 15.6411
+    },
+    "note": "rockyou source observed opt60 IS; webhost extrapolated using its validation relative NLL gain 0.6386%; subjective round value ~8.0% at 10M, range 7.9–8.2%"
+  },
+  "server_status": "10:26 restart succeeded. Retried webhost opt60 IS only in a fresh process; RSS reached 62.5GB and SSH went unresponsive again about 10:30. Loading the 32.5GB opt60 webhost model in this 62GB instance is not viable. Models/results remain on data disk."
+}

@@ -1,0 +1,31 @@
+{
+  "method": "organic prefix-gated joint sampling from PassLLM and RFGuess",
+  "evaluation_scope": "not_run; official test is scored only by direct_mc",
+  "source": "rockyou",
+  "gate": "fusion_m12/04_scripts/runs/gated_fusion_rockyou.json",
+  "sample_size": 100000,
+  "sample_seed": 50001,
+  "stream_path": "results/final_m12/strict_m12_rockyou.jsonl.gz",
+  "stream_sha256": "119f9d0d7156af95d2e68bc863b336b2ba1f5305cd07992104701c6b3a050ee7",
+  "evaluation_records": 0,
+  "checkpoints": {},
+  "unique_strings": 88545,
+  "duplicate_rate": 0.11455000000000004,
+  "generation_seconds": 1269.8414504528046,
+  "candidates_per_second": 78.74998879926439,
+  "rf_meta": {
+    "source": "rockyou",
+    "n_passwords": 1000000,
+    "n_samples": 8908437,
+    "params": {
+      "n_estimators": 30,
+      "criterion": "gini",
+      "min_samples_leaf": 10,
+      "max_features": 0.8,
+      "n_jobs": 16,
+      "random_state": 20261106
+    },
+    "seed": 20261106
+  },
+  "gate_model": "external_assets/m12/gates/official_gate_rockyou_mlp16x8_tanh.pt"
+}

@@ -1,0 +1,21 @@
+{
+  "source": "rockyou",
+  "n_passwords": 1000000,
+  "n_samples": 8908437,
+  "load_seconds": 0.1,
+  "build_seconds": 37.7,
+  "train_seconds": 151.4,
+  "peak_rss_mb": 17038.0,
+  "model_bytes": 8989438575,
+  "model_mb": 8989.4,
+  "model_path": "/root/autodl-tmp/m12_leakfix_work/rfguess_rockyou.joblib",
+  "params": {
+    "n_estimators": 30,
+    "criterion": "gini",
+    "min_samples_leaf": 10,
+    "max_features": 0.8,
+    "n_jobs": 16,
+    "random_state": 20261106
+  },
+  "max_features_note": "论文 max_features=0.8，因内存约束改用 sklearn 默认 sqrt"
+}

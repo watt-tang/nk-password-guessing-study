@@ -1,0 +1,87 @@
+{
+  "source": "rockyou",
+  "method": "strict official-1M-only gate training",
+  "gate_training_selection_manifest": {
+    "source": "rockyou",
+    "source_file": "/root/autodl-tmp/m12_leakfix_work/data/processed/train/rockyou_train.txt",
+    "source_sha256": "bd3938b7d9b8845ab6371d14a7a98de02b9d9c0c6fbb21412ee083147a500b18",
+    "source_records": 1000000,
+    "selected_records": 100000,
+    "sampling": "NumPy RandomState.choice without replacement, indices sorted",
+    "seed": 20261220,
+    "selected_sha256": "8401b325b975c5a7a3173dfa309486098fc060440ff94e4a593b2d35b265ef87",
+    "strictly_from_official_million_train_file": true
+  },
+  "feature_order": [
+    "position/32",
+    "segment_offset/32",
+    "log_max_llm_probability",
+    "log_max_rf_probability",
+    "llm_entropy_normalized",
+    "rf_entropy_normalized",
+    "total_variation_distance",
+    "top1_agreement"
+  ],
+  "official_gate_train_records": 100000,
+  "official_gate_train_positions": 890051,
+  "models": {
+    "linear": {
+      "training_seconds": 7.732500076293945,
+      "model_path": "fusion_m12/04_scripts/runs/official_gate_rockyou_linear.pt",
+      "best3_training_loss": [
+        {
+          "epoch": 54,
+          "training_loss": 1.9427246520905717,
+          "path": "fusion_m12/04_scripts/runs/official_gate_rockyou_linear_epochs/epoch-054_loss-1.942725.pt"
+        },
+        {
+          "epoch": 58,
+          "training_loss": 1.9427251204989107,
+          "path": "fusion_m12/04_scripts/runs/official_gate_rockyou_linear_epochs/epoch-058_loss-1.942725.pt"
+        },
+        {
+          "epoch": 59,
+          "training_loss": 1.9427268981562058,
+          "path": "fusion_m12/04_scripts/runs/official_gate_rockyou_linear_epochs/epoch-059_loss-1.942727.pt"
+        }
+      ],
+      "best3_index": "fusion_m12/04_scripts/runs/official_gate_rockyou_linear_epochs/best3_index.json"
+    },
+    "mlp16x8_tanh": {
+      "training_seconds": 13.415360689163208,
+      "model_path": "fusion_m12/04_scripts/runs/official_gate_rockyou_mlp16x8_tanh.pt",
+      "best3_training_loss": [
+        {
+          "epoch": 59,
+          "training_loss": 1.9346264121480878,
+          "path": "fusion_m12/04_scripts/runs/official_gate_rockyou_mlp16x8_tanh_epochs/epoch-059_loss-1.934626.pt"
+        },
+        {
+          "epoch": 60,
+          "training_loss": 1.9346303345530789,
+          "path": "fusion_m12/04_scripts/runs/official_gate_rockyou_mlp16x8_tanh_epochs/epoch-060_loss-1.934630.pt"
+        },
+        {
+          "epoch": 58,
+          "training_loss": 1.9346441614627852,
+          "path": "fusion_m12/04_scripts/runs/official_gate_rockyou_mlp16x8_tanh_epochs/epoch-058_loss-1.934644.pt"
+        }
+      ],
+      "best3_index": "fusion_m12/04_scripts/runs/official_gate_rockyou_mlp16x8_tanh_epochs/best3_index.json"
+    }
+  },
+  "rf_meta": {
+    "source": "rockyou",
+    "n_passwords": 1000000,
+    "n_samples": 8908437,
+    "params": {
+      "n_estimators": 30,
+      "criterion": "gini",
+      "min_samples_leaf": 10,
+      "max_features": 0.8,
+      "n_jobs": 16,
+      "random_state": 20261106
+    },
+    "seed": 20261106
+  }
+}

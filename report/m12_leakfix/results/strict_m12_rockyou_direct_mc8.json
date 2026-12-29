@@ -1,0 +1,136 @@
+{
+  "method": "Monte Carlo rank estimation from direct samples of leak-free gated fusion distribution",
+  "train_source": "rockyou",
+  "sample_stream": "results/final_m12/strict_m12_rockyou.jsonl.gz",
+  "sample_count": 100000,
+  "scenarios": [
+    {
+      "train_source": "rockyou",
+      "test_source": "rockyou",
+      "scenario": 1,
+      "budgets": {
+        "1000000": {
+          "hits": 4526,
+          "test_total": 100000,
+          "accuracy": 0.04526
+        },
+        "10000000": {
+          "hits": 16209,
+          "test_total": 100000,
+          "accuracy": 0.16209
+        },
+        "100000000": {
+          "hits": 33166,
+          "test_total": 100000,
+          "accuracy": 0.33166
+        }
+      },
+      "diagnostics": {
+        "samples": 100000,
+        "log_inverse_max": 125.37727069854736,
+        "effective_sample_size": 1.0002053079333377,
+        "max_weight_fraction": 0.9998973571603478
+      }
+    },
+    {
+      "train_source": "rockyou",
+      "test_source": "000webhost",
+      "scenario": 2,
+      "budgets": {
+        "1000000": {
+          "hits": 1258,
+          "test_total": 100000,
+          "accuracy": 0.01258
+        },
+        "10000000": {
+          "hits": 3983,
+          "test_total": 100000,
+          "accuracy": 0.03983
+        },
+        "100000000": {
+          "hits": 8973,
+          "test_total": 100000,
+          "accuracy": 0.08973
+        }
+      },
+      "diagnostics": {
+        "samples": 100000,
+        "log_inverse_max": 125.37727069854736,
+        "effective_sample_size": 1.0002053079333377,
+        "max_weight_fraction": 0.9998973571603478
+      }
+    },
+    {
+      "train_source": "rockyou",
+      "test_source": "taobao",
+      "scenario": 3,
+      "budgets": {
+        "1000000": {
+          "hits": 1269,
+          "test_total": 100000,
+          "accuracy": 0.01269
+        },
+        "10000000": {
+          "hits": 4184,
+          "test_total": 100000,
+          "accuracy": 0.04184
+        },
+        "100000000": {
+          "hits": 10468,
+          "test_total": 100000,
+          "accuracy": 0.10468
+        }
+      },
+      "diagnostics": {
+        "samples": 100000,
+        "log_inverse_max": 125.37727069854736,
+        "effective_sample_size": 1.0002053079333377,
+        "max_weight_fraction": 0.9998973571603478
+      }
+    },
+    {
+      "train_source": "rockyou",
+      "test_source": "libero",
+      "scenario": 4,
+      "budgets": {
+        "1000000": {
+          "hits": 9965,
+          "test_total": 100000,
+          "accuracy": 0.09965
+        },
+        "10000000": {
+          "hits": 18807,
+          "test_total": 100000,
+          "accuracy": 0.18807
+        },
+        "100000000": {
+          "hits": 29242,
+          "test_total": 100000,
+          "accuracy": 0.29242
+        }
+      },
+      "diagnostics": {
+        "samples": 100000,
+        "log_inverse_max": 125.37727069854736,
+        "effective_sample_size": 1.0002053079333377,
+        "max_weight_fraction": 0.9998973571603478
+      }
+    }
+  ],
+  "gate": "fusion_m12/04_scripts/runs/gated_fusion_rockyou.json",
+  "rf_meta": {
+    "source": "rockyou",
+    "n_passwords": 1000000,
+    "n_samples": 8908437,
+    "params": {
+      "n_estimators": 30,
+      "criterion": "gini",
+      "min_samples_leaf": 10,
+      "max_features": 0.8,
+      "n_jobs": 16,
+      "random_state": 20261106
+    },
+    "seed": 20261106
+  },
+  "gate_model": "external_assets/m12/gates/official_gate_rockyou_mlp16x8_tanh.pt"
+}

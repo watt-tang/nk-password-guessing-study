@@ -1,0 +1,87 @@
+{
+  "source": "000webhost",
+  "method": "strict official-1M-only gate training",
+  "gate_training_selection_manifest": {
+    "source": "000webhost",
+    "source_file": "/root/autodl-tmp/m12_leakfix_work/data/processed/train/000webhost_train.txt",
+    "source_sha256": "b814f35a1a8edd67659796115d96c32748e7338490655009df032c51e9ace161",
+    "source_records": 1000000,
+    "selected_records": 100000,
+    "sampling": "NumPy RandomState.choice without replacement, indices sorted",
+    "seed": 20261220,
+    "selected_sha256": "31f5f9a5cd15b12b07eae639e3286aac6d89345df4c892fc7e71cba532176361",
+    "strictly_from_official_million_train_file": true
+  },
+  "feature_order": [
+    "position/32",
+    "segment_offset/32",
+    "log_max_llm_probability",
+    "log_max_rf_probability",
+    "llm_entropy_normalized",
+    "rf_entropy_normalized",
+    "total_variation_distance",
+    "top1_agreement"
+  ],
+  "official_gate_train_records": 100000,
+  "official_gate_train_positions": 1106094,
+  "models": {
+    "linear": {
+      "training_seconds": 8.872170209884644,
+      "model_path": "fusion_m12/04_scripts/runs/official_gate_000webhost_linear.pt",
+      "best3_training_loss": [
+        {
+          "epoch": 44,
+          "training_loss": 2.206017620306179,
+          "path": "fusion_m12/04_scripts/runs/official_gate_000webhost_linear_epochs/epoch-044_loss-2.206018.pt"
+        },
+        {
+          "epoch": 43,
+          "training_loss": 2.2060230308072937,
+          "path": "fusion_m12/04_scripts/runs/official_gate_000webhost_linear_epochs/epoch-043_loss-2.206023.pt"
+        },
+        {
+          "epoch": 55,
+          "training_loss": 2.206029765825318,
+          "path": "fusion_m12/04_scripts/runs/official_gate_000webhost_linear_epochs/epoch-055_loss-2.206030.pt"
+        }
+      ],
+      "best3_index": "fusion_m12/04_scripts/runs/official_gate_000webhost_linear_epochs/best3_index.json"
+    },
+    "mlp16x8_tanh": {
+      "training_seconds": 15.696599006652832,
+      "model_path": "fusion_m12/04_scripts/runs/official_gate_000webhost_mlp16x8_tanh.pt",
+      "best3_training_loss": [
+        {
+          "epoch": 57,
+          "training_loss": 2.1981705353233987,
+          "path": "fusion_m12/04_scripts/runs/official_gate_000webhost_mlp16x8_tanh_epochs/epoch-057_loss-2.198171.pt"
+        },
+        {
+          "epoch": 58,
+          "training_loss": 2.198179034937316,
+          "path": "fusion_m12/04_scripts/runs/official_gate_000webhost_mlp16x8_tanh_epochs/epoch-058_loss-2.198179.pt"
+        },
+        {
+          "epoch": 59,
+          "training_loss": 2.1982182198591715,
+          "path": "fusion_m12/04_scripts/runs/official_gate_000webhost_mlp16x8_tanh_epochs/epoch-059_loss-2.198218.pt"
+        }
+      ],
+      "best3_index": "fusion_m12/04_scripts/runs/official_gate_000webhost_mlp16x8_tanh_epochs/best3_index.json"
+    }
+  },
+  "rf_meta": {
+    "source": "000webhost",
+    "n_passwords": 1000000,
+    "n_samples": 11054004,
+    "params": {
+      "n_estimators": 30,
+      "criterion": "gini",
+      "min_samples_leaf": 10,
+      "max_features": 0.8,
+      "n_jobs": 16,
+      "random_state": 20261106
+    },
+    "seed": 20261106
+  }
+}
